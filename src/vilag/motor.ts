@@ -107,7 +107,7 @@ export async function vilagIndit(b: VilagBeallitas): Promise<Vilag | null> {
   /** The framing: the stage's top at the canvas top, scaled so that its picture part fills the band above the text. */
   function keretezes(H: number, dpr: number): { kr: Keretezes; asp: number } {
     const fent = b.szoveg.getBoundingClientRect().top - b.vaszon.getBoundingClientRect().top
-    const sav = Math.max(H * 0.25, Math.min(H, (fent - 12) * dpr))
+    const sav = Math.max(H * 0.25, Math.min(H, (fent - 28) * dpr)) // a margin: the raw dust spreads a little past the stage band
     const sy = Math.min(1, sav / KEP_RESZ / H)
     const W = b.vaszon.width
     return { kr: { sx: 1, sy, tx: 0, ty: 1 - sy }, asp: W / (H * sy) }

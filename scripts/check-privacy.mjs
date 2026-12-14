@@ -15,7 +15,8 @@ const szabalyok = [
   { nev: 'tel: link', minta: /\btel:/i },
   { nev: 'Gmail address', minta: /[\w.+-]+@(?:gmail|googlemail)\.com/i },
 ]
-if (ELES) szabalyok.push({ nev: 'open owner question', minta: /\[KÉRDÉS/ })
+// The README documents the marker itself, so the open-question rule skips it.
+if (ELES) szabalyok.push({ nev: 'open owner question', minta: /\[KÉRDÉS/, kiveve: 'README.md' })
 
 function* fajlok(ut) {
   let st
@@ -35,7 +36,7 @@ for (const gyoker of GYOKEREK) {
     if (!SZOVEG.has(ext)) continue
     const sorok = readFileSync(f, 'utf8').split('\n')
     sorok.forEach((sor, i) => {
-      for (const s of szabalyok) if (s.minta.test(sor)) hibak.push(`${f}:${i + 1}: ${s.nev}`)
+      for (const s of szabalyok) if (s.kiveve !== f && s.minta.test(sor)) hibak.push(`${f}:${i + 1}: ${s.nev}`)
     })
   }
 }
