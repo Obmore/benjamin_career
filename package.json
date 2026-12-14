@@ -1,0 +1,23 @@
+{
+  "name": "benjamin-career",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Career portfolio of Benjámin Ott: test and measurement automation",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "test:e2e": "playwright test",
+    "check": "npm run build && npm run check:privacy && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource/martian-mono": "^5.3.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^24.19.5",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.3"
+  }
+}
