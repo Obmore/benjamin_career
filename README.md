@@ -35,7 +35,7 @@ Picture proof (desktop and phone, moving and reduced motion, the world on): `npm
 ## Where it is published
 
 GitHub Pages, from `main` (`.github/workflows/deploy.yml`). `ELES` decides the target: `0` (today) is the preview on
-`karrier.ottbenjamin.hu`, kept out of search engines; `1` is the live site on `ottbenjamin.hu`, which also refuses any
+`career.ottbenjamin.hu`, kept out of search engines; `1` is the live site on `ottbenjamin.hu`, which also refuses any
 open owner question. On `ottbenjamin.hu` an unknown path goes on to the same path on `ev.ottbenjamin.hu` (the service
 site moved there; `public/404.html`).
 

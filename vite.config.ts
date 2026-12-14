@@ -2,10 +2,10 @@ import { defineConfig, type Plugin } from 'vite'
 
 /**
  * Where the build goes. ELES=1 is the live site on ottbenjamin.hu (indexed; check:privacy then refuses any open owner question).
- * Anything else is the preview on karrier.ottbenjamin.hu: search engines are kept out (a robots meta tag and robots.txt).
+ * Anything else is the preview on career.ottbenjamin.hu: search engines are kept out (a robots meta tag and robots.txt).
  */
 const ELES = process.env.ELES === '1'
-const HOST = ELES ? 'ottbenjamin.hu' : 'karrier.ottbenjamin.hu'
+const HOST = ELES ? 'ottbenjamin.hu' : 'career.ottbenjamin.hu'
 
 function cel(): Plugin {
   return {

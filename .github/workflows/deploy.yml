@@ -1,6 +1,6 @@
 name: deploy
 
-# Builds main and publishes it on GitHub Pages. ELES '0' = the preview on karrier.ottbenjamin.hu (kept out of search engines);
+# Builds main and publishes it on GitHub Pages. ELES '0' = the preview on career.ottbenjamin.hu (kept out of search engines);
 # the go-live PR sets it to '1' (ottbenjamin.hu; the build then refuses any open owner question).
 on:
   push:
