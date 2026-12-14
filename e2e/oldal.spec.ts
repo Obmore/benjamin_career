@@ -19,6 +19,13 @@ test('no phone link, no downloadable CV; the CV request is an e-mail', async ({ 
   await expect(cv).toHaveText(/CV-t kérek/)
 })
 
+test('without a fast GPU the world stays closed and the 2D trace is the picture', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForTimeout(1500)
+  await expect(page.locator('html')).not.toHaveClass(/vilag-be/)
+  await expect(page.locator('canvas.jel')).toBeVisible()
+})
+
 test('the page never scrolls sideways', async ({ page }) => {
   await page.goto('/')
   const tul = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
