@@ -33,10 +33,14 @@ Picture proof (desktop and phone, moving and reduced motion, the world on): `npm
 
 ## Where it is published
 
-GitHub Pages, from `main` (`.github/workflows/deploy.yml`). `ELES` decides the target: `0` (today) is the preview on
-`career.ottbenjamin.hu`, kept out of search engines; `1` is the live site on `ottbenjamin.hu`, which also refuses any
-open owner question. On `ottbenjamin.hu` an unknown path goes on to the same path on `ev.ottbenjamin.hu` (the service
-site moved there; `public/404.html`).
+GitHub Pages, from `main` (`.github/workflows/deploy.yml`). `ELES` decides the target: `1` (now) is the live site on
+`ottbenjamin.hu`, indexed, which also refuses any open owner question; `0` is the preview on `career.ottbenjamin.hu`,
+kept out of search engines. The custom domain itself is a setting of the repository (Settings, Pages), not a file.
+
+The service site used to be on `ottbenjamin.hu` and now lives on `ev.ottbenjamin.hu`. Fourteen of its old addresses (the list
+`REGI_CIMEK` in `vite.config.ts`: its sitemap and its four live demos) are real pages that answer 200 and forward to the same path on `ev`,
+keeping the query string and the hash; any other unknown path on `ottbenjamin.hu` or `www` is forwarded by the script in
+`public/404.html`, which Pages serves with a 404 status. CI also builds with `ELES=1`, so the live build cannot rot.
 
 ## Rules the checks enforce
 

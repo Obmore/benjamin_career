@@ -1,7 +1,8 @@
 name: deploy
 
-# Builds main and publishes it on GitHub Pages. ELES '0' = the preview on career.ottbenjamin.hu (kept out of search engines);
-# the go-live PR sets it to '1' (ottbenjamin.hu; the build then refuses any open owner question).
+# Builds main and publishes it on GitHub Pages. ELES '1' = the live site on ottbenjamin.hu (indexed; the build refuses any
+# open owner question). '0' = the preview on career.ottbenjamin.hu (kept out of search engines): set it back to roll the live
+# site back together with the Pages custom domain (Settings, Pages).
 on:
   push:
     branches: [main]
@@ -19,7 +20,7 @@ jobs:
     permissions:
       contents: read
     env:
-      ELES: '0'
+      ELES: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
