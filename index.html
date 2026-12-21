@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ott Benjámin · villamosmérnök, teszt- és mérésautomatizálás</title>
+    <title>Ott Benjámin · villamosmérnök, mérésautomatizálás</title>
     <meta
       name="description"
-      content="Villamosmérnök vagyok: Pythonnal és AI-asszisztált eszközökkel automatizálom a tesztelést és a mérést. Esetek a BME–Ericsson QKD-laborból, pálya, kapcsolat."
+      content="Villamosmérnök vagyok: Pythonnal vezérlem a műszert, automatizálom a mérést, AI-asszisztált eszközökkel. Esetek a BME–Ericsson QKD-laborból és egy saját projektből."
     />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#120d08" />
@@ -20,7 +20,7 @@
     <header class="fej">
       <a class="nev" href="#nyito">
         Ott Benjámin
-        <small>villamosmérnök · teszt- és mérésautomatizálás</small>
+        <small>villamosmérnök · mérésautomatizálás</small>
       </a>
       <nav class="menu" id="menu" aria-label="Fő menü">
         <a href="#esetek">Esetek</a>
@@ -35,20 +35,17 @@
     <main id="tartalom">
       <section class="nyito" id="nyito" aria-labelledby="nyito-cim">
         <div class="ernyo" aria-hidden="true">
-          <div class="halo"></div>
           <canvas class="jel" width="1440" height="560"></canvas>
           <canvas class="vilag"></canvas>
-          <span class="csatorna c1">CH1 · mérés</span>
-          <span class="csatorna c2">CH2 · szoftver</span>
         </div>
         <div class="nyito-szoveg">
           <h1 id="nyito-cim">
             Villamosmérnök vagyok.<br />
-            Mérést és tesztet <em>automatizálok</em>, AI&#8209;jal.
+            Mérést <em>automatizálok</em> Pythonnal, AI&#8209;jal.
           </h1>
           <p class="alcim">
             Python vezérli a műszert, a mérésből döntés lesz. Kutatás az Ericssonnal közös QKD-laborban, két év
-            full-stack fejlesztés, ma elektronikai fejlesztés a gyártás mellett.
+            full-stack fejlesztés.
           </p>
           <div class="gombok">
             <a class="gomb fo" data-cv href="#kapcsolat">CV-t kérek</a>
@@ -59,15 +56,14 @@
           <div><dt>képzés</dt><dd>BME MSc villamosmérnök, 2025</dd></div>
           <div><dt>kutatás</dt><dd>BME–Ericsson QKD-labor, 2023–2025</dd></div>
           <div><dt>szoftver</dt><dd>Rollin, 2 év full-stack (C#, SQL, Azure)</dd></div>
-          <div><dt>most</dt><dd>Elektronikai fejlesztés, gyártás közelében</dd></div>
         </dl>
       </section>
 
       <section class="esetek" id="esetek" aria-labelledby="esetek-cim">
-        <h2 id="esetek-cim" class="szakasz-cim">Esetek <span>három mérés, amit elvégeztem</span></h2>
+        <h2 id="esetek-cim" class="szakasz-cim">Esetek <span>három eset</span></h2>
 
         <article class="eset" id="eset-01" aria-labelledby="eset-01-cim">
-          <header class="eset-fej"><span>eset 01 / 03</span><span>BME HIT tanszék, ipari partner: Ericsson · 2022–2023</span></header>
+          <header class="eset-fej"><span>eset 01 / 03</span><span>BME · szakdolgozat · 2022–2023</span></header>
           <h3 id="eset-01-cim">QKD mérőpad: két gép, egy kattintás</h3>
           <p class="eset-bevezeto">
             Egy kvantumkulcs-szétosztó rendszer két oldalát kézzel, régi szkriptekkel kellett beállítani. Írtam egy
@@ -76,22 +72,21 @@
           <dl class="sorok">
             <div><dt>feladat</dt><dd>Alice és Bob oldalának szinkron vezérlése, a fázismodulátorok munkapontjának kimérése, a kulcshibaarány (QBER) leszorítása.</dd></div>
             <div><dt>amit építettem</dt><dd>Python GUI két Spectrum-kártyához; XML-RPC távvezérlés a két gép között, egy kattintásos indítás; PM-karakterisztika és rácskimérés.</dd></div>
-            <div><dt>eredmény</dt><dd>A GUI nélküli változat QBER-je kívül esett az elfogadott 1–2 %-on; a hangolás után a rendszer kulcsképzésre alkalmas lett.</dd></div>
+            <div><dt>eredmény</dt><dd>A GUI nélküli változat QBER-je kívül esett az elfogadott sávon; a hangolás után a rendszer kulcsképzésre alkalmas lett.</dd></div>
             <div><dt>eszközök</dt><dd>Python, XML-RPC, Spectrum-kártyák, oszcilloszkóp, SPAD-detektorok</dd></div>
           </dl>
-          <div class="kurzorok" aria-hidden="true"><span class="kurzor k1">előtte</span><span class="kurzor k2">utána</span><span class="delta">Δ QBER → elfogadott sávon belül</span></div>
         </article>
 
-        <article class="eset" id="eset-02" aria-labelledby="eset-02-cim">
+        <article class="eset eset-abra" id="eset-02" aria-labelledby="eset-02-cim">
           <header class="eset-fej"><span>eset 02 / 03</span><span>BME HIT tanszék, ipari partnerek: Ericsson, Sigma Technology · 2024–2025</span></header>
-          <h3 id="eset-02-cim">Mennyi klasszikus forgalmat bír el a kvantumcsatorna egy szálon?</h3>
+          <h3 id="eset-02-cim">Hova férjen a kvantumcsatorna egy szálon, a klasszikus forgalom mellett?</h3>
           <p class="eset-bevezeto">
-            A kvantumkulcsot olcsóbb a meglévő optikai hálózaton vinni, de a klasszikus csatornák zaja elnyomhatja. Mértem
+            A kvantumkulcsot meglévő optikai hálózaton is lehet vinni, de a klasszikus csatornák zaja elnyomhatja. Mértem
             és modelleztem, hova tehető a kvantumcsatorna.
           </p>
           <dl class="sorok">
-            <div><dt>feladat</dt><dd>Egy saját fejlesztésű QKD-rendszer zajtűrésének mérése WDM-lézeres zajjal, különböző hullámhosszokon és csillapítás mellett.</dd></div>
-            <div><dt>amit csináltam</dt><dd>Mérési elrendezés és csillapítás-lépcsők, mérési napló és adatsor; a nemlineáris hatások (Raman-szórás, négyhullámú keverés) modellezése OptiSystemben és VPIphotonicsban.</dd></div>
+            <div><dt>feladat</dt><dd>Egy, a laborban fejlesztett QKD-rendszer zajtűrésének mérése WDM-lézeres zajjal, különböző hullámhosszokon és csillapítás mellett.</dd></div>
+            <div><dt>amit csináltam</dt><dd>Csillapítás-lépcsők, mérési napló és adatsor; a nemlineáris hatások (Raman-szórás, négyhullámú keverés) modellezése OptiSystemben és VPIphotonicsban.</dd></div>
             <div><dt>eredmény</dt><dd>Csatornakiosztási javaslat: rögzített rácsú DWDM-nél 1310 nm (O-sáv), FlexGridnél C-sáv ±200 GHz szűréssel, időosztásnál szinkron időrés.</dd></div>
             <div><dt>eszközök</dt><dd>Optikai spektrumanalizátor, WDM-lézer, OptiSystem, VPIphotonics</dd></div>
           </dl>
@@ -118,55 +113,48 @@
             a termékgazdáé: specifikáció, döntés, ellenőrzés. Ez az oldal is így készül, a repója nyilvános.
           </p>
           <dl class="sorok">
-            <div><dt>feladat</dt><dd>Egy valódi alkalmazás és egy portfólióoldal szállítása úgy, hogy a kódot nem kézzel írom.</dd></div>
-            <div><dt>amit csinálok</dt><dd>Specifikációt és elfogadási feltételt írok, a teszteket előre kérem, döntök és átnézem az eredményt.</dd></div>
+            <div><dt>feladat</dt><dd>Egy alkalmazás építése és ennek az oldalnak a szállítása úgy, hogy a kódot AI-ágensek írják.</dd></div>
+            <div><dt>amit csinálok</dt><dd>Specifikációt írok, az elfogadási feltételt előre leírom és tesztként rögzítem, döntök, és átnézem az eredményt.</dd></div>
             <div><dt>eredmény</dt><dd>Ennek az oldalnak a teljes története a <a href="https://github.com/Obmore/benjamin_career">GitHub-repóban</a> látható.</dd></div>
-            <div><dt>eszközök</dt><dd>Claude Code, Cursor, GitHub Actions, Playwright</dd></div>
+            <div><dt>eszközök</dt><dd>Claude Code, GitHub Actions, Playwright</dd></div>
           </dl>
-          <figure class="panel csatornak" aria-hidden="true">
-            <div><b>TRIG</b><span>elfogadási teszt</span></div>
-            <div><b class="c1">CH1</b><span>specifikáció · én</span></div>
-            <div><b class="c2">CH2</b><span>implementáció · ágens</span></div>
-            <div><b>MEAS</b><span>átnézés, döntés · én</span></div>
-            <figcaption>így oszlik meg a munka</figcaption>
-          </figure>
         </article>
       </section>
 
       <section class="palya" id="palya" aria-labelledby="palya-cim">
         <h2 id="palya-cim" class="szakasz-cim">Pálya <span>a legfrissebb elöl</span></h2>
         <ol class="idovonal">
-          <li><time>2026–</time><b>HM EI Zrt.</b><span>Elektronikai fejlesztés, gyártás közelében</span></li>
-          <li><time>2025–</time><b>Voltrack</b><span>Villamosmérnöki és projektfeladatok, részmunkaidőben</span></li>
-          <li><time>2024–</time><b>Ott Benjámin EV</b><span>Egyedi szoftver- és webfejlesztés kisvállalatoknak</span></li>
+          <li><time>2026–</time><b>Gyártáshoz közeli mérnöki munka</b></li>
+          <li><time>2025–</time><b>Részmunkaidős mérnöki megbízás</b><span>Villamosmérnöki és projektfeladatok</span></li>
+          <li><time>2024–</time><b>Ott Benjámin EV</b><span>Egyedi weboldal- és szoftverfejlesztés megbízásra</span></li>
           <li><time>2023–2025</time><b>Rollin</b><span>Full-stack fejlesztés: React, C#, Quartz, Microsoft SQL, Azure DevOps</span></li>
           <li><time>2023–2025</time><b>BME–Ericsson QKD-labor</b><span>Kutatás: QKD-rendszer vezérlése, mérése, modellezése</span></li>
           <li><time>2023–2025</time><b>BME, MSc villamosmérnök</b><span>Telekommunikációs hálózatok és média-informatikai rendszerek</span></li>
           <li><time>–2025</time><b>Programozásoktatás</b><span>Python és digitális kultúra, Logiscool és általános iskola</span></li>
-          <li><time>2022</time><b>ZalaZone járműipari tesztpálya</b><span>Szakmai gyakorlat: SLAM-algoritmusok, RTOS autonóm járműhöz</span></li>
+          <li><time>2022</time><b>ZalaZone járműipari tesztpálya</b><span>Szakmai gyakorlat: SLAM-algoritmusok (Python, MATLAB); előadás az autonóm járművek RTOS-áról</span></li>
           <li><time>2019–2023</time><b>BME, BSc villamosmérnök</b><span>Szakdolgozat: QKD-rendszer minőségi paramétereinek optimalizálása</span></li>
         </ol>
       </section>
 
       <section class="modszer" id="igy-dolgozom" aria-labelledby="modszer-cim">
-        <h2 id="modszer-cim" class="szakasz-cim">Így dolgozom <span>a problémaismeret a döntő, nem a gépelés</span></h2>
+        <h2 id="modszer-cim" class="szakasz-cim">Így dolgozom <span>a problémaismeret a döntő</span></h2>
         <ol class="lepesek">
           <li><b>Specifikáció</b><span>Mit kell mérni, mi számít késznek, mi a tűréshatár.</span></li>
-          <li><b>Teszt előbb</b><span>Az elfogadási feltétel teszt lesz, mielőtt bármi elkészül.</span></li>
-          <li><b>Implementáció</b><span>AI-ágens vagy én; a kód a specifikációt követi, nem fordítva.</span></li>
+          <li><b>Teszt és elfogadás</b><span>Az elfogadási feltételt előre leírom, és tesztként rögzítem.</span></li>
+          <li><b>Implementáció</b><span>AI-ágens vagy én; a kód a specifikációt követi.</span></li>
           <li><b>Ellenőrzés mérésből</b><span>Az eredményt mérés és teszt igazolja, nem érzés.</span></li>
         </ol>
       </section>
 
       <section class="kapcsolat" id="kapcsolat" aria-labelledby="kapcsolat-cim">
         <h2 id="kapcsolat-cim" class="szakasz-cim">Kapcsolat</h2>
-        <p>Teszt- és mérésautomatizálási pozíciót keresek. A CV-t a pozícióhoz igazítva küldöm el.</p>
+        <p>Nyitott vagyok teszt- és mérésautomatizálási pozíciókra. A CV-t a pozícióhoz igazítva küldöm el.</p>
         <div class="gombok">
-          <a class="gomb fo" data-cv href="mailto:?subject=CV-k%C3%A9r%C3%A9s">CV-t kérek <i aria-hidden="true">e-mail</i></a>
+          <a class="gomb fo" data-cv href="mailto:cv@ottbenjamin.hu?subject=CV-k%C3%A9r%C3%A9s">CV-t kérek <i aria-hidden="true">e-mail</i></a>
           <a class="gomb" href="https://github.com/Obmore/benjamin_career">GitHub</a>
           <a class="gomb" href="https://www.linkedin.com/in/benjaminottee/">LinkedIn</a>
         </div>
-        <p class="kicsi"><span class="kerdes">[KÉRDÉS: melyik e-mail címre jöjjön a CV-kérés]</span></p>
+        <p class="kicsi">Vagy írj közvetlenül: <a href="mailto:cv@ottbenjamin.hu">cv@ottbenjamin.hu</a></p>
       </section>
     </main>
 

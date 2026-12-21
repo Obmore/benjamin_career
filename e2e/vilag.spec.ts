@@ -44,7 +44,7 @@ test('the picture stays in the band above the headline', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveClass(/vilag-be/, { timeout: 30000 })
   // hide the text and the labels, so only the picture is measured
-  await page.addStyleTag({ content: '.nyito-szoveg, .csatorna, .meresor { visibility: hidden !important }' })
+  await page.addStyleTag({ content: '.nyito-szoveg, .meresor { visibility: hidden !important }' })
   await page.waitForTimeout(1500)
   const nyito = (await page.locator('#nyito').boundingBox())!
   const szoveg = (await page.locator('.nyito-szoveg').boundingBox())!

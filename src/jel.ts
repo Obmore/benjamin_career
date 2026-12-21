@@ -1,4 +1,4 @@
-// The scope trace of the opening: CH1 (gold) is a measured burst with noise, CH2 (cyan) a digital line.
+// The signal trace of the opening (the plain 2D fallback of the 3D picture): a gold measured burst with noise.
 // Plain 2D canvas, no glow blur: a wide faint stroke under a thin bright one reads as phosphor.
 // Reduced motion or the visitor's "Mozgás: ki" draws one still frame.
 
@@ -9,7 +9,6 @@ export interface Jel {
 }
 
 const ARANY = '232, 180, 81'
-const CIAN = '111, 211, 214'
 
 /** A deterministic pseudo-random sequence, so the still frame looks the same on every visit. */
 function zajTabla(n: number, mag: number): Float32Array {
@@ -24,8 +23,8 @@ function zajTabla(n: number, mag: number): Float32Array {
 
 const ZAJ = zajTabla(2048, 7)
 
-/** CH1 at phase u (0..1 across the screen) and time t (s): a ringing burst that drifts, plus noise. */
-function ch1(u: number, t: number): number {
+/** The signal at phase u (0..1 across the screen) and time t (s): a ringing burst that drifts, plus noise. */
+function jelAlak(u: number, t: number): number {
   const kozep = 0.42 + 0.06 * Math.sin(t * 0.35)
   const d = u - kozep
   const burkolo = Math.exp(-((d * 5.2) ** 2))
@@ -35,15 +34,8 @@ function ch1(u: number, t: number): number {
   return rezges * 0.72 + alap + zaj
 }
 
-/** CH2: a slow digital line (a clock with a data edge), the software channel. */
-function ch2(u: number, t: number): number {
-  const fazis = (u * 9 - t * 0.6) % 1
-  const ora = (fazis + 1) % 1 < 0.5 ? 1 : 0
-  return ora
-}
-
 /**
- * `szoveg` is the opening text: the traces stay in the band above it, so no line ever crosses the headline.
+ * `szoveg` is the opening text: the trace stays in the band above it, so the line never crosses the headline.
  */
 export function jelLetrehoz(canvas: HTMLCanvasElement, szoveg: HTMLElement | null, mozoghat: () => boolean): Jel {
   const ctx = canvas.getContext('2d')
@@ -94,8 +86,7 @@ export function jelLetrehoz(canvas: HTMLCanvasElement, szoveg: HTMLElement | nul
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const b = sav(h, dpr)
     ctx.clearRect(0, 0, w, h)
-    vonal(w, (u) => ch1(u, t), b * 0.5, b * 0.3, ARANY, 1.6 * dpr)
-    vonal(w, (u) => ch2(u, t), b * 0.93, b * 0.045, CIAN, 1.1 * dpr)
+    vonal(w, (u) => jelAlak(u, t), b * 0.5, b * 0.3, ARANY, 1.6 * dpr)
   }
 
   function ciklus(most: number): void {
