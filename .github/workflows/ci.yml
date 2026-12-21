@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run check
+      # TEMPORARY probe (removed in the next commit): per-test timings, to see how long the 3D tests take on the runner.
+      - run: npm run build && npm run check:privacy && npx playwright test --reporter=list,github
       # The live build (ELES=1) must stay buildable: it refuses an open owner question, so this step is red while one is left.
       - run: ELES=1 npm run build && ELES=1 npm run check:privacy
