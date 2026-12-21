@@ -23,5 +23,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The live build (ELES=1) must stay buildable: it refuses an open owner question, so this step is red while one is left.
+      - run: ELES=1 npm run build && ELES=1 npm run check:privacy
       - run: npx playwright install --with-deps chromium
       - run: npm run check
