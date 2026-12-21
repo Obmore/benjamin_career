@@ -23,12 +23,17 @@ function cel(): Plugin {
 /**
  * ottbenjamin.hu used to be the service site, which moved to ev.ottbenjamin.hu. GitHub Pages cannot send a 301, and an unknown
  * path gets a 404 status (public/404.html forwards those by script, but link checkers, mail filters and crawlers see the 404).
- * So each address the old site published (its sitemap of 2026-12-21) gets a real page: it answers 200 and forwards to the same
+ * So each address the old site published (its sitemap and its live demos, 2026-12-21) gets a real page: it answers 200 and forwards to the same
  * path on ev. The script keeps the query string and the hash; with no script a meta refresh forwards instead.
  * e2e/regi-cimek.spec.ts holds the same list: change both together.
  */
 const EV = 'https://ev.ottbenjamin.hu'
-const REGI_CIMEK = ['munkaim', 'megrendeles', 'cra-elozures', 'adatkezeles', 'impresszum', 'aszf', 'en', 'en/works', 'en/packages', 'en/imprint']
+const REGI_CIMEK = [
+  'munkaim', 'megrendeles', 'cra-elozures', 'adatkezeles', 'impresszum', 'aszf',
+  'en', 'en/works', 'en/packages', 'en/imprint',
+  // The four live demos: not in the sitemap, but linked from the pages and mailed or shared as links.
+  'demos/lapszabaszat', 'demos/adatgyujto', 'demos/kezikonyv', 'demos/termekoldal-ellenorzo',
+]
 
 function atiranyitoOldal(ut: string, angol: boolean): string {
   const cel = `${EV}${ut}`

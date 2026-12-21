@@ -1,8 +1,12 @@
 import { expect, test } from '@playwright/test'
 
-// Every address the old service site published on ottbenjamin.hu (its sitemap, 2026-12-21) must answer 200 here and forward
-// to the same path on ev.ottbenjamin.hu. The list is the same as REGI_CIMEK in vite.config.ts: change both together.
-const REGI = ['/munkaim/', '/megrendeles/', '/cra-elozures/', '/adatkezeles/', '/impresszum/', '/aszf/', '/en/', '/en/works/', '/en/packages/', '/en/imprint/']
+// Every address the old service site published on ottbenjamin.hu (its sitemap and its four live demos, 2026-12-21) must answer
+// 200 here and forward to the same path on ev.ottbenjamin.hu. The list is the same as REGI_CIMEK in vite.config.ts: change both together.
+const REGI = [
+  '/munkaim/', '/megrendeles/', '/cra-elozures/', '/adatkezeles/', '/impresszum/', '/aszf/',
+  '/en/', '/en/works/', '/en/packages/', '/en/imprint/',
+  '/demos/lapszabaszat/', '/demos/adatgyujto/', '/demos/kezikonyv/', '/demos/termekoldal-ellenorzo/',
+]
 const EV = 'https://ev.ottbenjamin.hu'
 const EV_VALASZ = { contentType: 'text/html', body: '<!doctype html><title>ev</title>' }
 

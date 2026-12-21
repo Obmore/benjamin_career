@@ -38,8 +38,8 @@ GitHub Pages, from `main` (`.github/workflows/deploy.yml`). `ELES` decides the t
 `ottbenjamin.hu`, indexed, which also refuses any open owner question; `0` is the preview on `career.ottbenjamin.hu`,
 kept out of search engines. The custom domain itself is a setting of the repository (Settings, Pages), not a file.
 
-The service site used to be on `ottbenjamin.hu` and now lives on `ev.ottbenjamin.hu`. Ten of its old addresses (the list
-`REGI_CIMEK` in `vite.config.ts`, from its sitemap) are real pages that answer 200 and forward to the same path on `ev`,
+The service site used to be on `ottbenjamin.hu` and now lives on `ev.ottbenjamin.hu`. Fourteen of its old addresses (the list
+`REGI_CIMEK` in `vite.config.ts`: its sitemap and its four live demos) are real pages that answer 200 and forward to the same path on `ev`,
 keeping the query string and the hash; any other unknown path on `ottbenjamin.hu` or `www` is forwarded by the script in
 `public/404.html`, which Pages serves with a 404 status. CI also builds with `ELES=1`, so the live build cannot rot.
 
