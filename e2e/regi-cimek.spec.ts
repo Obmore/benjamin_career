@@ -46,13 +46,15 @@ for (const { ut, szakasz } of SAJAT) {
   })
 }
 
-test('with no script the CV and experience routes still land on their sections', async ({ browser }) => {
-  const ctx = await browser.newContext({ javaScriptEnabled: false })
-  const page = await ctx.newPage()
-  await page.goto('/tapasztalat/')
-  await page.waitForURL('/#palya')
-  await ctx.close()
-})
+for (const { ut, szakasz } of SAJAT) {
+  test(`with no script ${ut} still lands on the #${szakasz} section (a meta refresh inside noscript)`, async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false })
+    const page = await ctx.newPage()
+    await page.goto(ut)
+    await page.waitForURL(`/#${szakasz}`)
+    await ctx.close()
+  })
+}
 
 test('with no script the page still forwards (a meta refresh inside noscript)', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false })

@@ -31,7 +31,8 @@ In a sandbox with its own Chromium: `CHROMIUM=/path/to/chrome npm run check`.
 Picture proof (desktop and phone, moving and reduced motion, the world on): `npm run build && node scripts/kepek.mjs`
 (`VILAG=0` for the 2D fallback).
 Share card (`public/og.jpg`, 1200 x 630, shot from the page's own opening): `npm run build && node scripts/og-kep.mjs`, then build again.
-Run it only when the opening or its headline changes; if the picture changes, give it a new file name, since chat apps cache it by address.
+Run it only when the opening or its headline changes. Chat apps cache the picture by its address, so a changed card needs a new file name
+(then change `og.jpg` in `index.html` and `e2e/seo.spec.ts` too).
 
 ## Where it is published
 
