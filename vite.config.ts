@@ -33,8 +33,8 @@ const REGI_CIMEK = ['munkaim', 'megrendeles', 'cra-elozures', 'adatkezeles', 'im
 function atiranyitoOldal(ut: string, angol: boolean): string {
   const cel = `${EV}${ut}`
   const szoveg = angol
-    ? { lang: 'en', cim: 'This page has moved · Ott Benjámin', jel: 'redirect', mondat: 'This page has moved to', tovabb: 'Continue' }
-    : { lang: 'hu', cim: 'Átköltözött oldal · Ott Benjámin', jel: 'átirányítás', mondat: 'Ez az oldal átköltözött:', tovabb: 'Tovább' }
+    ? { lang: 'en', cim: 'This page has moved · Ott Benjámin', mondat: 'This page has moved to', tovabb: 'Continue' }
+    : { lang: 'hu', cim: 'Átköltözött oldal · Ott Benjámin', mondat: 'Ez az oldal átköltözött:', tovabb: 'Tovább' }
   return `<!doctype html>
 <html lang="${szoveg.lang}">
   <head>
@@ -46,12 +46,11 @@ function atiranyitoOldal(ut: string, angol: boolean): string {
     <noscript><meta http-equiv="refresh" content="0; url=${cel}" /></noscript>
     <style>
       body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 18px; padding: 24px; background: #120d08; color: #f3e9d8; font: 400 17px/1.55 system-ui, sans-serif; }
-      p { margin: 0; } .jel { font: 12px/1.4 ui-monospace, monospace; color: #e8b451; }
+      p { margin: 0; }
       a { color: inherit; }
     </style>
   </head>
   <body>
-    <p class="jel">CH1 · ${szoveg.jel}</p>
     <p>${szoveg.mondat} <a href="${cel}">ev.ottbenjamin.hu${ut}</a></p>
     <p><a href="${cel}">${szoveg.tovabb}</a></p>
   </body>
