@@ -19,6 +19,17 @@ test('no phone link, no downloadable CV; the CV request is an e-mail', async ({ 
   await expect(cv).toHaveText(/CV-t kérek/)
 })
 
+test('the CV request goes to the cv@ address, shown as text too, and no employer is named', async ({ page }) => {
+  await page.goto('/')
+  const gomb = page.locator('.kapcsolat a[data-cv]')
+  await expect(gomb).toHaveAttribute('href', 'mailto:cv@ottbenjamin.hu?subject=CV-k%C3%A9r%C3%A9s')
+  await expect(page.locator('.kapcsolat .kicsi')).toContainText('cv@ottbenjamin.hu')
+  await expect(page.locator('[data-cv][href^="mailto:"]')).toHaveCount(1)
+  // The current employers stay unnamed on the public page (project rule); the open-question marker is gone.
+  const szoveg = await page.locator('body').innerText()
+  expect(szoveg).not.toMatch(/HM EI|Voltrack|\[KÉRDÉS/)
+})
+
 test('without a fast GPU the world stays closed and the 2D trace is the picture', async ({ page }) => {
   await page.goto('/')
   await page.waitForTimeout(1500)

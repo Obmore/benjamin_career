@@ -82,7 +82,7 @@ h1 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; font-weight: 680; l
 h1 em { font-style: normal; color: var(--arany); }
 .alcim { margin: 22px 0 30px; max-width: 640px; font-size: 19px; color: var(--tinta-2); }
 
-.meresor { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--vonal-eros); background: rgba(13, 9, 6, 0.92); }
+.meresor { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--vonal-eros); background: rgba(13, 9, 6, 0.92); }
 .meresor div { padding: 18px 28px; border-right: 1px solid var(--vonal); }
 .meresor div:last-child { border-right: 0; }
 .meresor dt { font: 500 13px/1 var(--betu); color: var(--arany); margin-bottom: 9px; }
@@ -117,10 +117,11 @@ section:not(.nyito) { width: var(--szel); margin: 0 auto; padding: 104px 0 24px;
 /* Timeline */
 .idovonal { list-style: none; padding: 0; position: relative; }
 .idovonal::before { content: ''; position: absolute; left: 132px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--arany), rgba(232, 180, 81, 0.15)); }
-.idovonal li { position: relative; display: grid; grid-template-columns: 112px 260px 1fr; gap: 0 40px; padding: 14px 0; border-bottom: 1px solid var(--vonal); }
+.idovonal li { position: relative; display: grid; grid-template-columns: 112px 290px 1fr; gap: 0 40px; padding: 14px 0; border-bottom: 1px solid var(--vonal); }
 .idovonal li::before { content: ''; position: absolute; left: 128px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--hatter); border: 1.5px solid var(--arany); }
 .idovonal time { font: 500 14px/1.7 var(--betu); font-variant-numeric: tabular-nums; color: var(--arany); }
 .idovonal b { font-weight: 620; }
+.idovonal b:last-child { grid-column: 2 / -1; }
 .idovonal span { color: var(--tinta-2); }
 
 /* Method */
@@ -156,6 +157,7 @@ section:not(.nyito) { width: var(--szel); margin: 0 auto; padding: 104px 0 24px;
   .meresor { grid-template-columns: 1fr 1fr; }
   .meresor div { padding: 12px 16px; border-bottom: 1px solid var(--vonal); }
   .meresor div:nth-child(2n) { border-right: 0; }
+  .meresor div:last-child { grid-column: 1 / -1; }
   .meresor dd { font-size: 13.5px; }
   section:not(.nyito) { width: calc(100% - 32px); padding-top: 72px; }
   .eset, .eset-abra { grid-template-columns: 1fr; }
@@ -164,6 +166,7 @@ section:not(.nyito) { width: var(--szel); margin: 0 auto; padding: 104px 0 24px;
   .idovonal::before { left: 5px; }
   .idovonal li { grid-template-columns: 1fr; padding-left: 26px; }
   .idovonal li::before { left: 1px; }
+  .idovonal b:last-child { grid-column: auto; }
   .lepesek { grid-template-columns: 1fr; }
   .lepesek li, .lepesek li + li { padding: 18px 0; border-right: 0; border-bottom: 1px solid var(--vonal); }
   .lab { width: calc(100% - 32px); }
