@@ -2,11 +2,10 @@
 
 Career portfolio of Benjámin Ott, electrical engineer: test and measurement automation.
 
-The page is an oscilloscope screen. The opening picture is a WebGL2 particle scene: a signal of gold dust runs from raw
-and noisy into a clean line and ends in the outline of an instrument (`src/vilag/`, ported from the engine of my earlier
-site). It loads after the page and only where it can do well; everywhere else (no WebGL2, a software renderer, data saver,
-a slow connection, a GPU that cannot keep up) the opening keeps its live 2D trace (`src/jel.ts`). Everything else is plain
-HTML, readable with no script at all.
+The opening picture is a WebGL2 particle scene: a signal of gold dust runs from raw and noisy into a clean line and ends
+in the outline of an instrument (`src/vilag/`, ported from the engine of my earlier site). It loads after the page and only
+where it can do well; everywhere else (no WebGL2, a software renderer, data saver, a slow connection, a GPU that cannot
+keep up) the opening keeps a live 2D trace (`src/jel.ts`). Everything else is plain HTML, readable with no script at all.
 
 ## How it is built
 
@@ -17,7 +16,7 @@ show that process as it happened.
 ## Stack
 
 - Vite + TypeScript, one static page, no framework.
-- Fonts: Archivo and Martian Mono (Fontsource, self-hosted).
+- Font: Archivo (Fontsource, self-hosted).
 - Tests: Playwright, desktop (1440 px) and phone (390 px).
 
 ## Commands
