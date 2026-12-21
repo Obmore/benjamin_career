@@ -30,6 +30,9 @@ npm run check     # build + privacy guard + e2e, the same as CI
 In a sandbox with its own Chromium: `CHROMIUM=/path/to/chrome npm run check`.
 Picture proof (desktop and phone, moving and reduced motion, the world on): `npm run build && node scripts/kepek.mjs`
 (`VILAG=0` for the 2D fallback).
+Share card (`public/og.jpg`, 1200 x 630, shot from the page's own opening): `npm run build && node scripts/og-kep.mjs`, then build again.
+Run it only when the opening or its headline changes. Chat apps cache the picture by its address, so a changed card needs a new file name
+(then change `og.jpg` in `index.html` and `e2e/seo.spec.ts` too).
 
 ## Where it is published
 
@@ -40,7 +43,14 @@ kept out of search engines. The custom domain itself is a setting of the reposit
 The service site used to be on `ottbenjamin.hu` and now lives on `ev.ottbenjamin.hu`. Fourteen of its old addresses (the list
 `REGI_CIMEK` in `vite.config.ts`: its sitemap and its four live demos) are real pages that answer 200 and forward to the same path on `ev`,
 keeping the query string and the hash; any other unknown path on `ottbenjamin.hu` or `www` is forwarded by the script in
-`public/404.html`, which Pages serves with a 404 status. CI also builds with `ELES=1`, so the live build cannot rot.
+`public/404.html`, which Pages serves with a 404 status. Two old routes about the CV and the experience (`SAJAT_CELOK`: `/cv/` and
+`/tapasztalat/`) stay on this site and land on its own sections (`#kapcsolat`, `#palya`). CI also builds with `ELES=1`, so the live
+build cannot rot.
+
+Search and share: the page has one canonical address (the apex) and Open Graph tags with the share card. The live build alone
+publishes `sitemap.xml` (the real pages, `OLDALAK` in `vite.config.ts`; never the forwarding pages above) and a `robots.txt` that
+allows crawling and names it; the preview has no sitemap and `Disallow: /`. `e2e/seo.spec.ts` checks both builds, and CI runs it
+against the `ELES=1` build too.
 
 ## Rules the checks enforce
 

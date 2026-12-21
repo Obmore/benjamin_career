@@ -7,6 +7,17 @@ import { defineConfig, type Plugin } from 'vite'
 const ELES = process.env.ELES === '1'
 const HOST = ELES ? 'ottbenjamin.hu' : 'career.ottbenjamin.hu'
 
+/**
+ * The real pages of the site, for sitemap.xml (live build only). Not the forwarding pages of the old service site (REGI_CIMEK below)
+ * and not 404.html: a sitemap lists the addresses that should be indexed here. A new page goes in this list and into e2e/seo.spec.ts.
+ */
+const OLDALAK = ['/']
+
+function sitemap(): string {
+  const cimek = OLDALAK.map((ut) => `  <url><loc>https://${HOST}${ut}</loc></url>`).join('\n')
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${cimek}\n</urlset>\n`
+}
+
 function cel(): Plugin {
   return {
     name: 'cel',
@@ -15,7 +26,12 @@ function cel(): Plugin {
     },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'CNAME', source: `${HOST}\n` })
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: ELES ? 'User-agent: *\nAllow: /\n' : 'User-agent: *\nDisallow: /\n' })
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: ELES ? `User-agent: *\nAllow: /\n\nSitemap: https://${HOST}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n',
+      })
+      if (ELES) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() })
     },
   }
 }
@@ -28,6 +44,7 @@ function cel(): Plugin {
  * e2e/regi-cimek.spec.ts holds the same list: change both together.
  */
 const EV = 'https://ev.ottbenjamin.hu'
+const APEX = 'https://ottbenjamin.hu/'
 const REGI_CIMEK = [
   'munkaim', 'megrendeles', 'cra-elozures', 'adatkezeles', 'impresszum', 'aszf',
   'en', 'en/works', 'en/packages', 'en/imprint',
@@ -35,9 +52,19 @@ const REGI_CIMEK = [
   'demos/lapszabaszat', 'demos/adatgyujto', 'demos/kezikonyv', 'demos/termekoldal-ellenorzo',
 ]
 
-function atiranyitoOldal(ut: string, angol: boolean): string {
-  const cel = `${EV}${ut}`
-  const szoveg = angol
+interface Sablon {
+  angol: boolean
+  /** The canonical address (never with a fragment) and the address the visitor is sent to (href, no-script refresh). */
+  canonical: string
+  cel: string
+  /** A JavaScript expression for the address to go to: it decides what happens to the visitor's own query string and hash. */
+  ugras: string
+  /** The address as shown in the sentence. */
+  megjelenit: string
+}
+
+function atiranyitoOldal(o: Sablon): string {
+  const szoveg = o.angol
     ? { lang: 'en', cim: 'This page has moved · Ott Benjámin', mondat: 'This page has moved to', tovabb: 'Continue' }
     : { lang: 'hu', cim: 'Átköltözött oldal · Ott Benjámin', mondat: 'Ez az oldal átköltözött:', tovabb: 'Tovább' }
   return `<!doctype html>
@@ -46,9 +73,9 @@ function atiranyitoOldal(ut: string, angol: boolean): string {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${szoveg.cim}</title>
-    <link rel="canonical" href="${cel}" />
-    <script>location.replace(${JSON.stringify(cel)} + location.search + location.hash)</script>
-    <noscript><meta http-equiv="refresh" content="0; url=${cel}" /></noscript>
+    <link rel="canonical" href="${o.canonical}" />
+    <script>location.replace(${o.ugras})</script>
+    <noscript><meta http-equiv="refresh" content="0; url=${o.cel}" /></noscript>
     <style>
       body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 18px; padding: 24px; background: #120d08; color: #f3e9d8; font: 400 17px/1.55 system-ui, sans-serif; }
       p { margin: 0; }
@@ -56,11 +83,32 @@ function atiranyitoOldal(ut: string, angol: boolean): string {
     </style>
   </head>
   <body>
-    <p>${szoveg.mondat} <a href="${cel}">ev.ottbenjamin.hu${ut}</a></p>
-    <p><a href="${cel}">${szoveg.tovabb}</a></p>
+    <p>${szoveg.mondat} <a href="${o.cel}">${o.megjelenit}</a></p>
+    <p><a href="${o.cel}">${szoveg.tovabb}</a></p>
   </body>
 </html>
 `
+}
+
+/** An old service-site address that moved to the same path on ev. */
+function evOldal(ut: string, angol: boolean): string {
+  const cel = `${EV}${ut}`
+  return atiranyitoOldal({ angol, canonical: cel, cel, ugras: `${JSON.stringify(cel)} + location.search + location.hash`, megjelenit: `ev.ottbenjamin.hu${ut}` })
+}
+
+/**
+ * Two old service-site routes that were about the CV and the experience. They land on this page's own sections: the CV is sent on request
+ * (the contact section holds the request), the experience is the track record. The query string of a mailed link survives; the section
+ * comes from here, not from the old link. e2e/regi-cimek.spec.ts holds the same list: change both together.
+ */
+const SAJAT_CELOK = [
+  { ut: 'cv', szakasz: 'kapcsolat' },
+  { ut: 'tapasztalat', szakasz: 'palya' },
+]
+
+function sajatOldal(szakasz: string): string {
+  const cel = `/#${szakasz}`
+  return atiranyitoOldal({ angol: false, canonical: APEX, cel, ugras: `${JSON.stringify('/')} + location.search + ${JSON.stringify(`#${szakasz}`)}`, megjelenit: `ottbenjamin.hu${cel}` })
 }
 
 function atiranyitok(): Plugin {
@@ -69,7 +117,10 @@ function atiranyitok(): Plugin {
     generateBundle() {
       for (const ut of REGI_CIMEK) {
         const angol = ut === 'en' || ut.startsWith('en/')
-        this.emitFile({ type: 'asset', fileName: `${ut}/index.html`, source: atiranyitoOldal(`/${ut}/`, angol) })
+        this.emitFile({ type: 'asset', fileName: `${ut}/index.html`, source: evOldal(`/${ut}/`, angol) })
+      }
+      for (const { ut, szakasz } of SAJAT_CELOK) {
+        this.emitFile({ type: 'asset', fileName: `${ut}/index.html`, source: sajatOldal(szakasz) })
       }
     },
   }

@@ -24,6 +24,38 @@ for (const ut of REGI) {
   })
 }
 
+// Two old routes were about the CV and the experience: on this site they land on the page's own sections, never on ev.
+// The list is the same as SAJAT_CELOK in vite.config.ts: change both together.
+const SAJAT = [
+  { ut: '/cv/', szakasz: 'kapcsolat' },
+  { ut: '/tapasztalat/', szakasz: 'palya' },
+]
+for (const { ut, szakasz } of SAJAT) {
+  test(`${ut} answers 200 and lands on the #${szakasz} section of this page`, async ({ page, request }) => {
+    const valasz = await request.get(ut)
+    expect(valasz.status()).toBe(200)
+    const html = await valasz.text()
+    expect(html).toContain('<link rel="canonical" href="https://ottbenjamin.hu/" />')
+    expect(html).not.toMatch(/noindex/i)
+    expect(html).not.toContain('ev.ottbenjamin.hu')
+    // The query string of a mailed link survives; the section comes from here, not from the old link's own hash.
+    await page.goto(`${ut}?utm_source=level#maradjon-ki`)
+    await page.waitForURL(`/?utm_source=level#${szakasz}`)
+    await expect(page.locator(`section#${szakasz}`)).toHaveCount(1)
+    await expect(page.locator(`section#${szakasz}`)).toBeInViewport()
+  })
+}
+
+for (const { ut, szakasz } of SAJAT) {
+  test(`with no script ${ut} still lands on the #${szakasz} section (a meta refresh inside noscript)`, async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false })
+    const page = await ctx.newPage()
+    await page.goto(ut)
+    await page.waitForURL(`/#${szakasz}`)
+    await ctx.close()
+  })
+}
+
 test('with no script the page still forwards (a meta refresh inside noscript)', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false })
   await ctx.route(`${EV}/**`, (route) => route.fulfill(EV_VALASZ))

@@ -26,4 +26,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run check
       # The live build (ELES=1) must stay buildable: it refuses an open owner question, so this step is red while one is left.
-      - run: ELES=1 npm run build && ELES=1 npm run check:privacy
+      # Its search and share files (sitemap.xml, robots.txt, canonical, share card) are only produced and checked here.
+      - run: ELES=1 npm run build && ELES=1 npm run check:privacy && ELES=1 npx playwright test e2e/seo.spec.ts --project=asztal
