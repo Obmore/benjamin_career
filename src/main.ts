@@ -4,36 +4,37 @@ import { nyitoIndit } from './nyito.ts'
 const MOZGAS_KULCS = 'mozgas'
 const csokkentett = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-function mozgasKi(): boolean {
-  try {
-    return localStorage.getItem(MOZGAS_KULCS) === 'ki'
-  } catch {
-    return false
-  }
+let mozgasKi = false
+try {
+  mozgasKi = localStorage.getItem(MOZGAS_KULCS) === 'ki'
+} catch {
+  /* storage blocked: nothing is remembered */
 }
 
-const mozoghat = (): boolean => !csokkentett.matches && !mozgasKi()
+const mozoghat = (): boolean => !csokkentett.matches && !mozgasKi
 
 const nyitoElem = document.getElementById('nyito')
-const nyito = nyitoElem && nyitoIndit(nyitoElem, mozoghat)
+const nyito = nyitoElem && nyitoIndit(nyitoElem, mozoghat, () => mozgasGomb())
 csokkentett.addEventListener('change', () => { nyito?.allit(); mozgasGomb() })
 
 const dontes = document.querySelector<HTMLElement>('.dontes')
 if (dontes) dontesIndit(dontes)
 
-// "Mozgás" switch: the visitor's own choice, kept on this device only.
+// "Mozgás" switch: the visitor's own choice, kept on this device only. Disabled where the picture stays still anyway.
 const gomb = document.querySelector<HTMLButtonElement>('button.mozgas')
 function mozgasGomb(): void {
   if (!gomb) return
-  const be = mozoghat()
+  const kepes = !csokkentett.matches && nyito?.kepes() !== false
+  const be = kepes && !mozgasKi
   gomb.textContent = be ? 'Mozgás: be' : 'Mozgás: ki'
   gomb.setAttribute('aria-pressed', String(be))
-  gomb.disabled = csokkentett.matches
+  gomb.disabled = !kepes
 }
 gomb?.addEventListener('click', () => {
+  mozgasKi = !mozgasKi
   try {
-    if (mozgasKi()) localStorage.removeItem(MOZGAS_KULCS)
-    else localStorage.setItem(MOZGAS_KULCS, 'ki')
+    if (mozgasKi) localStorage.setItem(MOZGAS_KULCS, 'ki')
+    else localStorage.removeItem(MOZGAS_KULCS)
   } catch {
     /* storage blocked: the switch then only lasts for this page view */
   }

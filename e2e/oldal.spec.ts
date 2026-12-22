@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { porFeny } from './por.ts'
 
 test('the first screen has real text at once, without JavaScript', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false })
@@ -55,6 +56,10 @@ test('without a fast GPU the opening keeps its still picture, dust and data line
     return n
   })
   expect(pontok).toBeGreaterThan(300)
+  // Above the letter there is only dust.
+  expect(await porFeny(page, 'canvas.racs')).toBeGreaterThan(300)
+  await expect(page.locator('button.mozgas')).toBeDisabled()
+  await expect(page.locator('button.mozgas')).toHaveText('Mozgás: ki')
 })
 
 test('the example on the opening is the example page\'s first case, word for word', async ({ page }) => {
