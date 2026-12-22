@@ -16,6 +16,7 @@
   --vonal: #cdd7f5;
   --arnyek: 0 24px 50px -20px rgb(2 11 58 / 0.6);
   --betu: 'Geologica Variable', system-ui, sans-serif;
+  --nyil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   --szel: 64px;
   color-scheme: light;
 }
@@ -44,20 +45,23 @@ b { font-weight: 500; }
 .menu { margin-left: auto; display: flex; gap: 34px; }
 .menu a { text-decoration: none; padding: 12px 0; }
 .menu a:hover { text-decoration: underline; text-underline-offset: 8px; }
-.menu-gomb { display: none; }
 
-/* Keys */
-.gomb {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 1px solid currentColor; border-radius: 2px;
-  background: transparent; color: inherit; font: 500 16px/1.2 var(--betu); text-decoration: none; white-space: nowrap; cursor: pointer;
+
+/* Keys: one white box for the main step, everything else is a word on the same dots as the data lines */
+.gomb, .menu-gomb, .mozgas {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit;
+  font: 500 16px/1.2 var(--betu); white-space: nowrap; text-decoration: underline dotted 2px; text-underline-offset: 9px; cursor: pointer;
 }
-.gomb.fo { background: var(--papir); border-color: var(--papir); color: var(--kek-mely); }
-.gomb:hover { background: var(--papir); border-color: var(--papir); color: var(--kek-mely); }
-.gomb.fo:hover { background: var(--jeloles); border-color: var(--jeloles); }
+:is(.gomb, .menu-gomb, .mozgas):hover { text-decoration: underline solid 2px; }
+.gomb.fo { padding: 0 22px; background: var(--papir); color: var(--kek-mely); text-decoration: none; }
+.gomb.fo:hover { background: var(--jeloles); }
+.gomb[data-cv]::after { content: ''; flex: none; width: 16px; height: 16px; margin-left: 10px; background: currentColor; mask: var(--nyil); }
 @media (prefers-reduced-motion: no-preference) {
-  .gomb { transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+  .gomb.fo { transition: background-color 0.15s; }
 }
-.gombok { width: fit-content; max-width: 100%; display: flex; flex-wrap: wrap; gap: 14px; }
+.gombok { width: fit-content; max-width: 100%; display: flex; flex-wrap: wrap; gap: 14px 30px; }
+
+@media (min-width: 861px) { .menu-gomb { display: none; } }
 
 /* Opening: the dust runs into the letter, dotted lines carry its data to the check and to the approval (src/nyito.ts) */
 .nyito { position: relative; overflow: hidden; padding: 34px var(--szel) 56px; background: linear-gradient(var(--kek-fent), var(--kek-kozep) 45%, var(--kek-lent)); }
@@ -70,22 +74,27 @@ h1 { width: fit-content; font-size: clamp(41px, 4.86vw, 78px); line-height: 1.06
 
 .munka { position: relative; display: grid; grid-template-columns: minmax(340px, 400px) minmax(300px, 1fr) 280px; gap: 0 clamp(80px, 24.4vw - 201px, 190px); padding-top: 74px; }
 .lepes { width: fit-content; margin-bottom: 16px; font-size: 21px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.5; }
-.level { padding: 22px 26px; border-radius: 2px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); font-size: 15.5px; line-height: 1.68; }
+.munka > div { display: flex; flex-direction: column; }
+.level, .dontes { flex: 1; }
+.level { padding: 24px 26px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); font-size: 16px; line-height: 1.75; }
+.level-fej + p { margin-bottom: 8px; }
 .level-fej { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--vonal); font-size: 13.5px; line-height: 1.5; color: var(--halvany); }
-mark { padding: 2px 0; background: var(--jeloles); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.tetel { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 11px 16px; border-radius: 2px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); }
+/* The requests are underlined with the same dots that carry them on. */
+mark { background: none; color: inherit; text-decoration: underline dotted var(--kek) 2px; text-underline-offset: 5px; text-decoration-skip-ink: none; }
+.tetel { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 11px 16px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); }
 .tetel + .tetel { margin-top: 12px; }
 .tetel b { font-size: 16px; }
 .tetel span { grid-column: 1; font-size: 14px; color: var(--halvany); }
 .tetel i { grid-area: 1 / 2 / 3; font-style: normal; font-weight: 500; font-size: 14.5px; color: var(--kek); }
 .tetel i::before { content: ''; display: inline-block; width: 12px; height: 6px; margin-right: 7px; border: solid; border-width: 0 0 2px 2px; transform: rotate(-48deg) translate(3px, -3px); }
-.osszesen b { grid-column: 1 / -1; font-size: 19px; }
-.jovahagyas { align-self: center; }
-.dontes { display: grid; align-content: start; padding: 24px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 2px; background: var(--kek-mely); box-shadow: var(--arnyek); }
+.osszesen b { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font-size: 19px; }
+.osszesen span { font-size: inherit; color: var(--kek); }
+.dontes { display: grid; grid-template: auto 1fr auto auto / auto auto; justify-content: space-between; padding: 24px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 4px; background: var(--kek-mely); box-shadow: var(--arnyek); }
 .dontes b { font-size: 25px; font-weight: 300; letter-spacing: -0.03em; }
 .dontes p { margin: 2px 0 18px; font-size: 15px; color: var(--kek-tinta); }
-.dontes .gomb { min-height: 48px; border-color: rgb(255 255 255 / 0.5); }
-.dontes .gomb + .gomb { margin-top: 10px; }
+.dontes :is(b, p, .fo) { grid-column: 1 / -1; }
+.dontes .gomb { min-height: 48px; justify-self: start; }
+.dontes .fo { justify-self: stretch; margin-bottom: 8px; }
 .forras { grid-column: 1 / -1; margin-top: 22px; font-size: 14px; color: var(--kek-tinta); }
 
 /* Three facts */
@@ -136,11 +145,9 @@ mark { padding: 2px 0; background: var(--jeloles); color: inherit; -webkit-box-d
 .kapcsolat .szakasz-cim { margin-bottom: 24px; color: inherit; }
 .kapcsolat p { max-width: 640px; margin-bottom: 26px; font-size: 21px; }
 .kapcsolat p.kicsi { margin: 22px 0 0; font-size: 16px; }
-.kapcsolat .gomb:not(.fo, :hover) { background: var(--kek); }
 .lab { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px var(--szel) 28px; font-size: 14px; color: var(--kek-tinta); }
-.mozgas { margin-left: auto; min-height: 44px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 0.5); border-radius: 2px; background: transparent; color: var(--papir); font: 400 14px var(--betu); cursor: pointer; }
-.mozgas:hover:enabled { background: var(--kek-mely); }
-.mozgas:disabled { cursor: default; opacity: 0.8; }
+.mozgas { margin-left: auto; min-height: 44px; color: var(--papir); font-size: 14px; font-weight: 400; text-underline-offset: 6px; }
+.mozgas:disabled { text-decoration: none; cursor: default; }
 
 @media (min-width: 1700px) {
   :root { --szel: calc((100vw - 1560px) / 2); }
@@ -170,7 +177,7 @@ mark { padding: 2px 0; background: var(--jeloles); color: inherit; -webkit-box-d
 }
 @media (max-width: 860px) {
   .fej-gomb { display: none; }
-  .menu-gomb { display: inline-grid; place-items: center; margin-left: auto; min-width: 72px; min-height: 44px; border: 1px solid rgb(255 255 255 / 0.6); border-radius: 2px; background: transparent; color: inherit; font: 500 15px var(--betu); cursor: pointer; }
+  .menu-gomb { justify-content: flex-end; margin-left: auto; min-width: 64px; text-underline-offset: 7px; }
   .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--kek-mely); }
   .menu.nyitva { display: flex; }
   .menu a { padding: 15px var(--szel); font-size: 17px; border-top: 1px solid rgb(255 255 255 / 0.18); }
@@ -183,13 +190,15 @@ mark { padding: 2px 0; background: var(--jeloles); color: inherit; -webkit-box-d
   .nyito { padding-top: 22px; padding-bottom: 36px; }
   h1 { font-size: clamp(34px, 10.5vw, 56px); }
   .alcim { margin: 18px 0 22px; font-size: 17px; }
-  .nyito-szoveg .gomb { min-height: 48px; padding: 0 16px; }
+  .gombok { column-gap: 22px; }
+  .nyito-szoveg .gomb.fo { padding: 0 18px; }
   .lepes { margin-bottom: 12px; font-size: 19px; }
   .level { padding: 16px 18px; }
-  .tetel { padding: 10px 12px; }
+  .tetel { padding: 10px; column-gap: 6px; }
   .tetel + .tetel { margin-top: 9px; }
-  .tetel b { font-size: 15px; }
-  .osszesen b { font-size: 19px; }
+  .tetel b { font-size: 14.5px; }
+  .tetel i { font-size: 14px; }
+  .osszesen b { font-size: 18px; }
   .meresor { grid-template-columns: 1fr; gap: 20px; padding-top: 32px; padding-bottom: 36px; }
   .meresor dd { font-size: 17.5px; }
   .esetek, .palya, .modszer { padding-top: 72px; }
