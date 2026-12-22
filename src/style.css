@@ -87,6 +87,7 @@ h1 em { font-style: normal; color: var(--arany); }
 .meresor div:last-child { border-right: 0; }
 .meresor dt { font: 500 13px/1 var(--betu); color: var(--arany); margin-bottom: 9px; }
 .meresor dd { font-size: 15.5px; line-height: 1.35; }
+.meresor .egyben { white-space: nowrap; }
 
 /* Sections */
 section:not(.nyito) { width: var(--szel); margin: 0 auto; padding: 104px 0 24px; }
@@ -99,7 +100,6 @@ section:not(.nyito) { width: var(--szel); margin: 0 auto; padding: 104px 0 24px;
 .eset + .eset { padding-top: 48px; border-top: 1px dashed var(--vonal); }
 .eset-fej { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 500 14px/1.5 var(--betu); color: var(--arany); margin-bottom: 14px; }
 .eset-fej span:last-child { color: var(--halvany); }
-.fejlodo { font-weight: 500; color: var(--cian); }
 .eset h3 { grid-column: 1; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; font-weight: 660; letter-spacing: -0.015em; }
 .eset-bevezeto { grid-column: 1; margin-top: 14px; color: var(--tinta-2); }
 .sorok { grid-column: 1; margin-top: 24px; border-top: 1px solid var(--vonal); }
@@ -126,7 +126,7 @@ section:not(.nyito) { width: var(--szel); margin: 0 auto; padding: 104px 0 24px;
 
 /* Method */
 .lepesek { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: l; border-top: 1px solid var(--vonal); }
-.lepesek li { counter-increment: l; padding: 22px 24px 26px 0; border-right: 1px solid var(--vonal); display: grid; gap: 8px; }
+.lepesek li { counter-increment: l; padding: 22px 24px 26px 0; border-right: 1px solid var(--vonal); display: grid; align-content: start; gap: 8px; }
 .lepesek li + li { padding-left: 24px; }
 .lepesek li:last-child { border-right: 0; }
 .lepesek li::before { content: '0' counter(l); font: 500 13px/1 var(--betu); color: var(--arany); }

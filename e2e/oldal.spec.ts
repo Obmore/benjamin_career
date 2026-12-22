@@ -27,8 +27,8 @@ test('the CV request goes to the cv@ address, shown as text too, and the current
   await expect(page.locator('[data-cv][href^="mailto:"]')).toHaveCount(1)
   // The two current jobs are described, not named, on the public page (project rule).
   const palya = page.locator('.idovonal li')
-  await expect(palya.nth(0)).toContainText('Gyártáshoz közeli mérnöki munka')
-  await expect(palya.nth(1)).toContainText('Részmunkaidős mérnöki megbízás')
+  await expect(palya.nth(0)).toContainText('Műszaki projektmenedzser, főállásban')
+  await expect(palya.nth(1)).toContainText('Részmunkaidős megbízás egy energetikai cégnél')
   // No open owner question may reach the page.
   expect(await page.locator('body').innerText()).not.toContain('[KÉRDÉS')
 })

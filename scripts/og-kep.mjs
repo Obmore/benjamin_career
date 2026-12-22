@@ -1,13 +1,13 @@
-// Share-card picture (Open Graph / Twitter): serves dist/ and shoots the opening at 1200x630 into public/og.jpg.
+// Share-card picture (Open Graph / Twitter): serves dist/ and shoots the opening at 1200x630 into public/og-ai.jpg.
 // It is the page's own opening, not a separate design: the same 3D picture (one still frame, reduced motion), the name and the headline.
 // Only the navigation, the CV key, the sub-line, the case keys and the facts strip are hidden, and the headline is set at the page's own
-// largest size (60 px, as on a wide screen), so it breaks into the same three lines; no text is added.
+// largest size (60 px, as on a wide screen), so it breaks into the same lines; no text is added.
 // Usage: npm run build && node scripts/og-kep.mjs [outFile]   (cloud: CHROMIUM=/opt/pw-browsers/chromium)
 // Then build again, so the new picture is in dist/. Run it only when the opening or its headline changes.
 import { preview } from 'vite'
 import { chromium } from '@playwright/test'
 
-const out = process.argv[2] ?? 'public/og.jpg'
+const out = process.argv[2] ?? 'public/og-ai.jpg'
 const server = await preview({ preview: { port: 4323, strictPort: true }, logLevel: 'silent' })
 const url = 'http://localhost:4323/'
 const browser = await chromium.launch({
