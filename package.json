@@ -13,7 +13,7 @@
     "check": "npm run build && npm run check:privacy && npm run test:e2e"
   },
   "devDependencies": {
-    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/geologica": "^5.3.1",
     "@playwright/test": "1.63.0",
     "@types/node": "^24.19.5",
     "typescript": "~6.0.2",

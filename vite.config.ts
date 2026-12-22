@@ -77,7 +77,7 @@ function atiranyitoOldal(o: Sablon): string {
     <script>location.replace(${o.ugras})</script>
     <noscript><meta http-equiv="refresh" content="0; url=${o.cel}" /></noscript>
     <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 18px; padding: 24px; background: #120d08; color: #f3e9d8; font: 400 17px/1.55 system-ui, sans-serif; }
+      body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 18px; padding: 24px; background: #0a2fbf; color: #fff; font: 400 17px/1.55 system-ui, sans-serif; }
       p { margin: 0; }
       a { color: inherit; }
     </style>
