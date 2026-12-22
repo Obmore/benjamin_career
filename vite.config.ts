@@ -11,7 +11,7 @@ const HOST = ELES ? 'ottbenjamin.hu' : 'career.ottbenjamin.hu'
  * The real pages of the site, for sitemap.xml (live build only). Not the forwarding pages of the old service site (REGI_CIMEK below)
  * and not 404.html: a sitemap lists the addresses that should be indexed here. A new page goes in this list and into e2e/seo.spec.ts.
  */
-const OLDALAK = ['/']
+const OLDALAK = ['/', '/ajanlatkeres/', '/ajanlatkeres/en/']
 
 function sitemap(): string {
   const cimek = OLDALAK.map((ut) => `  <url><loc>https://${HOST}${ut}</loc></url>`).join('\n')
