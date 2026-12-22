@@ -68,7 +68,7 @@ test('the share picture is a 1200 x 630 JPEG of a few hundred KB at most', async
   expect(jpegMeret(kep)).toEqual({ w: 1200, h: 630 })
 })
 
-test('robots.txt and sitemap.xml: the live build lists its one real page, the preview stays closed', async ({ request }) => {
+test('robots.txt and sitemap.xml: the live build lists its real pages, the preview stays closed', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text()
   const sitemap = await request.get('/sitemap.xml')
   if (ELES) {
@@ -79,7 +79,7 @@ test('robots.txt and sitemap.xml: the live build lists its one real page, the pr
     expect(sitemap.headers()['content-type']).toContain('xml')
     // Only real pages: no forwarding page of the old service site (see REGI_CIMEK in vite.config.ts), no 404 page.
     const cimek = [...(await sitemap.text()).matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])
-    expect(cimek).toEqual([APEX])
+    expect(cimek).toEqual([APEX, `${APEX}ajanlatkeres/`, `${APEX}ajanlatkeres/en/`])
   } else {
     expect(robots).toContain('Disallow: /')
     expect(robots).not.toContain('Sitemap')
