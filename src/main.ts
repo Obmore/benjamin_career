@@ -1,4 +1,5 @@
-import { jelLetrehoz } from './jel.ts'
+import { dontesIndit } from './dontes.ts'
+import { nyitoIndit } from './nyito.ts'
 
 const MOZGAS_KULCS = 'mozgas'
 const csokkentett = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -13,62 +14,12 @@ function mozgasKi(): boolean {
 
 const mozoghat = (): boolean => !csokkentett.matches && !mozgasKi()
 
-const canvas = document.querySelector<HTMLCanvasElement>('canvas.jel')
-const szoveg = document.querySelector<HTMLElement>('.nyito-szoveg')
-// While the 3D world is on screen the 2D trace (the plain fallback) rests.
-let vilagBe = false
-const jel = canvas ? jelLetrehoz(canvas, szoveg, () => mozoghat() && !vilagBe) : null
-jel?.indit()
-let vilag: { allit(): void } | null = null
-const mindent = (): void => {
-  jel?.allit()
-  vilag?.allit()
-}
-csokkentett.addEventListener('change', () => { mindent(); mozgasGomb() })
+const nyitoElem = document.getElementById('nyito')
+const nyito = nyitoElem && nyitoIndit(nyitoElem, mozoghat)
+csokkentett.addEventListener('change', () => { nyito?.allit(); mozgasGomb() })
 
-// The 3D world (src/vilag) is loaded after the page, and only where it can do well: WebGL2, no data saver, no slow connection.
-// If its first frame is not on screen within 20 s, the 2D trace simply stays.
-interface Halozat { saveData?: boolean; effectiveType?: string }
-function vilagJohet(): boolean {
-  const h = (navigator as Navigator & { connection?: Halozat }).connection
-  if (h?.saveData || h?.effectiveType === '2g' || h?.effectiveType === 'slow-2g') return false
-  return 'WebGL2RenderingContext' in window
-}
-const vaszon = document.querySelector<HTMLCanvasElement>('canvas.vilag')
-const nyito = document.getElementById('nyito')
-function vilagBetolt(): void {
-  if (!vaszon || !nyito || !szoveg || !vilagJohet()) return
-  let lejart = false
-  const ora = window.setTimeout(() => { lejart = true }, 20000)
-  import('./vilag/motor.ts')
-    .then(({ vilagIndit }) =>
-      vilagIndit({
-        vaszon,
-        nyito,
-        szoveg,
-        mozoghat,
-        kesz: () => {
-          if (lejart) return
-          window.clearTimeout(ora)
-          vilagBe = true
-          document.documentElement.classList.add('vilag-be')
-          jel?.allit()
-        },
-        bezart: () => {
-          vilagBe = false
-          vilag = null
-          document.documentElement.classList.remove('vilag-be')
-          jel?.allit()
-        },
-      }),
-    )
-    .then((v) => {
-      if (v && !lejart) vilag = v
-    })
-    .catch(() => { /* the 2D trace stays */ })
-}
-if (document.readyState === 'complete') vilagBetolt()
-else window.addEventListener('load', vilagBetolt, { once: true })
+const dontes = document.querySelector<HTMLElement>('.dontes')
+if (dontes) dontesIndit(dontes)
 
 // "Mozgás" switch: the visitor's own choice, kept on this device only.
 const gomb = document.querySelector<HTMLButtonElement>('button.mozgas')
@@ -87,7 +38,7 @@ gomb?.addEventListener('click', () => {
     /* storage blocked: the switch then only lasts for this page view */
   }
   mozgasGomb()
-  mindent()
+  nyito?.allit()
 })
 mozgasGomb()
 

@@ -2,10 +2,12 @@
 
 Career portfolio of Benjámin Ott, an electrical engineer who builds AI automation.
 
-The opening picture is a WebGL2 particle scene: a signal of gold dust runs from raw and noisy into a clean line and ends
-in the outline of an instrument (`src/vilag/`, ported from the engine of my earlier site). It loads after the page and only
-where it can do well; everywhere else (no WebGL2, a software renderer, data saver, a slow connection, a GPU that cannot
-keep up) the opening keeps a live 2D trace (`src/jel.ts`). Everything else is plain HTML, readable with no script at all.
+The opening shows what I build, on a real run of my own example (`public/ajanlatkeres/`): loose dust runs into a customer's letter,
+dotted lines carry each request to its check, and everything ends at a person who approves. The letter, the checks and the approval are
+plain HTML. Behind them, one 2D canvas draws the dotted ground (`src/allokep.ts`) and a small WebGL2 program moves the dust and the dots
+(`src/folyam-gl.ts`). The paths are measured from the page itself (`src/elrendezes.ts`), so they follow every screen width. Where the
+picture should not move (reduced motion, the visitor's switch) or cannot (no WebGL2, a software renderer, a device that cannot keep up),
+the 2D canvas draws the same picture as one still frame.
 
 ## How it is built
 
@@ -16,7 +18,7 @@ show that process as it happened.
 ## Stack
 
 - Vite + TypeScript, one static page, no framework.
-- Font: Archivo (Fontsource, self-hosted).
+- Font: Geologica (Fontsource, self-hosted).
 - Tests: Playwright, desktop (1440 px) and phone (390 px).
 
 ## Commands
@@ -28,11 +30,10 @@ npm run check     # build + privacy guard + e2e, the same as CI
 ```
 
 In a sandbox with its own Chromium: `CHROMIUM=/path/to/chrome npm run check`.
-Picture proof (desktop and phone, moving and reduced motion, the world on): `npm run build && node scripts/kepek.mjs`
-(`VILAG=0` for the 2D fallback).
-Share card (`public/og-ai.jpg`, 1200 x 630, shot from the page's own opening): `npm run build && node scripts/og-kep.mjs`, then build again.
+Picture proof (desktop and phone, moving and reduced motion): `npm run build && node scripts/kepek.mjs`.
+Share card (`public/og-kek.jpg`, 1200 x 630, shot from the page's own opening): `npm run build && node scripts/og-kep.mjs`, then build again.
 Run it only when the opening or its headline changes. Chat apps cache the picture by its address, so a changed card needs a new file name
-(then change `og-ai.jpg` in `index.html` and `e2e/seo.spec.ts` too).
+(then change `og-kek.jpg` in `index.html` and `e2e/seo.spec.ts` too).
 
 ## Where it is published
 
@@ -58,7 +59,8 @@ against the `ELES=1` build too.
   the source or the build. The CV is sent on request, never published here.
 - With `ELES=1` (the live build) an open owner question, a visible `[KÉRDÉS: …]` marker, fails the build: drafts
   cannot go live by accident.
-- The first screen has real text without JavaScript; the page never scrolls sideways; neither the 2D trace nor the 3D
-  picture ever crosses the headline; reduced motion (or the visitor's "Mozgás: ki" switch) draws one still frame.
-- The world is tested on a software renderer through a test hook (`window.__vilagProba`) that only admits the slow
-  renderer; without it a software renderer keeps the 2D trace.
+- The first screen has real text without JavaScript; nothing sticks out sideways from 320 to 1920 px; the dust never touches a text;
+  reduced motion (or the visitor's "Mozgás: ki" switch) draws one still frame.
+- The example on the opening is the first case of the example page, word for word and sum for sum.
+- The moving picture is tested on a software renderer through a test hook (`window.__folyamProba`) that only admits the slow renderer;
+  without it a software renderer keeps the still picture.

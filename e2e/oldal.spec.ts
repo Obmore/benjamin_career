@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 test('the first screen has real text at once, without JavaScript', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false })
@@ -33,66 +33,116 @@ test('the CV request goes to the cv@ address, shown as text too, and the current
   expect(await page.locator('body').innerText()).not.toContain('[KÉRDÉS')
 })
 
-test('without a fast GPU the world stays closed and the 2D trace is the picture', async ({ page }) => {
-  await page.goto('/')
-  await page.waitForTimeout(1500)
-  await expect(page.locator('html')).not.toHaveClass(/vilag-be/)
-  await expect(page.locator('canvas.jel')).toBeVisible()
-})
+/** The still picture's pixels, as text. */
+const allokep = (page: Page): Promise<string> => page.locator('canvas.racs').evaluate((c: HTMLCanvasElement) => c.toDataURL())
 
-test('the page never scrolls sideways', async ({ page }) => {
+test('without a fast GPU the opening keeps its still picture, dust and data lines included', async ({ page }) => {
   await page.goto('/')
-  const tul = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
-  expect(tul).toBeLessThanOrEqual(0)
-})
-
-test('the trace stays above the headline', async ({ page }) => {
-  await page.goto('/')
-  const [jel, cim] = await Promise.all([
-    page.locator('canvas.jel').boundingBox(),
-    page.locator('.nyito-szoveg').boundingBox(),
-  ])
-  expect(jel && cim).toBeTruthy()
-  // The canvas covers the screen, but the drawing band ends above the text: sample the pixels under the H1.
-  const ures = await page.evaluate(() => {
-    const c = document.querySelector<HTMLCanvasElement>('canvas.jel')!
-    const t = document.querySelector<HTMLElement>('.nyito-szoveg')!
-    const ctx = c.getContext('2d')!
-    const k = c.width / c.clientWidth
-    const y = (t.getBoundingClientRect().top - c.getBoundingClientRect().top + 8) * k
-    const sav = ctx.getImageData(0, Math.round(y), c.width, Math.max(1, Math.round(c.height - y)))
-    let jelolt = 0
-    for (let i = 3; i < sav.data.length; i += 4) if (sav.data[i] > 40) jelolt++
-    return jelolt
+  await page.evaluate(() => document.fonts.ready)
+  await expect(page.locator('.nyito')).not.toHaveClass(/mozog/)
+  await expect(page.locator('canvas.folyam')).toBeHidden()
+  // Between the letter and the checks (or, in one column, left of the checks) there are bright dots.
+  const pontok = await page.evaluate(() => {
+    const c = document.querySelector<HTMLCanvasElement>('canvas.racs')!
+    const o = c.getBoundingClientRect()
+    const level = document.querySelector('.level')!.getBoundingClientRect()
+    const elso = document.querySelector('.tetel')!.getBoundingClientRect()
+    const k = c.width / o.width
+    const bal = level.right <= elso.left ? level.right : level.left
+    const d = c.getContext('2d')!.getImageData((bal - o.left + 1) * k, (elso.top - o.top) * k, (elso.left - bal - 2) * k, 200 * k).data
+    let n = 0
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 240) n++
+    return n
   })
-  expect(ures).toBe(0)
+  expect(pontok).toBeGreaterThan(300)
+})
+
+test('the example on the opening is the example page\'s first case, word for word', async ({ page }) => {
+  await page.goto('/ajanlatkeres/')
+  const eset = await page.evaluate(() => {
+    const { cases } = JSON.parse(document.getElementById('data')!.textContent!)
+    return cases.find((c: { id: string }) => c.id === 'tiszta')
+  })
+  await page.goto('/')
+  const sima = (s: string): string => s.replace(/\s+/g, ' ').trim()
+  const szoveg = async (s: string): Promise<string> => sima(await page.locator(s).innerText())
+  expect(await szoveg('.level')).toContain(sima(eset.letter.body))
+  const forint = (n: number): string => `nettó ${String(n).replace(/\B(?=(\d{3})+$)/g, ' ')} Ft`
+  for (const [i, sor] of eset.lines.entries()) {
+    const tetel = page.locator('.tetel').nth(i)
+    await expect(tetel.locator('b')).toHaveText(sor.what)
+    await expect(tetel.locator('span')).toHaveText(`${sor.quantity} ${sor.unit}, ${forint(sor.net)}`)
+    await expect(page.locator('.level mark').nth(i)).toHaveText(sor.words)
+  }
+  await expect(page.locator('.osszesen')).toHaveText(`Összesen ${forint(eset.lines.reduce((o: number, s: { net: number }) => o + s.net, 0))}`)
+})
+
+test('the approval decides on the spot, and can start again; without a script its keys are links', async ({ page, browser }) => {
+  await page.goto('/')
+  const doboz = page.locator('.dontes')
+  for (const [gomb, eredmeny] of [['Jóváhagyom a választ', 'Jóváhagyva'], ['Elutasítom', 'Elutasítva']]) {
+    await doboz.getByRole('button', { name: gomb }).click()
+    await expect(doboz.locator('b')).toHaveText(eredmeny)
+    await expect(doboz.locator('b')).toBeFocused()
+    await doboz.getByRole('button', { name: 'Újrakezdem' }).click()
+    await expect(doboz.getByRole('button', { name: gomb })).toBeFocused()
+  }
+  await expect(doboz.getByRole('link', { name: 'Javítok rajta' })).toHaveAttribute('href', '/ajanlatkeres/#tiszta')
+  const ctx = await browser.newContext({ javaScriptEnabled: false })
+  const nelkul = await ctx.newPage()
+  await nelkul.goto('/')
+  await expect(nelkul.locator('.dontes a[href="/ajanlatkeres/#tiszta"]')).toHaveCount(3)
+  await ctx.close()
+})
+
+test('nothing sticks out sideways at any width, not even clipped by the opening', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'one browser is enough: the widths are set here')
+  await page.goto('/')
+  for (const width of [320, 390, 700, 701, 860, 1024, 1279, 1280, 1366, 1440, 1700, 1920]) {
+    await page.setViewportSize({ width, height: 900 })
+    const kilog = await page.evaluate(() => {
+      const w = document.documentElement.clientWidth
+      const tul = [...document.querySelectorAll('body *')].filter((e) => {
+        const r = e.getBoundingClientRect()
+        return r.width > 0 && r.height > 0 && (r.right > w + 0.5 || (r.left < -0.5 && !e.matches('.ugras')))
+      })
+      return [document.documentElement.scrollWidth - w, ...tul.map((e) => e.className || e.tagName)]
+    })
+    expect(kilog, `at ${width} px`).toEqual([0])
+  }
+})
+
+test('the dust keeps clear of the texts', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  // The dotted ground (at most 0.42 strong) may run behind the captions, the dust may not touch anything readable.
+  const feny = await page.evaluate(() => {
+    const c = document.querySelector<HTMLCanvasElement>('canvas.racs')!
+    const o = c.getBoundingClientRect()
+    const k = c.width / o.width
+    return [...document.querySelectorAll('.nyito h1, .alcim, .nyito-szoveg .gombok, .lepes')].map((e) => {
+      const r = e.getBoundingClientRect()
+      const d = c.getContext('2d')!.getImageData((r.left - o.left) * k, (r.top - o.top) * k, r.width * k, r.height * k).data
+      let m = 0
+      for (let i = 3; i < d.length; i += 4) m = Math.max(m, d[i])
+      return m
+    })
+  })
+  expect(feny).toHaveLength(6)
+  for (const m of feny) expect(m).toBeLessThan(130)
 })
 
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
   test('draws one still frame and the motion switch is disabled', async ({ page }) => {
     await page.goto('/')
-    const kep1 = await page.locator('canvas.jel').evaluate((c: HTMLCanvasElement) => c.toDataURL())
+    await page.evaluate(() => document.fonts.ready)
+    const kep = await allokep(page)
     await page.waitForTimeout(400)
-    const kep2 = await page.locator('canvas.jel').evaluate((c: HTMLCanvasElement) => c.toDataURL())
-    expect(kep1).toBe(kep2)
-    expect(kep1.length).toBeGreaterThan(2000)
+    expect(await allokep(page)).toBe(kep)
+    expect(kep.length).toBeGreaterThan(20000)
     await expect(page.locator('button.mozgas')).toBeDisabled()
   })
-})
-
-test('the motion switch stops the trace and remembers it', async ({ page }) => {
-  await page.goto('/')
-  const gomb = page.locator('button.mozgas')
-  await expect(gomb).toHaveAttribute('aria-pressed', 'true')
-  await gomb.click()
-  await expect(gomb).toHaveAttribute('aria-pressed', 'false')
-  const kep1 = await page.locator('canvas.jel').evaluate((c: HTMLCanvasElement) => c.toDataURL())
-  await page.waitForTimeout(400)
-  const kep2 = await page.locator('canvas.jel').evaluate((c: HTMLCanvasElement) => c.toDataURL())
-  expect(kep1).toBe(kep2)
-  await page.reload()
-  await expect(page.locator('button.mozgas')).toHaveAttribute('aria-pressed', 'false')
 })
 
 test('phone menu opens, and Escape closes it and returns focus', async ({ page, isMobile }) => {

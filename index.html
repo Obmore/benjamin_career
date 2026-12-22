@@ -9,7 +9,7 @@
       content="Villamosmérnök vagyok, AI-automatizálást építek, és a hozzá tartozó projektet is viszem. Öt eset: mi volt a feladat, mit építettem, mi lett belőle."
     />
     <link rel="canonical" href="https://ottbenjamin.hu/" />
-    <!-- Share card (Open Graph; X reads these too and only adds the card type). Title and description are the two above; the picture is public/og-ai.jpg (scripts/og-kep.mjs), its alt text the headline. -->
+    <!-- Share card (Open Graph; X reads these too and only adds the card type). Title and description are the two above; the picture is public/og-kek.jpg (scripts/og-kep.mjs), its alt text the headline. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="hu_HU" />
     <meta property="og:url" content="https://ottbenjamin.hu/" />
@@ -18,14 +18,14 @@
       property="og:description"
       content="Villamosmérnök vagyok, AI-automatizálást építek, és a hozzá tartozó projektet is viszem. Öt eset: mi volt a feladat, mit építettem, mi lett belőle."
     />
-    <meta property="og:image" content="https://ottbenjamin.hu/og-ai.jpg" />
+    <meta property="og:image" content="https://ottbenjamin.hu/og-kek.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Villamosmérnök vagyok. AI-automatizálást építek." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#120d08" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0a2cb6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.ts"></script>
@@ -44,47 +44,86 @@
         <a href="#igy-dolgozom">Így dolgozom</a>
         <a href="#kapcsolat">Kapcsolat</a>
       </nav>
-      <a class="gomb fo fej-gomb" data-cv href="#kapcsolat">CV-t kérek <i aria-hidden="true">e-mail</i></a>
+      <a class="gomb fo fej-gomb" data-cv href="#kapcsolat">CV-t kérek</a>
       <button class="menu-gomb" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
     </header>
 
     <main id="tartalom">
       <section class="nyito" id="nyito" aria-labelledby="nyito-cim">
-        <div class="ernyo" aria-hidden="true">
-          <canvas class="jel" width="1440" height="560"></canvas>
-          <canvas class="vilag"></canvas>
-        </div>
+        <canvas class="racs" aria-hidden="true"></canvas>
+        <canvas class="folyam" aria-hidden="true"></canvas>
         <div class="nyito-szoveg">
           <h1 id="nyito-cim">
             Villamosmérnök vagyok.<br />
-            AI&#8209;automatizálást <em>építek</em>.
+            AI&#8209;automatizálást építek.
           </h1>
           <p class="alcim">
-            Főállásban műszaki projekteket viszek, mellette AI-asszisztenst fejlesztek egy energetikai cégnek.
+            Főállásban műszaki projekteket viszek, mellette AI&#8209;asszisztenst fejlesztek egy energetikai cégnek.
             Szoftverrel 2023 óta foglalkozom.
           </p>
           <div class="gombok">
             <a class="gomb fo" data-cv href="#kapcsolat">CV-t kérek</a>
-            <a class="gomb" href="#eset-01">Eset: AI-asszisztens <i aria-hidden="true">01</i></a>
+            <a class="gomb" href="#eset-01">Eset: AI&#8209;asszisztens</a>
           </div>
         </div>
-        <dl class="meresor" aria-label="Röviden">
-          <div><dt>AI</dt><dd>belső asszisztens egy energetikai cégnek, 2026</dd></div>
-          <div><dt>szoftver</dt><dd>Rollin, full-stack, <span class="egyben">2023–2025</span> (C#, SQL, Azure)</dd></div>
-          <div><dt>képzés</dt><dd>BME MSc villamosmérnök, kitüntetéses, 2025</dd></div>
-        </dl>
+
+        <!-- The AI example's "Tiszta kérés" case, word for word from public/ajanlatkeres/index.html: keep the letter, the lines and the sums the same there and here. -->
+        <div class="munka" role="group" aria-label="Ajánlatkérésből ellenőrzött ajánlat">
+          <div>
+            <p class="lepes">A levelet az AI olvassa,</p>
+            <div class="level">
+              <p class="level-fej">Feladó: Példa Vevő Kft.<br />Tárgy: Felújítás</p>
+              <p>Jó napot!</p>
+              <p>
+                Felújítunk, és ezekre lenne szükségem: <mark>a nyitott, fedetlen teraszra két falon kívüli dugalj</mark>,
+                <mark>a fürdőbe egy süllyesztett dugalj</mark>, <mark>a nappaliba hat süllyesztett, IP20-as dugalj</mark>,
+                <mark>a kerti szivattyúhoz pedig 25 m 3x2,5-ös kábel, ami végig a földben fut</mark>.
+              </p>
+              <p><mark>Mennyi lenne összesen?</mark></p>
+            </div>
+          </div>
+          <div class="tetelek">
+            <p class="lepes">a számokat program ellenőrzi,</p>
+            <ul>
+              <li class="tetel"><b>Dugalj, falon kívüli, IP65</b><span>2 db, nettó 8 341 Ft</span><i>Egyezik</i></li>
+              <li class="tetel"><b>Dugalj, süllyesztett, IP44</b><span>1 db, nettó 2 841 Ft</span><i>Egyezik</i></li>
+              <li class="tetel"><b>Dugalj, süllyesztett, IP20</b><span>6 db, nettó 8 493 Ft</span><i>Egyezik</i></li>
+              <li class="tetel"><b>Kábel, NYY-J 3×2,5 mm²</b><span>25 m, nettó 21 138 Ft</span><i>Egyezik</i></li>
+              <li class="tetel osszesen"><b>Összesen nettó 40 813 Ft</b></li>
+            </ul>
+          </div>
+          <div class="jovahagyas">
+            <p class="lepes">a választ ember hagyja jóvá.</p>
+            <div class="dontes">
+              <b>Te döntesz</b>
+              <p>Csak a jóváhagyásod hiányzik</p>
+              <a class="gomb fo" data-dontes="jovahagyom" href="/ajanlatkeres/#tiszta">Jóváhagyom a választ</a>
+              <a class="gomb" href="/ajanlatkeres/#tiszta">Javítok rajta</a>
+              <a class="gomb" data-dontes="elutasitom" href="/ajanlatkeres/#tiszta">Elutasítom</a>
+            </div>
+          </div>
+          <p class="forras">Rögzített futások, kitalált adatokkal. <a href="/ajanlatkeres/">Megnézem a példát</a></p>
+        </div>
       </section>
+
+      <dl class="meresor" aria-label="Röviden">
+        <div><dt>AI</dt><dd>belső asszisztens egy energetikai cégnek, 2026</dd></div>
+        <div><dt>szoftver</dt><dd>Rollin, full-stack, <span class="egyben">2023–2025</span> (C#, SQL, Azure)</dd></div>
+        <div><dt>képzés</dt><dd>BME MSc villamosmérnök, kitüntetéses, 2025</dd></div>
+      </dl>
 
       <section class="esetek" id="esetek" aria-labelledby="esetek-cim">
         <h2 id="esetek-cim" class="szakasz-cim">Esetek <span>öt eset</span></h2>
 
         <article class="eset" id="eset-01" aria-labelledby="eset-01-cim">
-          <header class="eset-fej"><span>eset 01 / 05</span><span>megbízás a saját vállalkozásomon keresztül · 2026</span></header>
-          <h3 id="eset-01-cim">AI-asszisztens, amely az üzemi adatokból válaszol</h3>
-          <p class="eset-bevezeto">
-            Egy energetikai cégnél több forrásból, kézzel kellett kikeresni az üzemi adatokat. Olyan belső asszisztenst
-            fejlesztek, amely magyar kérdésre megkeresi őket, és megmutatja, honnan valók.
-          </p>
+          <div class="eset-cim">
+            <h3 id="eset-01-cim">AI-asszisztens, amely az üzemi adatokból válaszol</h3>
+            <p class="eset-fej">megbízás a saját vállalkozásomon keresztül · 2026</p>
+            <p class="eset-bevezeto">
+              Egy energetikai cégnél több forrásból, kézzel kellett kikeresni az üzemi adatokat. Olyan belső asszisztenst
+              fejlesztek, amely magyar kérdésre megkeresi őket, és megmutatja, honnan valók.
+            </p>
+          </div>
           <dl class="sorok">
             <div><dt>feladat</dt><dd>Magyar kérdésből pontos lekérdezés, csak olvasási joggal. Olyan szám, amely nincs benne a lekérdezett adatokban, nem juthat el a felhasználóhoz.</dd></div>
             <div><dt>amit építettem</dt><dd>LLM-agent, amely több lépésben, tool callinggal kérdezi le az adatokat. A projektet is én vittem: heti sprintek, backlog, döntési napló. Egy kézzel vezetett napi és havi riportot is automatizáltam, egy kolléga képletei alapján.</dd></div>
@@ -94,12 +133,14 @@
         </article>
 
         <article class="eset" id="eset-02" aria-labelledby="eset-02-cim">
-          <header class="eset-fej"><span>eset 02 / 05</span><span>saját projekt · 2026</span></header>
-          <h3 id="eset-02-cim">Ajánlatkérésből ellenőrzött ajánlat</h3>
-          <p class="eset-bevezeto">
-            Egy kitalált villamossági nagykereskedőhöz érkező ajánlatkéréseket dolgoz fel. A levelet az AI olvassa, a számokat
-            program ellenőrzi, a választ ember hagyja jóvá. <a href="/ajanlatkeres/">Megnézem a példát</a>
-          </p>
+          <div class="eset-cim">
+            <h3 id="eset-02-cim">Ajánlatkérésből ellenőrzött ajánlat</h3>
+            <p class="eset-fej">saját projekt · 2026</p>
+            <p class="eset-bevezeto">
+              Egy kitalált villamossági nagykereskedőhöz érkező ajánlatkéréseket dolgoz fel. A levelet az AI olvassa, a számokat
+              program ellenőrzi, a választ ember hagyja jóvá. <a href="/ajanlatkeres/">Megnézem a példát</a>
+            </p>
+          </div>
           <dl class="sorok">
             <div><dt>feladat</dt><dd>Hétköznapi szavakkal írt levélből ajánlattervezet. Ha valami nem egyértelmű vagy nem egyezik, a rendszer álljon meg, és szóljon.</dd></div>
             <div><dt>amit csináltam</dt><dd>Én választottam a feladatot, és én hagytam jóvá a 14 ellenőrzési szabályt. A kódot, a szabályokat és a leveleket AI-eszközök írták.</dd></div>
@@ -109,13 +150,15 @@
         </article>
 
         <article class="eset" id="eset-03" aria-labelledby="eset-03-cim">
-          <header class="eset-fej"><span>eset 03 / 05</span><span>saját projekt · 2026</span></header>
-          <h3 id="eset-03-cim">AI-agentek irányítása: én specifikálok, ők fejlesztenek</h3>
-          <p class="eset-bevezeto">
-            A Rendben háztartási webalkalmazást (Expo, Cloudflare) külön szerepű AI-agentek készítik: tervezés, fejlesztés,
-            tesztelés, biztonsági átnézés, design. Én vagyok a termékgazda: én írom a specifikációt, és én döntök. Ez az
-            oldal is AI-agentekkel készül, a repója nyilvános.
-          </p>
+          <div class="eset-cim">
+            <h3 id="eset-03-cim">AI-agentek irányítása: én specifikálok, ők fejlesztenek</h3>
+            <p class="eset-fej">saját projekt · 2026</p>
+            <p class="eset-bevezeto">
+              A Rendben háztartási webalkalmazást (Expo, Cloudflare) külön szerepű AI-agentek készítik: tervezés, fejlesztés,
+              tesztelés, biztonsági átnézés, design. Én vagyok a termékgazda: én írom a specifikációt, és én döntök. Ez az
+              oldal is AI-agentekkel készül, a repója nyilvános.
+            </p>
+          </div>
           <dl class="sorok">
             <div><dt>feladat</dt><dd>Egy alkalmazás építése és ennek az oldalnak a szállítása úgy, hogy a kódot AI-agentek írják.</dd></div>
             <div><dt>amit csinálok</dt><dd>Specifikációt írok, az elfogadási feltételt előre leírom és tesztként rögzítem, döntök, és átnézem az eredményt.</dd></div>
@@ -125,12 +168,14 @@
         </article>
 
         <article class="eset" id="eset-04" aria-labelledby="eset-04-cim">
-          <header class="eset-fej"><span>eset 04 / 05</span><span>BME · szakdolgozat · 2022–2023</span></header>
-          <h3 id="eset-04-cim">QKD mérőpad: két gép, egy kattintás</h3>
-          <p class="eset-bevezeto">
-            Egy kvantumkulcs-szétosztó rendszer két oldalát kézzel, régi szkriptekkel kellett beállítani. Írtam egy
-            vezérlőfelületet, amellyel a mérés gyorsan ismételhető lett.
-          </p>
+          <div class="eset-cim">
+            <h3 id="eset-04-cim">QKD mérőpad: két gép, egy kattintás</h3>
+            <p class="eset-fej">BME · szakdolgozat · 2022–2023</p>
+            <p class="eset-bevezeto">
+              Egy kvantumkulcs-szétosztó rendszer két oldalát kézzel, régi szkriptekkel kellett beállítani. Írtam egy
+              vezérlőfelületet, amellyel a mérés gyorsan ismételhető lett.
+            </p>
+          </div>
           <dl class="sorok">
             <div><dt>feladat</dt><dd>Alice és Bob oldalának szinkron vezérlése, a fázismodulátorok munkapontjának kimérése, a kulcshibaarány (QBER) leszorítása.</dd></div>
             <div><dt>amit építettem</dt><dd>Python GUI két Spectrum-kártyához; XML-RPC távvezérlés a két gép között, egy kattintásos indítás; PM-karakterisztika és rácskimérés.</dd></div>
@@ -140,12 +185,14 @@
         </article>
 
         <article class="eset eset-abra" id="eset-05" aria-labelledby="eset-05-cim">
-          <header class="eset-fej"><span>eset 05 / 05</span><span>BME HIT tanszék, ipari partnerek: Ericsson, Sigma Technology · 2024–2025</span></header>
-          <h3 id="eset-05-cim">Hova férjen a kvantumcsatorna egy szálon, a klasszikus forgalom mellett?</h3>
-          <p class="eset-bevezeto">
-            A kvantumkulcsot meglévő optikai hálózaton is lehet vinni, de a klasszikus csatornák zaja elnyomhatja. Mértem
-            és modelleztem, hova tehető a kvantumcsatorna.
-          </p>
+          <div class="eset-cim">
+            <h3 id="eset-05-cim">Hova férjen a kvantumcsatorna egy szálon, a klasszikus forgalom mellett?</h3>
+            <p class="eset-fej">BME HIT tanszék, ipari partnerek: Ericsson, Sigma Technology · 2024–2025</p>
+            <p class="eset-bevezeto">
+              A kvantumkulcsot meglévő optikai hálózaton is lehet vinni, de a klasszikus csatornák zaja elnyomhatja. Mértem
+              és modelleztem, hova tehető a kvantumcsatorna.
+            </p>
+          </div>
           <dl class="sorok">
             <div><dt>feladat</dt><dd>Egy, a laborban fejlesztett QKD-rendszer zajtűrésének mérése WDM-lézeres zajjal, különböző hullámhosszokon és csillapítás mellett.</dd></div>
             <div><dt>amit csináltam</dt><dd>Csillapítás-lépcsők, mérési napló és adatsor; a nemlineáris hatások (Raman-szórás, négyhullámú keverés) modellezése OptiSystemben és VPIphotonicsban.</dd></div>
@@ -197,7 +244,7 @@
         <h2 id="kapcsolat-cim" class="szakasz-cim">Kapcsolat</h2>
         <p>Írj a pozícióról, és a CV-t ahhoz igazítva küldöm&nbsp;el.</p>
         <div class="gombok">
-          <a class="gomb fo" data-cv href="mailto:cv@ottbenjamin.hu?subject=CV-k%C3%A9r%C3%A9s">CV-t kérek <i aria-hidden="true">e-mail</i></a>
+          <a class="gomb fo" data-cv href="mailto:cv@ottbenjamin.hu?subject=CV-k%C3%A9r%C3%A9s">CV-t kérek</a>
           <a class="gomb" href="https://github.com/Obmore/benjamin_career">GitHub</a>
           <a class="gomb" href="https://www.linkedin.com/in/benjaminottee/">LinkedIn</a>
         </div>
