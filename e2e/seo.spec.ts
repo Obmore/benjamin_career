@@ -56,6 +56,20 @@ test('the share card repeats the page title and description, and shows the headl
   expect(await tartalom('property', 'og:image:alt')).toBe(h1)
 })
 
+test('both pages of the AI example share the same picture as the main page', async ({ page }) => {
+  const kepAdatok = () =>
+    page
+      .locator('head meta[property^="og:image"], head meta[name="twitter:card"]')
+      .evaluateAll((tagek) => tagek.map((t) => [t.getAttribute('property') ?? t.getAttribute('name'), t.getAttribute('content')]))
+  await page.goto('/')
+  const fooldal = await kepAdatok()
+  expect(fooldal).toHaveLength(6)
+  for (const ut of ['/ajanlatkeres/', '/ajanlatkeres/en/']) {
+    await page.goto(ut)
+    expect(await kepAdatok(), ut).toEqual(fooldal)
+  }
+})
+
 test('the share picture is a 1200 x 630 JPEG of a few hundred KB at most', async ({ page, request }) => {
   await page.goto('/')
   const url = await page.locator('head meta[property="og:image"]').getAttribute('content')
