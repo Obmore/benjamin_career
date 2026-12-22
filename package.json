@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Career portfolio of Benjámin Ott: test and measurement automation",
+  "description": "Career portfolio of Benjámin Ott: AI automation and electrical engineering",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
