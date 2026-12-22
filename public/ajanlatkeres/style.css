@@ -45,7 +45,7 @@ noscript .note { color: var(--text); padding: 24px 0; }
 .columns { display: grid; grid-template-columns: 330px 1fr 318px; gap: 32px; margin-top: 32px; align-items: start; }
 h2 { font-size: 21px; font-weight: 400; letter-spacing: -.02em; color: var(--blue); margin-bottom: 4px; }
 .sub { font-size: 14px; color: var(--faint); margin-bottom: 16px; }
-.paper { background: var(--pale); color: var(--text); padding: 20px 22px; border-radius: 2px; font-size: 15px; line-height: 1.55; white-space: pre-line; }
+.paper { background: var(--pale); color: var(--text); padding: 20px 22px; border-radius: 4px; font-size: 15px; line-height: 1.55; white-space: pre-line; }
 .paper header { color: var(--faint); font-size: 13px; border-bottom: 1px solid var(--line2); padding-bottom: 10px; margin-bottom: 12px; }
 .paper .translation { border-top: 1px solid var(--line2); margin-top: 16px; padding-top: 12px; color: var(--faint); font-size: 14px; }
 .paper .translation b { display: block; font-weight: 500; }
@@ -64,19 +64,19 @@ mark.on { box-shadow: 0 0 0 2px var(--text); }
 .result.yours { border-color: var(--blue); color: var(--blue); }
 .fields { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
 label { font-size: 13px; color: var(--faint); display: grid; gap: 4px; }
-input, select, textarea { font: inherit; font-size: 16px; color: var(--text); background: var(--ground); border: 1px solid #7c8dc6; border-radius: 2px; min-height: 44px; padding: 8px 10px; }
+input, select, textarea { font: inherit; font-size: 16px; color: var(--text); background: var(--ground); border: 1px solid #7c8dc6; border-radius: 4px; min-height: 44px; padding: 8px 10px; }
 .fields input { width: 110px; } .fields label:nth-child(2) { flex: 1 1 260px; }
 /* Safari paints its own grey control unless the arrow is ours too. */
 select { width: 100%; padding-right: 34px; -webkit-appearance: none; appearance: none; background: var(--ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230b1533' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; }
 textarea { width: 100%; min-height: 64px; resize: vertical; display: block; }
 
-.decide { background: var(--pale); border-radius: 2px; padding: 22px; }
+.decide { background: var(--pale); border-radius: 4px; padding: 22px; }
 .decide ol { padding-left: 19px; margin-bottom: 18px; font-size: 15px; color: var(--text2); }
 .decide li + li { margin-top: 9px; }
 .decide li small { display: block; font-size: 13px; color: var(--faint); }
-.decide button, .plain { font: inherit; font-size: 15px; font-weight: 500; width: 100%; min-height: 44px; border-radius: 2px; border: 1px solid var(--blue); background: none; color: var(--blue); margin-top: 10px; cursor: pointer; }
-.decide button:hover, .plain:hover { background: var(--mark); }
-.decide button.main { background: var(--blue); border-color: var(--blue); color: var(--ground); }
+.decide button, .plain { font: inherit; font-size: 15px; font-weight: 500; min-height: 44px; border-radius: 4px; border: 0; padding: 0; background: none; color: var(--blue); margin: 8px 26px 0 0; text-decoration: underline dotted 2px; text-underline-offset: 8px; cursor: pointer; }
+.decide button:hover, .plain:hover { text-decoration: underline solid 2px; }
+.decide button.main { width: 100%; margin-right: 0; background: var(--blue); color: var(--ground); text-decoration: none; }
 .decide button.main:hover { background: var(--deep); }
 .decide .error { color: var(--red); font-size: 14px; margin-top: 8px; }
 .decide .small { font-size: 13px; color: var(--faint); margin-top: 14px; line-height: 1.45; }
