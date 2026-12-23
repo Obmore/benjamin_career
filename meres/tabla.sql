@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS szamlalo (
+  nap TEXT NOT NULL,
+  eszkoz TEXT NOT NULL,
+  mi TEXT NOT NULL,
+  db INTEGER NOT NULL,
+  PRIMARY KEY (nap, eszkoz, mi)
+) WITHOUT ROWID;

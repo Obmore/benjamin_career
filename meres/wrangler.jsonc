@@ -1,0 +1,12 @@
+{
+  "name": "oldalmeres",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // No request logs: they would hold the visitors' IP addresses.
+  "observability": { "enabled": false },
+  "vars": { "OLDAL": "https://ottbenjamin.hu" },
+  // Created once, in the EU: wrangler d1 create oldalmeres --jurisdiction eu; the id it prints goes here.
+  "d1_databases": [{ "binding": "DB", "database_name": "oldalmeres", "database_id": "00000000-0000-0000-0000-000000000000" }]
+}

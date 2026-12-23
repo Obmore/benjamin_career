@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adatvédelem · Ott Benjámin</title>
+    <meta name="description" content="Mit tudok meg arról, aki megnyitja az oldalt, és hogyan kapcsolható ki a mérés." />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://ottbenjamin.hu/adatvedelem/" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0a2cb6" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/adatvedelem.ts"></script>
+  </head>
+  <body>
+    <header class="fej">
+      <a class="nev" href="/">
+        Ott Benjámin
+        <small>Vissza a főoldalra</small>
+      </a>
+    </header>
+    <main class="irat">
+      <h1>Adatvédelem</h1>
+      <p>Az oldal nem használ sütit, és nem követ senkit. Azt számolom, hányan jutnak el egy-egy részéig, hogy lássam, min kell javítanom.</p>
+
+      <h2>Mit mérek</h2>
+      <p>Az oldal egy-egy szót küld a számlálónak, például azt, hogy „megnyitotta”, „látta a Pályát” vagy „a CV-gombra kattintott”. A számláló ilyenkor eggyel növeli az aznapi összeget, külön telefonra és külön számítógépre. Mást nem tárolok: sem IP-címet, sem azonosítót, sem időpontot. Ezért azt sem tudom megmondani, hogy két szám ugyanattól az embertől jött-e.</p>
+      <p>A számláló a Cloudflare, Inc. rendszerén fut, az összegek az Európai Unióban tárolódnak. Ahogy minden kapcsolatnál, az IP-címed a Cloudflare-hez is eljut. Én nem látom és nem naplózom. A Cloudflare amerikai cég, a megbízásomból, adatfeldolgozóként működik közre.</p>
+      <p>A mérés jogalapja a jogos érdekem, hogy javítani tudjam az oldalt (GDPR 6. cikk (1) bekezdés f) pont). Bármikor tiltakozhatsz ellene, itt egy kattintással:</p>
+      <p class="kapcsolo"><b>Mérés:</b> <span id="meres-allapot" role="status">JavaScript nélkül nem működik, tehát nem mérek.</span> <button class="gomb" id="meres-gomb" type="button" hidden></button></p>
+      <p>Ha a böngésződben be van kapcsolva a „Do Not Track” vagy a „Global Privacy Control”, a mérés el sem indul.</p>
+
+      <h2>Mi marad a böngésződben</h2>
+      <p>Csak az, amit te állítasz be: ha kikapcsolod a mozgást vagy a mérést, a böngésződ megjegyzi. Ezt nem küldi el sehova, és a böngésző adatainak törlésével eltűnik.</p>
+
+      <h2>Az oldal kiszolgálása</h2>
+      <p>Az oldalt a GitHub Pages szolgálja ki (GitHub, Inc., USA). A GitHub biztonsági okból naplózza a látogatók IP-címét. Ezt a naplót nem látom. Bővebben: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">a GitHub adatvédelmi nyilatkozata</a>.</p>
+
+      <h2>Ha írsz nekem</h2>
+      <p>A leveledet és az e-mail-címedet arra használom, hogy válaszoljak, és elküldjem, amit kértél. A levelezésem a Google Workspace-ben van. A leveledet addig őrzöm, amíg a megbeszélt ügyhöz kell, és kérésre előbb is törlöm. A jogalap itt is a jogos érdekem: hogy válaszolni tudjak annak, aki megkeres.</p>
+
+      <h2>Jogaid</h2>
+      <p>Az adatkezelő Ott Benjámin, Budapest, <a href="mailto:cv@ottbenjamin.hu">cv@ottbenjamin.hu</a>. Kérheted, hogy mutassam meg, javítsam, töröljem vagy korlátozzam a rólad kezelt adatot, és tiltakozhatsz a kezelése ellen. Egy hónapon belül válaszolok. Ha úgy látod, hogy hibáztam, panaszt tehetsz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (<a href="https://www.naih.hu/">naih.hu</a>), vagy bírósághoz fordulhatsz.</p>
+      <p class="kelt">Érvényes: 2026. december 23-tól</p>
+    </main>
+  </body>
+</html>

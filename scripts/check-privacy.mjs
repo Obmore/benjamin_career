@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
 
 const ELES = process.env.ELES === '1'
-const GYOKEREK = ['index.html', 'src', 'public', 'dist', 'README.md']
+const GYOKEREK = ['index.html', 'adatvedelem', 'meres', 'src', 'public', 'dist', 'README.md']
 const KIHAGY = new Set(['node_modules', '.git', 'tmp', 'test-results', 'playwright-report'])
 const SZOVEG = new Set(['.html', '.ts', '.js', '.mjs', '.css', '.md', '.json', '.svg', '.txt', '.xml'])
 const TILTOTT_FAJL = new Set(['.pdf', '.doc', '.docx', '.odt', '.rtf'])
