@@ -127,7 +127,7 @@
             </p>
           </div>
           <dl class="sorok">
-            <div><dt>feladat</dt><dd>Magyar kérdésből pontos lekérdezés, csak olvasási joggal. Olyan szám, amely nincs benne a lekérdezett adatokban, nem juthat el a felhasználóhoz.</dd></div>
+            <div><dt>feladat</dt><dd>Magyar kérdésből pontos lekérdezés, csak olvasási joggal. A felhasználó csak olyan számot kaphat, amely benne van a lekérdezett adatokban.</dd></div>
             <div><dt>amit építettem</dt><dd>LLM-agent, amely több lépésben, tool callinggal kérdezi le az adatokat. A projektet is én vittem: heti sprintek, backlog, döntési napló. Egy kézzel vezetett napi és havi riportot is automatizáltam, egy kolléga képletei alapján.</dd></div>
             <div><dt>eredmény</dt><dd>Az asszisztens Azure-ban fut, és a 2026. október eleji változata teljesítette a záróteszt előre leírt küszöbét. A próbaüzem és a riport végső átvétele még hátravan.</dd></div>
             <div><dt>eszközök</dt><dd>Python, FastAPI, Next.js, PostgreSQL, Docker, Azure</dd></div>
@@ -146,7 +146,7 @@
           <dl class="sorok">
             <div><dt>feladat</dt><dd>Hétköznapi szavakkal írt levélből ajánlattervezet. Ha valami nem egyértelmű vagy nem egyezik, a rendszer álljon meg, és szóljon.</dd></div>
             <div><dt>amit csináltam</dt><dd>Én választottam a feladatot, és én hagytam jóvá a 14 ellenőrzési szabályt. A kódot, a szabályokat és a leveleket AI-eszközök írták.</dd></div>
-            <div><dt>eredmény</dt><dd>Az első mérésen egyik előre leírt küszöböt sem teljesítette. A javított változat 20 új levélen mindet teljesítette, ugyanolyan pontosan, mint egyetlen hosszú utasítás. Húsz levél éles használatra még nem bizonyíték.</dd></div>
+            <div><dt>eredmény</dt><dd>Az első mérésen egyik előre leírt küszöböt sem teljesítette. A javított változat 20 új levélen mindet teljesítette. Ugyanolyan pontos volt, mint egyetlen hosszú utasítás. Húsz levél éles használatra még nem bizonyíték.</dd></div>
             <div><dt>eszközök</dt><dd>Python, Claude API, MCP, Docker, GitHub Actions</dd></div>
           </dl>
         </article>
@@ -156,15 +156,15 @@
             <h3 id="eset-03-cim">AI-agentek irányítása: én specifikálok, ők fejlesztenek</h3>
             <p class="eset-fej">saját projekt · 2026</p>
             <p class="eset-bevezeto">
-              A Rendben háztartási webalkalmazást (Expo, Cloudflare) külön szerepű AI-agentek készítik: tervezés, fejlesztés,
-              tesztelés, biztonsági átnézés, design. Én vagyok a termékgazda: én írom a specifikációt, és én döntök. Ez az
+              A Rendben háztartási webalkalmazást (Expo, Cloudflare) külön szerepű AI-agentek készítik: tervező, fejlesztő,
+              tesztelő, biztonsági átnéző és designer. Én vagyok a termékgazda: én írom a specifikációt, és én döntök. Ez az
               oldal is AI-agentekkel készül, a repója nyilvános.
             </p>
           </div>
           <dl class="sorok">
-            <div><dt>feladat</dt><dd>Egy alkalmazás építése és ennek az oldalnak a szállítása úgy, hogy a kódot AI-agentek írják.</dd></div>
+            <div><dt>feladat</dt><dd>Egy alkalmazás és ez az oldal úgy készüljön el, hogy a kódot AI-agentek írják.</dd></div>
             <div><dt>amit csinálok</dt><dd>Specifikációt írok, az elfogadási feltételt előre leírom és tesztként rögzítem, döntök, és átnézem az eredményt.</dd></div>
-            <div><dt>eredmény</dt><dd>A Rendben eddig mintegy 160 beolvasztott pull requestnél tart. Ennek az oldalnak a teljes története a <a href="https://github.com/Obmore/benjamin_career">GitHub-repóban</a> látható.</dd></div>
+            <div><dt>eredmény</dt><dd>A Rendben mintegy 160 beolvasztott pull requestnél tart. Ennek az oldalnak a teljes története a <a href="https://github.com/Obmore/benjamin_career">GitHub-repóban</a> látható.</dd></div>
             <div><dt>eszközök</dt><dd>Claude Code, GitHub Actions, Playwright</dd></div>
           </dl>
         </article>
@@ -188,15 +188,15 @@
 
         <article class="eset eset-abra" id="eset-05" aria-labelledby="eset-05-cim">
           <div class="eset-cim">
-            <h3 id="eset-05-cim">Hova férjen a kvantumcsatorna egy szálon, a klasszikus forgalom mellett?</h3>
+            <h3 id="eset-05-cim">Hol fér el a kvantumcsatorna egy szálon, a klasszikus forgalom mellett?</h3>
             <p class="eset-fej">BME HIT tanszék, ipari partnerek: Ericsson, Sigma Technology · 2024–2025</p>
             <p class="eset-bevezeto">
-              A kvantumkulcsot meglévő optikai hálózaton is lehet vinni, de a klasszikus csatornák zaja elnyomhatja. Mértem
+              A kvantumkulcsot meglévő optikai hálózaton is át lehet vinni, de a klasszikus csatornák zaja elnyomhatja. Mértem
               és modelleztem, hova tehető a kvantumcsatorna.
             </p>
           </div>
           <dl class="sorok">
-            <div><dt>feladat</dt><dd>Egy, a laborban fejlesztett QKD-rendszer zajtűrésének mérése WDM-lézeres zajjal, különböző hullámhosszokon és csillapítás mellett.</dd></div>
+            <div><dt>feladat</dt><dd>A laborban fejlesztett QKD-rendszer zajtűrésének mérése WDM-lézeres zajjal, különböző hullámhosszokon és csillapítás mellett.</dd></div>
             <div><dt>amit csináltam</dt><dd>Csillapítás-lépcsők, mérési napló és adatsor; a nemlineáris hatások (Raman-szórás, négyhullámú keverés) modellezése OptiSystemben és VPIphotonicsban.</dd></div>
             <div><dt>eredmény</dt><dd>Csatornakiosztási javaslat: rögzített rácsú DWDM-nél 1310 nm (O-sáv), FlexGridnél C-sáv ±200 GHz szűréssel, időosztásnál szinkron időrés.</dd></div>
             <div><dt>eszközök</dt><dd>Optikai spektrumanalizátor, WDM-lézer, OptiSystem, VPIphotonics</dd></div>
@@ -233,11 +233,11 @@
       </section>
 
       <section class="modszer" id="igy-dolgozom" aria-labelledby="modszer-cim">
-        <h2 id="modszer-cim" class="szakasz-cim">Így dolgozom <span>a problémaismeret a döntő</span></h2>
+        <h2 id="modszer-cim" class="szakasz-cim">Így dolgozom <span>a specifikációtól a jóváhagyásig</span></h2>
         <ol class="lepesek">
           <li><b>Specifikáció</b><span>Mi a feladat, mi számít késznek, mekkora hiba fér bele.</span></li>
           <li><b>Teszt és elfogadás</b><span>Az elfogadási feltételt előre leírom, és tesztként rögzítem.</span></li>
-          <li><b>Fejlesztés</b><span>A kód nagy részét kódoló AI-agentek írják a specifikációim alapján.</span></li>
+          <li><b>Fejlesztés</b><span>A kód nagy részét AI-agentek írják a specifikációim alapján.</span></li>
           <li><b>Ellenőrzés</b><span>Automata tesztek futnak, és egy külön agent is átnézi a módosítást. Utána én hagyom jóvá.</span></li>
         </ol>
       </section>
