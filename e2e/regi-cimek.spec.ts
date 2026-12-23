@@ -68,5 +68,5 @@ test('with no script the page still forwards (a meta refresh inside noscript)', 
 test('the career page itself is not an old address: / stays here', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL(/localhost:4322\/$/)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Villamosmérnök vagyok')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Olyan AI-t építek')
 })
