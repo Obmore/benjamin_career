@@ -14,10 +14,10 @@ const HOST = ELES ? 'ottbenjamin.hu' : 'career.ottbenjamin.hu'
 const OLDALAK = ['/', '/ajanlatkeres/', '/ajanlatkeres/en/']
 
 /**
- * The visit counter's address (meres/worker.ts). Empty: the live page counts nothing. The preview build sends to its own /meres,
+ * The visit counter's address (meres/worker.ts). Empty: the page counts nothing. The preview build sends to its own /meres,
  * where nobody answers: the tests listen there (e2e/meres.spec.ts). MERES_CIM overrides it for a local run against `wrangler dev`.
  */
-const MERES_CIM = process.env.MERES_CIM ?? (ELES ? '' : '/meres')
+const MERES_CIM = process.env.MERES_CIM ?? (ELES ? 'https://oldalmeres.pages.dev/' : '/meres')
 
 function sitemap(): string {
   const cimek = OLDALAK.map((ut) => `  <url><loc>https://${HOST}${ut}</loc></url>`).join('\n')
