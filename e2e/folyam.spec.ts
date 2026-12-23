@@ -37,9 +37,12 @@ test('the dust moves, and the switch stops it and is remembered', async ({ page 
   await expect(page.locator('.nyito')).not.toHaveClass(/mozog/)
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
-  const b = await kep(page)
-  await page.waitForTimeout(500)
-  expect((await kep(page)).equals(b)).toBe(true)
+  // Two equal pictures half a second apart: moving dust never gives them (above). Asked again, because a slow runner may still be repainting after the jump to the top.
+  await expect.poll(async () => {
+    const b = await kep(page)
+    await page.waitForTimeout(500)
+    return (await kep(page)).equals(b)
+  }).toBe(true)
   expect(await porFeny(page, 'canvas.racs')).toBeGreaterThan(300)
 
   await page.reload()
