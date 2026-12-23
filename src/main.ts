@@ -1,4 +1,5 @@
 import { dontesIndit } from './dontes.ts'
+import { meresIndit } from './meres.ts'
 import { nyitoIndit } from './nyito.ts'
 
 const MOZGAS_KULCS = 'mozgas'
@@ -42,6 +43,8 @@ gomb?.addEventListener('click', () => {
   nyito?.allit()
 })
 mozgasGomb()
+
+meresIndit()
 
 // Phone menu
 const menuGomb = document.querySelector<HTMLButtonElement>('.menu-gomb')

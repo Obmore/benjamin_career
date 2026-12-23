@@ -53,6 +53,25 @@ publishes `sitemap.xml` (the real pages, `OLDALAK` in `vite.config.ts`; never th
 allows crawling and names it; the preview has no sitemap and `Disallow: /`. `e2e/seo.spec.ts` checks both builds, and CI runs it
 against the `ELES=1` build too.
 
+## Visit counter
+
+`src/meres.ts` sends single words (`latta-palya`: the "Pálya" part was on screen for a second) to a small Cloudflare Worker,
+hosted on Pages (`meres/worker.ts`), which adds one to the day's sum in a D1 table. No cookie, no identifier, no IP address, no time of day: two words
+cannot be linked to one visitor, so the statistics are sums only. Do Not Track, Global Privacy Control and the switch on `/adatvedelem/`
+turn it off. Both sides read the same list of words, `src/lepesek.ts`: a new section goes there. The live page counts only when
+`MERES_CIM` in `vite.config.ts` names the Worker's address.
+
+```sh
+npm run test:meres                                             # the Worker against a real SQLite table
+cd meres && npx wrangler pages deploy --branch main     # publish a change of the Worker
+
+# Done once, to set it up:
+npx wrangler d1 create oldalmeres --jurisdiction eu            # the id goes into meres/wrangler.jsonc
+npx wrangler d1 execute oldalmeres --remote --file tabla.sql
+npx wrangler pages project create oldalmeres --production-branch main
+npx wrangler pages secret put KIMUTATAS_JELSZO                 # the password of /kimutatas, never in the repository
+```
+
 ## Rules the checks enforce
 
 - `check:privacy`: no phone number or phone link, no Gmail address and no document file (PDF, Word) anywhere in

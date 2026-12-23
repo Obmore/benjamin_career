@@ -1,0 +1,9 @@
+{
+  // On Pages, not as a plain Worker: the address is then <name>.pages.dev, without the account's own name in it.
+  "name": "oldalmeres",
+  "pages_build_output_dir": "public",
+  "compatibility_date": "2026-12-01",
+  "vars": { "OLDAL": "https://ottbenjamin.hu" },
+  // Created once, in the EU: wrangler d1 create oldalmeres --jurisdiction eu.
+  "d1_databases": [{ "binding": "DB", "database_name": "oldalmeres", "database_id": "c99d8c36-72fc-49b5-aab7-1dcace21ea8c" }]
+}

@@ -9,9 +9,15 @@ const HOST = ELES ? 'ottbenjamin.hu' : 'career.ottbenjamin.hu'
 
 /**
  * The real pages of the site, for sitemap.xml (live build only). Not the forwarding pages of the old service site (REGI_CIMEK below)
- * and not 404.html: a sitemap lists the addresses that should be indexed here. A new page goes in this list and into e2e/seo.spec.ts.
+ * and not 404.html or the privacy page (noindex): a sitemap lists the addresses that should be indexed here. A new page goes in this list and into e2e/seo.spec.ts.
  */
 const OLDALAK = ['/', '/ajanlatkeres/', '/ajanlatkeres/en/']
+
+/**
+ * The visit counter's address (meres/worker.ts). Empty: the page counts nothing. The preview build sends to its own /meres,
+ * where nobody answers: the tests listen there (e2e/meres.spec.ts). MERES_CIM overrides it for a local run against `wrangler dev`.
+ */
+const MERES_CIM = process.env.MERES_CIM ?? (ELES ? 'https://oldalmeres.pages.dev/' : '/meres')
 
 function sitemap(): string {
   const cimek = OLDALAK.map((ut) => `  <url><loc>https://${HOST}${ut}</loc></url>`).join('\n')
@@ -127,6 +133,7 @@ function atiranyitok(): Plugin {
 }
 
 export default defineConfig({
-  build: { target: 'es2022', cssCodeSplit: false },
+  build: { target: 'es2022', cssCodeSplit: false, rollupOptions: { input: ['index.html', 'adatvedelem/index.html'] } },
+  define: { __MERES_CIM__: JSON.stringify(MERES_CIM) },
   plugins: [cel(), atiranyitok()],
 })
