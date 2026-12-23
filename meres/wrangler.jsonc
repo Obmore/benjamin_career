@@ -7,6 +7,6 @@
   // No request logs: they would hold the visitors' IP addresses.
   "observability": { "enabled": false },
   "vars": { "OLDAL": "https://ottbenjamin.hu" },
-  // Created once, in the EU: wrangler d1 create oldalmeres --jurisdiction eu; the id it prints goes here.
-  "d1_databases": [{ "binding": "DB", "database_name": "oldalmeres", "database_id": "00000000-0000-0000-0000-000000000000" }]
+  // Created once, in the EU: wrangler d1 create oldalmeres --jurisdiction eu.
+  "d1_databases": [{ "binding": "DB", "database_name": "oldalmeres", "database_id": "c99d8c36-72fc-49b5-aab7-1dcace21ea8c" }]
 }
