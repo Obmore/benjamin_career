@@ -5,7 +5,7 @@ test('the first screen has real text at once, without JavaScript', async ({ brow
   const ctx = await browser.newContext({ javaScriptEnabled: false })
   const page = await ctx.newPage()
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Villamosmérnök vagyok')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Olyan AI-t építek')
   // The stylesheet is a <link>, so the page keeps its look with no script.
   const hatter = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
   expect(hatter).not.toBe('rgba(0, 0, 0, 0)')
