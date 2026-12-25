@@ -62,42 +62,54 @@ test('without a fast GPU the opening keeps its still picture, dust and data line
   await expect(page.locator('button.mozgas')).toHaveText('Mozgás: ki')
 })
 
-test('the example on the opening is the example page\'s first case, word for word', async ({ page }) => {
+test('the example on the opening is the example page\'s incomplete request, word for word', async ({ page }) => {
   await page.goto('/ajanlatkeres/')
-  const eset = await page.evaluate(() => {
-    const { cases } = JSON.parse(document.getElementById('data')!.textContent!)
-    return cases.find((c: { id: string }) => c.id === 'tiszta')
+  const { eset, t } = await page.evaluate(() => {
+    const { cases, t } = JSON.parse(document.getElementById('data')!.textContent!)
+    return { eset: cases.find((c: { id: string }) => c.id === 'hianyos'), t }
   })
   await page.goto('/')
   const sima = (s: string): string => s.replace(/\s+/g, ' ').trim()
-  const szoveg = async (s: string): Promise<string> => sima(await page.locator(s).innerText())
-  expect(await szoveg('.level')).toContain(sima(eset.letter.body))
-  const forint = (n: number): string => `nettó ${String(n).replace(/\B(?=(\d{3})+$)/g, ' ')} Ft`
-  for (const [i, sor] of eset.lines.entries()) {
-    const tetel = page.locator('.tetel').nth(i)
-    await expect(tetel.locator('b')).toHaveText(sor.what)
-    await expect(tetel.locator('span')).toHaveText(`${sor.quantity} ${sor.unit}, ${forint(sor.net)}`)
-    await expect(page.locator('.level mark').nth(i)).toHaveText(sor.words)
+  expect(sima(await page.locator('.level').innerText())).toContain(sima(eset.letter.body))
+  // Matching neighbours share one row with their sum; every line that stopped has its own row, with the program's own reason.
+  type Sor = { what: string; words: string; status: string; net: number; findings: { rule: string; text: string }[] }
+  const csoportok: Sor[][] = []
+  for (const sor of eset.lines as Sor[]) {
+    const utolso = csoportok.at(-1)
+    if (sor.status === 'ok' && utolso?.[0].status === 'ok') utolso.push(sor)
+    else csoportok.push([sor])
   }
-  await expect(page.locator('.osszesen')).toHaveText(`Összesen ${forint(eset.lines.reduce((o: number, s: { net: number }) => o + s.net, 0))}`)
-})
-
-test('the approval decides on the spot, and can start again; without a script its keys are links', async ({ page, browser }) => {
-  await page.goto('/')
-  const doboz = page.locator('.dontes')
-  for (const [gomb, eredmeny] of [['Jóváhagyom a választ', 'Jóváhagyva'], ['Elutasítom', 'Elutasítva']]) {
-    await doboz.getByRole('button', { name: gomb }).click()
-    await expect(doboz.locator('b')).toHaveText(eredmeny)
-    await expect(doboz.locator('b')).toBeFocused()
-    await doboz.getByRole('button', { name: 'Újrakezdem' }).click()
-    await expect(doboz.getByRole('button', { name: gomb })).toBeFocused()
+  const tetelek = page.locator('.tetel')
+  await expect(tetelek).toHaveCount(csoportok.length)
+  const kerdesek = page.locator('.kerdes')
+  let megallt = 0
+  for (const [i, sorok] of csoportok.entries()) {
+    const tetel = tetelek.nth(i)
+    const jel = sima(await page.locator('.level mark').nth(i).innerText())
+    for (const sor of sorok) expect(jel).toContain(sor.words)
+    if (sorok[0].status === 'ok') {
+      const ossz = String(sorok.reduce((o, s) => o + s.net, 0)).replace(/\B(?=(\d{3})+$)/g, ' ')
+      await expect(tetel).toHaveClass('tetel rendben')
+      await expect(tetel.locator('i')).toHaveText(t.ok)
+      const nev = (await tetel.locator('b').innerText()).toLowerCase()
+      for (const sor of sorok) expect(nev).toContain(sor.what.split(',')[0].toLowerCase())
+      await expect(tetel.locator('span')).toHaveText(`${sorok.length} tétel, nettó ${ossz} Ft`)
+    } else {
+      await expect(tetel).toHaveClass('tetel all')
+      await expect(tetel.locator('b')).toHaveText(sorok[0].what)
+      await expect(tetel.locator('span')).toHaveText(sorok[0].findings[0].text)
+      await expect(tetel.locator('i')).toHaveText(t[sorok[0].status])
+      const kerdes = t[`q_${sorok[0].findings[0].rule}`].replace('{what}', sorok[0].what)
+      expect(sima(await kerdesek.nth(megallt++).innerText())).toBe(kerdes)
+    }
   }
-  await expect(doboz.getByRole('link', { name: 'Javítok rajta' })).toHaveAttribute('href', '/ajanlatkeres/#tiszta')
-  const ctx = await browser.newContext({ javaScriptEnabled: false })
-  const nelkul = await ctx.newPage()
-  await nelkul.goto('/')
-  await expect(nelkul.locator('.dontes a[href="/ajanlatkeres/#tiszta"]')).toHaveCount(3)
-  await ctx.close()
+  await expect(kerdesek).toHaveCount(megallt)
+  await expect(page.locator('.dontes p')).toHaveText(`${megallt} pont vár rád`)
+  // The key opens this same case on the example page.
+  await page.getByRole('link', { name: 'Kipróbálom a példát' }).click()
+  await expect(page).toHaveURL(/\/ajanlatkeres\/#hianyos$/)
+  await expect(page.getByText(eset.title).first()).toBeVisible()
+  await expect(page.getByText(eset.lines[2].findings[0].text).first()).toBeVisible()
 })
 
 test('nothing sticks out sideways at any width, not even clipped by the opening', async ({ page, isMobile }) => {
@@ -114,6 +126,11 @@ test('nothing sticks out sideways at any width, not even clipped by the opening'
       return [document.documentElement.scrollWidth - w, ...tul.map((e) => e.className || e.tagName)]
     })
     expect(kilog, `at ${width} px`).toEqual([0])
+    // The example ends where the header's key ends, so its columns fit.
+    if (width >= 1280) {
+      const [doboz, gomb] = await page.evaluate(() => ['.dontes', '.fej-gomb'].map((s) => document.querySelector(s)!.getBoundingClientRect().right))
+      expect(doboz, `the example's right edge at ${width} px`).toBeLessThanOrEqual(gomb + 0.5)
+    }
   }
 })
 
@@ -125,7 +142,7 @@ test('the dust keeps clear of the texts', async ({ page }) => {
     const c = document.querySelector<HTMLCanvasElement>('canvas.racs')!
     const o = c.getBoundingClientRect()
     const k = c.width / o.width
-    return [...document.querySelectorAll('.nyito h1, .alcim, .nyito-szoveg .gombok, .lepes')].map((e) => {
+    return [...document.querySelectorAll('.nyito h1, .alcim, .nyito-szoveg .gombok, .tenyek, .lepes')].map((e) => {
       const r = e.getBoundingClientRect()
       const d = c.getContext('2d')!.getImageData((r.left - o.left) * k, (r.top - o.top) * k, r.width * k, r.height * k).data
       let m = 0
@@ -133,7 +150,7 @@ test('the dust keeps clear of the texts', async ({ page }) => {
       return m
     })
   })
-  expect(feny).toHaveLength(6)
+  expect(feny).toHaveLength(7)
   for (const m of feny) expect(m).toBeLessThan(130)
 })
 

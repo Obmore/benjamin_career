@@ -1,4 +1,3 @@
-import { dontesIndit } from './dontes.ts'
 import { meresIndit } from './meres.ts'
 import { nyitoIndit } from './nyito.ts'
 
@@ -17,9 +16,6 @@ const mozoghat = (): boolean => !csokkentett.matches && !mozgasKi
 const nyitoElem = document.getElementById('nyito')
 const nyito = nyitoElem && nyitoIndit(nyitoElem, mozoghat, () => mozgasGomb())
 csokkentett.addEventListener('change', () => { nyito?.allit(); mozgasGomb() })
-
-const dontes = document.querySelector<HTMLElement>('.dontes')
-if (dontes) dontesIndit(dontes)
 
 // "Mozgás" switch: the visitor's own choice, kept on this device only. Disabled where the picture stays still anyway.
 const gomb = document.querySelector<HTMLButtonElement>('button.mozgas')

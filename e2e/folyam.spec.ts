@@ -65,7 +65,7 @@ test('the moving dust keeps clear of the texts', async ({ page }) => {
     const k = c.width / o.width
     const m = new OffscreenCanvas(c.width, c.height).getContext('2d')!
     m.drawImage(c, 0, 0)
-    kesz([...document.querySelectorAll('.nyito h1, .alcim, .nyito-szoveg .gombok, .lepes')].map((e) => {
+    kesz([...document.querySelectorAll('.nyito h1, .alcim, .nyito-szoveg .gombok, .tenyek, .lepes')].map((e) => {
       const r = e.getBoundingClientRect()
       const d = m.getImageData((r.left - o.left) * k, (r.top - o.top) * k, r.width * k, r.height * k).data
       let n = 0
@@ -73,7 +73,7 @@ test('the moving dust keeps clear of the texts', async ({ page }) => {
       return n
     }))
   })))
-  expect(feny).toHaveLength(6)
+  expect(feny).toHaveLength(7)
   for (const n of feny) expect(n).toBeLessThan(20)
 })
 
