@@ -1,5 +1,5 @@
 // Where the opening's picture runs, measured from the page itself: the dust flows from the empty corner into the letter, and dotted lines carry
-// each line of the letter to its check and on to the approval. Everything is in CSS px from the opening's top left corner. No drawing here.
+// each request in the letter to its check, and from the checks where the system stopped on to the question it asks. Everything is in CSS px from the opening's top left corner. No drawing here.
 
 export type Pont = readonly [number, number]
 /** A box the dust must keep clear of: left, top, right, bottom. */
@@ -79,6 +79,9 @@ export function elrendezes(nyito: HTMLElement): Elrendezes | null {
   const gombok = egy('.gombok')
   const dontes = egy('.dontes')
   const sorok = mind('.tetel')
+  /** Where the system stopped: only these go on to the person. */
+  const all = [...nyito.querySelectorAll('.tetel')].map((s) => s.classList.contains('all'))
+  const kerdesek = mind('.kerdes')
   const jelek = mind('.level mark')
   const feliratok = mind('.lepes')
   if (!level || !gombok || !dontes || !sorok.length || jelek.length !== sorok.length || o.width < 1) return null
@@ -86,7 +89,7 @@ export function elrendezes(nyito: HTMLElement): Elrendezes | null {
   const w = o.width
   const keskeny = sorok[0][1] >= level[3]
   const kozep = (d: Doboz): number => (d[1] + d[3]) / 2
-  const alj = gombok[3]
+  const alj = Math.max(gombok[3], egy('.tenyek')?.[3] ?? 0) // a hidden list measures as 0 or less (scripts/og-kep.mjs hides it)
   const teto = level[1]
   const b = level[0]
   const j = keskeny ? level[2] : dontes[2]
@@ -107,18 +110,20 @@ export function elrendezes(nyito: HTMLElement): Elrendezes | null {
       vonalak.push(pontsor([[x, level[3] - ALA], [x, kozep(s)], [s[0] + ALA, kozep(s)]], 7))
     })
     sorok.forEach((_, i) => {
+      if (!all[i]) return
       const x = (utolso[0] + utolso[2]) / 2 + (i - kozepso) * 11
-      vonalak.push(pontsor([[x, utolso[3] - ALA], [x, felirat[1] - 8]], 7))
+      vonalak.push(pontsor([[x, sorok[all.lastIndexOf(true)][3] - ALA], [x, felirat[1] - 8]], 7))
     })
   } else {
     let y = -Infinity
     sorok.forEach((s, i) => {
       y = Math.max(kozep(jelek[i]), y + 24)
       vonalak.push(pontsor(iv([level[2] - ALA, y], [s[0] + ALA, kozep(s)]), 8))
-      vonalak.push(pontsor(iv([s[2] - ALA, kozep(s)], [dontes[0] + ALA, kozep(dontes) + (i - kozepso) * 11]), 8))
+      const k = kerdesek[all.slice(0, i).filter(Boolean).length]
+      if (all[i] && k) vonalak.push(pontsor(iv([s[2] - ALA, kozep(s)], [dontes[0] + ALA, kozep(k)]), 8))
     })
   }
 
-  const tiltott = [...mind('h1, .alcim, .gombok'), ...feliratok].slice(0, TILTOTT_MAX)
+  const tiltott = [...mind('h1, .alcim, .gombok, .tenyek'), ...feliratok].slice(0, TILTOTT_MAX)
   return { w, h: o.height, keskeny, ut, vonalak, tiltott, levelTeteje: teto }
 }

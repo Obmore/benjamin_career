@@ -1,12 +1,12 @@
-// Share-card picture (Open Graph / Twitter): serves dist/ and shoots the opening into public/og-szol.jpg, 1200 x 630.
+// Share-card picture (Open Graph / Twitter): serves dist/ and shoots the opening into public/og-dontes.jpg, 1200 x 630.
 // It is the page's own opening, not a separate design: the still picture (reduced motion), the name, the headline and the example.
-// Only the navigation, the sub-line, the keys above the example and the source line are hidden; no text is added.
+// Only the navigation, the sub-line, the keys and facts above the example and the source line are hidden; no text is added.
 // Usage: npm run build && node scripts/og-kep.mjs [outFile]   (cloud: CHROMIUM=/opt/pw-browsers/chromium)
 // Then build again, so the new picture is in dist/. Run it only when the opening or its headline changes.
 import { preview } from 'vite'
 import { chromium } from '@playwright/test'
 
-const out = process.argv[2] ?? 'public/og-szol.jpg'
+const out = process.argv[2] ?? 'public/og-dontes.jpg'
 const server = await preview({ preview: { port: 4323, strictPort: true }, logLevel: 'silent' })
 const url = 'http://localhost:4323/'
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {})
@@ -14,7 +14,7 @@ const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: p
 const p = await browser.newPage({ viewport: { width: 1440, height: 756 }, deviceScaleFactor: 1200 / 1440, reducedMotion: 'reduce' })
 // The hiding rules go in with the page itself, so the picture is measured on the final layout.
 const CSS = `
-  .menu, .fej-gomb, .alcim, .forras, .ugras { display: none !important }
+  .menu, .fej-gomb, .alcim, .tenyek, .forras, .ugras { display: none !important }
   .nyito-szoveg .gombok { visibility: hidden; height: 60px }
   .munka { padding-top: 44px !important }
   .nyito { min-height: 700px }

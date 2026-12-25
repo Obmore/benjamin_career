@@ -47,7 +47,7 @@ test('the share card repeats the page title and description, and shows the headl
   expect(await tartalom('property', 'og:type')).toBe('website')
   expect(await tartalom('property', 'og:locale')).toBe('hu_HU')
   expect(await tartalom('name', 'twitter:card')).toBe('summary_large_image')
-  expect(await tartalom('property', 'og:image')).toBe(`${APEX}og-szol.jpg`)
+  expect(await tartalom('property', 'og:image')).toBe(`${APEX}og-dontes.jpg`)
   expect(await tartalom('property', 'og:image:type')).toBe('image/jpeg')
   expect(await tartalom('property', 'og:image:width')).toBe('1200')
   expect(await tartalom('property', 'og:image:height')).toBe('630')
