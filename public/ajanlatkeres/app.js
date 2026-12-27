@@ -11,6 +11,8 @@
   const typed = (text) => (/^\d+([.,]\d+)?$/.test(text.trim()) ? Number(text.trim().replace(",", ".")) : null);
   const canChoose = (line) => ["ambiguous", ...CHOICE_DIFFERS].includes(reasons(line)[0]?.rule);
 
+  const NOTE_MIN = 8;
+
   let current, lines, changes, editing, decision, note;
 
   function highlighted({ letter: { body }, marks }) {
@@ -71,7 +73,10 @@
       const total = lines.reduce((sum, line) => sum + (line.net ?? 0), 0);
       const changed = Object.keys(changes).length;
       const entries = [[t.log_at, new Date(decision.at).toLocaleString(lang === "hu" ? "hu-HU" : "en-GB", { dateStyle: "medium", timeStyle: "short" })], [t.log_what, t[decision.kind]], [t.log_who, t.log_you]];
-      if (total && decision.kind !== "rejected") entries.push([t.log_total, money(total, lang)]);
+      if (current.run) entries.push([t.log_model, current.run.model]);
+      // Lines that stopped have no price yet, so the sum is only of the ones offered.
+      const whole = lines.every((line) => line.net !== null);
+      if (total && decision.kind !== "rejected") entries.push([whole ? t.log_total : t.log_total_part, money(total, lang)]);
       if (changed) entries.push([t.log_changes, changed]);
       if (note) entries.push([t.log_note, note]);
       return `<h2 id="decide" tabindex="-1">${t.log}</h2><dl class="log">${entries.map(([k, v]) => `<dt>${k}</dt><dd>${safe(v)}</dd>`).join("")}</dl><button type="button" data-do="again">${t.again}</button><p class="small">${t.decide_foot}</p>`;
@@ -201,7 +206,8 @@
       (editing ? document.getElementById("quantity-0") : panel.querySelector('[data-do="edit"]')).focus();
       return;
     }
-    if (action === "approved" && !note.trim() && lines.some((line) => line.status === "person" || byPerson(line))) {
+    // A letter or two is not a reason, so a stopped line needs a few words.
+    if (action === "approved" && note.trim().length < NOTE_MIN && lines.some((line) => line.status === "person" || byPerson(line))) {
       const error = document.getElementById("error");
       error.textContent = t.note_needed;
       error.hidden = false;

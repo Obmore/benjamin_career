@@ -23,7 +23,7 @@ test('no phone link, no downloadable CV; the CV request is an e-mail', async ({ 
 test('the CV request goes to the cv@ address, shown as text too, and the current jobs stay generic', async ({ page }) => {
   await page.goto('/')
   const gomb = page.locator('.kapcsolat a[data-cv]')
-  await expect(gomb).toHaveAttribute('href', 'mailto:cv@ottbenjamin.hu?subject=CV-k%C3%A9r%C3%A9s')
+  await expect(gomb).toHaveAttribute('href', 'mailto:cv@ottbenjamin.hu?subject=CV-k%C3%A9r%C3%A9s&body=C%C3%A9g%3A%0D%0APoz%C3%ADci%C3%B3%3A%0D%0AHelysz%C3%ADn%3A%0D%0A')
   await expect(page.locator('.kapcsolat .kicsi')).toContainText('cv@ottbenjamin.hu')
   await expect(page.locator('[data-cv][href^="mailto:"]')).toHaveCount(1)
   // The two current jobs are described, not named, on the public page (project rule).
