@@ -12,8 +12,8 @@ the 2D canvas draws the same picture as one still frame.
 ## How it is built
 
 The code is written by AI coding agents (Claude Code) under my direction: I write the specification and the
-acceptance checks, decide, and review every change before it is merged. The commit history and the pull requests
-show that process as it happened.
+acceptance checks, and nothing goes live without my approval. Automated tests run on every change, and some changes
+are also reviewed by a separate agent. The commit history and the pull requests show that process as it happened.
 
 ## Stack
 

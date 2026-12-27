@@ -62,12 +62,12 @@
           <p class="alcim">Villamosmérnök vagyok Budapesten. Kézi munkát automatizálok AI-jal, és a hozzá tartozó projektet is viszem.</p>
           <div class="gombok">
             <a class="gomb fo" data-cv href="#kapcsolat">CV-t kérek</a>
-            <a class="gomb egyben" href="#eset-01">Eset: AI-asszisztens</a>
+            <a class="gomb egyben" href="#eset-01">Megnézem, mit építettem</a>
           </div>
           <dl class="tenyek" aria-label="Röviden">
             <div><dt>projekt</dt><dd>műszaki projektmenedzser, főállásban</dd></div>
             <div><dt>AI</dt><dd>belső asszisztens egy energetikai cégnek</dd></div>
-            <div><dt>szoftver</dt><dd>full-stack fejlesztés, Rollin, <span class="egyben">2023–2025</span></dd></div>
+            <div><dt>szoftver</dt><dd>Rollin kölcsönzőrendszer, full-stack fejlesztés, <span class="egyben">2023–2025</span></dd></div>
             <div><dt>képzés</dt><dd>BME MSc villamosmérnök, kitüntetéses</dd></div>
           </dl>
         </div>
@@ -116,7 +116,7 @@
       </section>
 
       <section class="esetek" id="esetek" aria-labelledby="esetek-cim">
-        <h2 id="esetek-cim" class="szakasz-cim">Esetek <span>öt eset</span></h2>
+        <h2 id="esetek-cim" class="szakasz-cim">Esetek <span>feladat, döntés, eredmény</span></h2>
 
         <article class="eset" id="eset-01" aria-labelledby="eset-01-cim">
           <div class="eset-cim">
@@ -125,7 +125,7 @@
             <p class="eset-bevezeto">Egy energetikai cégnél több forrásból, kézzel kellett kikeresni az üzemi adatokat. Olyan belső asszisztenst fejlesztek, amely magyar kérdésre megkeresi őket, és megmutatja, honnan valók.</p>
           </div>
           <dl class="sorok">
-            <div><dt>amit építettem</dt><dd>LLM-agent, amely több lépésben, csak olvasási joggal kérdezi le az adatokat. Olyan számot nem ad ki, amely nincs bennük. Egy kézzel vezetett napi és havi riportot is automatizáltam, egy kolléga képletei alapján. A projektet is én vittem: heti sprintek, backlog, döntési napló.</dd></div>
+            <div><dt>amit építettem</dt><dd>LLM-agent, amely több lépésben, csak olvasási joggal kérdezi le az adatokat. Csak olyan számot ad ki, amely az adatokban is szerepel. Egy kézzel vezetett napi és havi riportot is automatizáltam, egy kolléga képletei alapján. A projektet is én viszem: heti sprintek, backlog, döntési napló.</dd></div>
             <div class="dontesem"><dt>döntésem</dt><dd><b>Az első változatban kézzel írt szabályok vezették az AI-t, ezeket agentre cseréltem.</b> A fejlesztési teszten az agent pontosabb, gyorsabb és olcsóbb volt.</dd></div>
             <div class="eredmeny"><dt>eredmény</dt><dd>Az asszisztens Azure-ban fut, és a 2026. október eleji változata teljesítette a záróteszt előre leírt küszöbét. A próbaüzem és a riport végső átvétele még hátravan.</dd></div>
             <div><dt>eszközök</dt><dd>Python, FastAPI, Next.js, PostgreSQL, Docker, Azure</dd></div>
@@ -141,7 +141,7 @@
           <dl class="sorok">
             <div><dt>amit csináltam</dt><dd>Én választottam a feladatot, és én hagytam jóvá a 14 ellenőrzési szabályt és az elfogadási küszöböket. A kódot, a szabályokat és a leveleket AI-eszközök írták.</dd></div>
             <div class="dontesem"><dt>döntésem</dt><dd><b>A rossz első mérés után javítást és új leveleken új mérést kértem.</b> Az első változat egyik küszöböt sem teljesítette. Az új leveleket a fejlesztő agent előre nem látta.</dd></div>
-            <div class="eredmeny"><dt>eredmény</dt><dd>A javított változat 20 új levélen mind a négy előre leírt küszöböt teljesítette. Egyetlen hosszú utasításnál nem pontosabb, de az árat és a készletet mindig program ellenőrzi. Húsz levél éles használatra még nem bizonyíték.</dd></div>
+            <div class="eredmeny"><dt>eredmény</dt><dd>A javított változat 20 új levélen mind a négy előre leírt küszöböt teljesítette. Egyetlen hosszú AI-utasítás ugyanilyen pontos volt. Ez a rendszer viszont az árat és a készletet mindig programmal ellenőrzi. Húsz levél éles használatra még nem bizonyíték.</dd></div>
             <div><dt>eszközök</dt><dd>Python, Claude API, MCP, Docker, GitHub Actions</dd></div>
           </dl>
         </article>
@@ -163,12 +163,12 @@
           <div class="eset-cim">
             <h3 id="eset-04-cim">AI-agentek irányítása: én specifikálok, ők fejlesztenek</h3>
             <p class="eset-fej">saját projekt · 2026</p>
-            <p class="eset-bevezeto">A Rendben háztartási webalkalmazást és ezt az oldalt is AI-agentek készítik. Én vagyok a termékgazda: én írom a specifikációt, és én döntök.</p>
+            <p class="eset-bevezeto">A Rendben nevű háztartási webalkalmazást és ezt az oldalt is AI-agentek készítik. Én vagyok a termékgazda: én írom a specifikációt, és én döntök.</p>
           </div>
           <dl class="sorok">
-            <div><dt>amit csinálok</dt><dd>Az elfogadási feltételt előre leírom, és tesztként rögzítem. A Rendbenben a tervezés, a fejlesztés, a tesztelés, a biztonsági átnézés és a design külön-külön agent dolga.</dd></div>
-            <div class="dontesem"><dt>döntésem</dt><dd><b>A Rendbenben semmi nem kerül élesbe a jóváhagyásom nélkül.</b> Az agent gyorsan dolgozik, de a hibáért én felelek, ezért az utolsó szó az enyém.</dd></div>
-            <div class="eredmeny"><dt>eredmény</dt><dd>A Rendben mintegy 160 beolvasztott pull requestnél tart. Ennek az oldalnak a teljes története a <a href="https://github.com/Obmore/benjamin_career">GitHub-repóban</a> látható.</dd></div>
+            <div><dt>amit csinálok</dt><dd>Szerepekre bontom a munkát. A Rendben projektben a tervezés, a fejlesztés, a tesztelés, a biztonsági átnézés és a design külön-külön agent dolga.</dd></div>
+            <div class="dontesem"><dt>döntésem</dt><dd><b>A Rendben projektben semmi nem kerül élesbe a jóváhagyásom nélkül.</b> Az agent gyorsan dolgozik, de a hibáért én felelek, ezért az utolsó szó az enyém.</dd></div>
+            <div class="eredmeny"><dt>eredmény</dt><dd>A Rendben eddig mintegy 160 beolvasztott módosításból (pull requestből) épült. Ennek az oldalnak a teljes története a <a href="https://github.com/Obmore/benjamin_career">GitHub-repóban</a> látható.</dd></div>
             <div><dt>eszközök</dt><dd>Claude Code, GitHub Actions, Playwright, Expo, Cloudflare</dd></div>
           </dl>
         </article>
@@ -177,7 +177,7 @@
           <div class="eset-cim">
             <h3 id="eset-05-cim">Kvantumtitkosítás a laborban: vezérlés és zajmérés</h3>
             <p class="eset-fej">BME · szakdolgozat, majd kutatás az Ericsson és a Sigma Technology partnerségével · 2022–2025</p>
-            <p class="eset-bevezeto">Vezérlőfelületet írtam egy kvantumkulcs-szétosztó (QKD) rendszerhez, amellyel a két gépe egy helyről, egyszerre vezérelhető. Később azt mértem, mennyi zajt visel el egy ilyen rendszer.</p>
+            <p class="eset-bevezeto">Vezérlőfelületet írtam egy kvantumkulcs-szétosztó (QKD) rendszerhez, így a két gépét egy helyről, egyszerre lehet vezérelni. Később azt mértem, mennyi zajt visel el egy ilyen rendszer.</p>
           </div>
           <dl class="sorok">
             <div class="dontesem"><dt>döntésem</dt><dd><b>Egy kimért, állandó feszültséget a kódban rögzítettem, nem a felületen.</b> Így ezt az értéket senki nem állíthatja el véletlenül egy fontos mérés előtt.</dd></div>
@@ -205,10 +205,10 @@
       <section class="modszer" id="igy-dolgozom" aria-labelledby="modszer-cim">
         <h2 id="modszer-cim" class="szakasz-cim">Így dolgozom <span>a specifikációtól a jóváhagyásig</span></h2>
         <ol class="lepesek">
-          <li><b>Specifikáció</b><span>Mi a feladat, mi számít késznek, mekkora hiba fér bele.</span></li>
-          <li><b>Teszt és elfogadás</b><span>Az elfogadási feltételt előre leírom, és tesztként rögzítem.</span></li>
+          <li><b>Specifikáció</b><span>Leírom, mi a feladat, mi számít késznek, és mekkora hiba fér bele.</span></li>
+          <li><b>Teszt és elfogadás</b><span>Az előre leírt feltételeket tesztként rögzítem.</span></li>
           <li><b>Fejlesztés</b><span>A kód nagy részét AI-agentek írják a specifikációim alapján.</span></li>
-          <li><b>Ellenőrzés</b><span>Automata tesztek futnak, és egy külön agent is átnézi a módosítást. Utána én hagyom jóvá.</span></li>
+          <li><b>Ellenőrzés</b><span>Automata tesztek futnak, és van módosítás, amelyet külön agent is átnéz. Élesbe csak az én jóváhagyásommal kerül.</span></li>
         </ol>
       </section>
 
@@ -216,7 +216,7 @@
         <h2 id="kapcsolat-cim" class="szakasz-cim">Kapcsolat</h2>
         <p>Írd meg, milyen pozícióról van szó, és ahhoz igazított CV-t küldök.</p>
         <div class="gombok">
-          <a class="gomb fo" data-cv href="mailto:cv@ottbenjamin.hu?subject=CV-k%C3%A9r%C3%A9s">CV-t kérek</a>
+          <a class="gomb fo" data-cv href="mailto:cv@ottbenjamin.hu?subject=CV-k%C3%A9r%C3%A9s&amp;body=C%C3%A9g%3A%0D%0APoz%C3%ADci%C3%B3%3A%0D%0AHelysz%C3%ADn%3A%0D%0A">CV-t kérek</a>
           <a class="gomb" href="https://github.com/Obmore/benjamin_career">GitHub</a>
           <a class="gomb" href="https://www.linkedin.com/in/benjaminottee/">LinkedIn</a>
         </div>
