@@ -31,9 +31,9 @@ npm run check     # build + privacy guard + e2e, the same as CI
 
 In a sandbox with its own Chromium: `CHROMIUM=/path/to/chrome npm run check`.
 Picture proof (desktop and phone, moving and reduced motion): `npm run build && node scripts/kepek.mjs`.
-Share card (`public/og-dontes.jpg`, 1200 x 630, shot from the page's own opening): `npm run build && node scripts/og-kep.mjs`, then build again.
+Share card (`public/og-rutinmunka.jpg`, 1200 x 630, shot from the page's own opening): `npm run build && node scripts/og-kep.mjs`, then build again.
 Run it only when the opening or its headline changes. Chat apps cache the picture by its address, so a changed card needs a new file name
-(then change `og-dontes.jpg` in `index.html`, `e2e/seo.spec.ts`, `scripts/og-kep.mjs` and the two pages of the example too).
+(then change `og-rutinmunka.jpg` in `index.html`, `e2e/seo.spec.ts`, `scripts/og-kep.mjs` and the two pages of the example too).
 
 ## Where it is published
 
