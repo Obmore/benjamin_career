@@ -15,7 +15,8 @@ test('the first screen has real text at once, without JavaScript', async ({ brow
 test('no phone link, no downloadable CV; the CV request is an e-mail', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0)
-  await expect(page.locator('a[href$=".pdf"], a[download]')).toHaveCount(0)
+  // The only PDF linked is the SoftCOM 2025 programme, on the conference's own site.
+  await expect(page.locator('a[href$=".pdf"]:not([href^="https://2025.softcom.fesb.unist.hr/"]), a[download]')).toHaveCount(0)
   const cv = page.locator('[data-cv]').first()
   await expect(cv).toHaveText(/CV-t kérek/)
 })
