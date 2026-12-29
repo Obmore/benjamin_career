@@ -242,10 +242,12 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
 /* Without script these two keys would do nothing. */
 @media (scripting: none) { .menu-gomb, .mozgas { display: none; } }
 
-/* Windows high contrast drops the backgrounds: the sheets and the main keys get an outline, the arrow keeps the colour of its text. */
+/* Windows high contrast drops the backgrounds: the sheets and the main keys get an outline, the arrow is as bright as its text. */
 @media (forced-colors: active) {
   .gomb.fo, .level, .tetel { border: 1px solid; }
-  .gomb[data-cv]::after { forced-color-adjust: none; }
+  .gomb[data-cv]::after { forced-color-adjust: none; background: LinkText; }
+  /* The browser gives a <mark> its own black text, which a dark theme swallows. */
+  mark { forced-color-adjust: none; color: CanvasText; text-decoration-color: CanvasText; }
 }
 
 /* On paper there is no blue ground, so the white texts turn dark; what can only be pressed stays off the sheet. */
@@ -265,5 +267,5 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   .eset + .eset { margin-top: 40px; }
   .szakasz-cim { margin-bottom: 24px; }
   h2, h3, .lepes, .eset-cim { break-after: avoid; }
-  .level, .tetel, .dontes, .sorok div, .idovonal li, .lepesek li { break-inside: avoid; }
+  .eset-cim, .level, .tetel, .dontes, .sorok div, .idovonal li, .lepesek li { break-inside: avoid; }
 }

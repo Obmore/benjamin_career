@@ -17,6 +17,9 @@ test('the phone menu: the next Tab goes into it, tabbing or tapping out closes i
   await expect(gomb).toHaveAttribute('aria-expanded', 'true')
   await page.mouse.click(200, 700)
   await expect(gomb).toHaveAttribute('aria-expanded', 'false')
+  await gomb.click()
+  await page.locator('.nev').click()
+  await expect(gomb).toHaveAttribute('aria-expanded', 'false')
 })
 
 test('the phone menu fits a low screen (400% zoom) and scrolls there', async ({ page, isMobile }) => {
@@ -54,15 +57,43 @@ test('on paper no text is pale on white', async ({ page }) => {
   expect(halvany).toEqual([])
 })
 
-test.describe('Windows high contrast', () => {
-  test.use({ forcedColors: 'active' })
-  test('the main keys and the sheets keep an outline', async ({ page }) => {
-    await page.goto('/')
-    for (const s of ['.nyito-szoveg .gomb.fo', '.level', '.tetel.all']) {
-      expect(await page.locator(s).first().evaluate((e) => getComputedStyle(e).borderTopWidth), s).toBe('1px')
-    }
+for (const colorScheme of ['dark', 'light'] as const) {
+  test.describe(`Windows high contrast, ${colorScheme}`, () => {
+    test.use({ forcedColors: 'active', colorScheme })
+    test('the main keys and the sheets keep an outline, the letter and the arrow can be read', async ({ page }) => {
+      await page.goto('/')
+      await page.evaluate(() => document.fonts.ready)
+      for (const s of ['.nyito-szoveg .gomb.fo', '.level', '.tetel.all']) {
+        expect(await page.locator(s).first().evaluate((e) => getComputedStyle(e).borderTopWidth), s).toBe('1px')
+      }
+      /** The strongest contrast (WCAG ratio) between any pixel of a picture and its corner, the ground: what the eye gets, whatever the styles say. */
+      const kontraszt = (kep: Buffer): Promise<number> => page.evaluate(async (b64) => {
+        const k = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))]))
+        const c = new OffscreenCanvas(k.width, k.height).getContext('2d')!
+        c.drawImage(k, 0, 0)
+        const d = c.getImageData(0, 0, k.width, k.height).data
+        const feny = (i: number): number => [0.2126, 0.7152, 0.0722].reduce((o, s, j) => {
+          const x = d[i + j] / 255
+          return o + s * (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)
+        }, 0)
+        let max = 1
+        for (let i = 4; i < d.length; i += 4) max = Math.max(max, (Math.max(feny(0), feny(i)) + 0.05) / (Math.min(feny(0), feny(i)) + 0.05))
+        return max
+      }, kep.toString('base64'))
+      const jelek = page.locator('.level mark')
+      for (let i = 0; i < await jelek.count(); i++) {
+        // The upper part of the box: the letters without the dotted underline.
+        await jelek.nth(i).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
+        const o = (await jelek.nth(i).boundingBox())!
+        // Never a fullPage shot here: Playwright drops the forced colours for it.
+        expect(await kontraszt(await page.screenshot({ clip: { ...o, height: 16 } })), `request ${i + 1}`).toBeGreaterThan(4.5)
+      }
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+      const g = (await page.locator('.nyito-szoveg .gomb.fo').boundingBox())!
+      expect(await kontraszt(await page.screenshot({ clip: { x: g.x + g.width - 40, y: g.y + 12, width: 30, height: g.height - 24 } })), 'arrow').toBeGreaterThan(4.5)
+    })
   })
-})
+}
 
 test('the security policy is there and blocks nothing the page needs', async ({ page }) => {
   await page.addInitScript(() => {

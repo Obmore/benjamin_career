@@ -53,7 +53,8 @@ function menuAllit(nyitva: boolean): void {
   if (menuGomb) menuGomb.textContent = nyitva ? 'Bezár' : 'Menü'
 }
 menuGomb?.addEventListener('click', () => menuAllit(!menu?.classList.contains('nyitva')))
-menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menuAllit(false) })
+// Every link of the header leads on the page, the name too.
+document.querySelector('.fej')?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menuAllit(false) })
 // It covers the page, so it closes when the visitor taps or tabs out of the header.
 for (const esemeny of ['pointerdown', 'focusin'] as const) {
   document.addEventListener(esemeny, (e) => { if (!(e.target as Element).closest('.fej')) menuAllit(false) })

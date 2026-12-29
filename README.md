@@ -16,7 +16,6 @@ and wherever something does not add up, the system stops and leaves the decision
 | [`src/folyam-gl.ts`](src/folyam-gl.ts), [`src/allokep.ts`](src/allokep.ts) | The moving picture (WebGL2, no library) and the same picture as one still frame (2D canvas). |
 | [`meres/worker.ts`](meres/worker.ts) | A visit counter that stores daily sums only: no cookie, no identifier, no IP address. |
 | [`e2e/`](e2e) | What the page promises, as tests: layout from 320 to 1920 px, keyboard, reduced motion, no script, print, search and share tags. |
-| [Pull requests](https://github.com/Obmore/benjamin_career/pulls?q=is%3Apr) | How it was made, step by step. |
 
 The letter, the checks and the questions are plain HTML. The still frame is used where the picture should not move (reduced motion, the visitor's
 switch) or cannot (no WebGL2, a software renderer, a device that cannot keep up).
