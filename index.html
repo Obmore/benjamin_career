@@ -29,6 +29,24 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The person behind the page, for search engines: only what the page itself says. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://ottbenjamin.hu/",
+        "inLanguage": "hu",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Ott Benjámin",
+          "jobTitle": "AI-megoldásfejlesztő, villamosmérnök",
+          "url": "https://ottbenjamin.hu/",
+          "address": { "@type": "PostalAddress", "addressLocality": "Budapest", "addressCountry": "HU" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "Budapesti Műszaki és Gazdaságtudományi Egyetem" },
+          "sameAs": ["https://github.com/Obmore", "https://www.linkedin.com/in/benjaminottee/"]
+        }
+      }
+    </script>
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
@@ -40,6 +58,7 @@
         Ott Benjámin
         <small>AI-megoldásfejlesztő · Budapest</small>
       </a>
+      <button class="menu-gomb" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
       <nav class="menu" id="menu" aria-label="Fő menü">
         <a href="#esetek">Esetek</a>
         <a href="#palya">Pálya</a>
@@ -47,7 +66,6 @@
         <a href="#kapcsolat">Kapcsolat</a>
       </nav>
       <a class="gomb fo fej-gomb" data-cv href="#kapcsolat">CV-t kérek</a>
-      <button class="menu-gomb" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
     </header>
 
     <main id="tartalom">
@@ -190,15 +208,15 @@
       <section class="palya" id="palya" aria-labelledby="palya-cim">
         <h2 id="palya-cim" class="szakasz-cim">Pálya <span>a legfrissebb elöl</span></h2>
         <ol class="idovonal">
-          <li><time>2026–</time><b>Műszaki projektmenedzser, főállásban</b></li>
-          <li><time>2025–</time><b>Részmunkaidős megbízás egy energetikai cégnél</b><span>2026 augusztusától belső AI-asszisztens: fő fejlesztő és projektfelelős</span></li>
-          <li><time>2024–</time><b>Ott Benjámin EV</b><span>Egyedi weboldal- és szoftverfejlesztés megbízásra</span></li>
-          <li><time>2023–2025</time><b>Rollin</b><span>Kölcsönzőállomások vezérlőprogramja Raspberry Pi-re, majd háromfős csapatban full-stack fejlesztés: C#, React, SQL Server, Azure</span></li>
-          <li><time>2023–2025</time><b>BME–Ericsson QKD-labor</b><span>Kutatás: QKD-rendszer vezérlése, mérése, modellezése</span></li>
-          <li><time>2023–2025</time><b>BME, MSc villamosmérnök, kitüntetéses oklevél</b><span>Intelligens hálózatok főspecializáció, Okos város mellékspecializáció</span></li>
-          <li><time>2022–2025</time><b>Programozásoktatás</b><span>Python és digitális kultúra, Logiscool és általános iskola</span></li>
+          <li><time datetime="2026">2026–</time><b>Műszaki projektmenedzser, főállásban</b></li>
+          <li><time datetime="2025">2025–</time><b>Részmunkaidős megbízás egy energetikai cégnél</b><span>2026 augusztusától belső AI-asszisztens: fő fejlesztő és projektfelelős</span></li>
+          <li><time datetime="2024">2024–</time><b>Ott Benjámin EV</b><span>Egyedi weboldal- és szoftverfejlesztés megbízásra</span></li>
+          <li><time datetime="2023">2023–2025</time><b>Rollin</b><span>Kölcsönzőállomások vezérlőprogramja Raspberry Pi-re, majd háromfős csapatban full-stack fejlesztés: C#, React, SQL Server, Azure</span></li>
+          <li><time datetime="2023">2023–2025</time><b>BME–Ericsson QKD-labor</b><span>Kutatás: QKD-rendszer vezérlése, mérése, modellezése</span></li>
+          <li><time datetime="2023">2023–2025</time><b>BME, MSc villamosmérnök, kitüntetéses oklevél</b><span>Intelligens hálózatok főspecializáció, Okos város mellékspecializáció</span></li>
+          <li><time datetime="2022">2022–2025</time><b>Programozásoktatás</b><span>Python és digitális kultúra, Logiscool és általános iskola</span></li>
           <li><time>2022</time><b>ZalaZone járműipari tesztpálya</b><span>Szakmai gyakorlat: SLAM-algoritmusok (Python, MATLAB); előadás az autonóm járművek RTOS-áról</span></li>
-          <li><time>2019–2023</time><b>BME, BSc villamosmérnök</b><span>Szakdolgozat: QKD-rendszer minőségi paramétereinek optimalizálása</span></li>
+          <li><time datetime="2019">2019–2023</time><b>BME, BSc villamosmérnök</b><span>Szakdolgozat: QKD-rendszer minőségi paramétereinek optimalizálása</span></li>
           <li><b>Angol, B2 nyelvvizsga</b></li>
         </ol>
       </section>
@@ -229,7 +247,7 @@
       <span>Ott Benjámin · Budapest</span>
       <span>Az oldal forrása nyilvános: <a href="https://github.com/Obmore/benjamin_career">github.com/Obmore/benjamin_career</a></span>
       <a href="/adatvedelem/">Adatvédelem</a>
-      <button class="mozgas" type="button" aria-pressed="false">Mozgás: be</button>
+      <button class="mozgas" type="button" aria-pressed="false">Mozgás<span aria-hidden="true">: ki</span></button>
     </footer>
   </body>
 </html>

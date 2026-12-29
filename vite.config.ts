@@ -117,6 +117,21 @@ function sajatOldal(szakasz: string): string {
   return atiranyitoOldal({ angol: false, canonical: APEX, cel, ugras: `${JSON.stringify('/')} + location.search + ${JSON.stringify(`#${szakasz}`)}`, megjelenit: `ottbenjamin.hu${cel}` })
 }
 
+/**
+ * GitHub Pages cannot send headers, so the content security policy is a meta tag: the page runs and loads only its own files and may
+ * talk only to the visit counter. Build only: the dev server needs inline scripts.
+ */
+function vedelem(): Plugin {
+  const szamlalo = MERES_CIM.startsWith('http') ? ` ${new URL(MERES_CIM).origin}` : ''
+  const csp = `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'${szamlalo}; base-uri 'none'; form-action 'none'`
+  return {
+    name: 'vedelem',
+    apply: 'build',
+    transformIndexHtml: (html) =>
+      html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`),
+  }
+}
+
 function atiranyitok(): Plugin {
   return {
     name: 'atiranyitok',
@@ -135,5 +150,5 @@ function atiranyitok(): Plugin {
 export default defineConfig({
   build: { target: 'es2022', cssCodeSplit: false, rollupOptions: { input: ['index.html', 'adatvedelem/index.html'] } },
   define: { __MERES_CIM__: JSON.stringify(MERES_CIM) },
-  plugins: [cel(), atiranyitok()],
+  plugins: [cel(), vedelem(), atiranyitok()],
 })

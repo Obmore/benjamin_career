@@ -19,11 +19,13 @@ csokkentett.addEventListener('change', () => { nyito?.allit(); mozgasGomb() })
 
 // "Mozgás" switch: the visitor's own choice, kept on this device only. Disabled where the picture stays still anyway.
 const gomb = document.querySelector<HTMLButtonElement>('button.mozgas')
+const allas = gomb?.querySelector('span')
 function mozgasGomb(): void {
   if (!gomb) return
   const kepes = !csokkentett.matches && nyito?.kepes() !== false
   const be = kepes && !mozgasKi
-  gomb.textContent = be ? 'Mozgás: be' : 'Mozgás: ki'
+  // The name stays "Mozgás"; a screen reader hears the state from aria-pressed.
+  if (allas) allas.textContent = be ? ': be' : ': ki'
   gomb.setAttribute('aria-pressed', String(be))
   gomb.disabled = !kepes
 }
@@ -52,6 +54,10 @@ function menuAllit(nyitva: boolean): void {
 }
 menuGomb?.addEventListener('click', () => menuAllit(!menu?.classList.contains('nyitva')))
 menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menuAllit(false) })
+// It covers the page, so it closes when the visitor taps or tabs out of the header.
+for (const esemeny of ['pointerdown', 'focusin'] as const) {
+  document.addEventListener(esemeny, (e) => { if (!(e.target as Element).closest('.fej')) menuAllit(false) })
+}
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu?.classList.contains('nyitva')) {
     menuAllit(false)
