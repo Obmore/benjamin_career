@@ -8,16 +8,43 @@ const sima = (a: number, b: number, x: number): number => {
   return t * t * (3 - 2 * t)
 }
 
+/** What is on the canvas now, and the ground with the dust kept apart: a decision changes only the lines, and thirty thousand grains take long to draw again. */
+let kesz = ''
+let hatter: HTMLCanvasElement | undefined
+
 export function allokep(vaszon: HTMLCanvasElement, e: Elrendezes, dpr: number, teljes: boolean): void {
-  vaszon.width = Math.round(e.w * dpr)
-  vaszon.height = Math.round(e.h * dpr)
+  const kulcs = JSON.stringify([e.w, Math.round(e.h), dpr, Math.round(e.levelTeteje), teljes && [e.ut, e.tiltott]])
+  const uj = kulcs !== kesz
+  if (!uj && !teljes) return
+  if (uj) hatter = teljes ? document.createElement('canvas') : undefined
+  for (const v of uj && hatter ? [hatter, vaszon] : [vaszon]) Object.assign(v, { width: Math.round(e.w * dpr), height: Math.round(e.h * dpr) })
   const c = vaszon.getContext('2d')
-  if (!c) return
+  const ala = (hatter ?? vaszon).getContext('2d')
+  if (!c || !ala) return
+  c.fillStyle = ala.fillStyle = '#fff'
+  if (uj) {
+    ala.scale(dpr, dpr)
+    alapkep(ala, e, dpr, teljes)
+    kesz = kulcs
+  }
+  if (!hatter) return
+  c.drawImage(hatter, 0, 0)
   c.scale(dpr, dpr)
-  c.fillStyle = '#fff'
+  c.beginPath()
+  const v = adatPontok(e)
+  for (let i = 0; i < v.length; i += SZEM) {
+    c.moveTo(v[i] + v[i + 4], v[i + 1])
+    c.arc(v[i], v[i + 1], v[i + 4], 0, 6.2832)
+  }
+  c.fill()
+}
+
+function alapkep(c: CanvasRenderingContext2D, e: Elrendezes, dpr: number, teljes: boolean): void {
   const pont = (x: number, y: number, r: number, a: number): void => {
     if (a < 0.02 || x < -4 || x > e.w + 4 || y < -4 || y > e.h + 4) return
     c.globalAlpha = Math.min(1, a)
+    // Under two pixels wide a square looks the same and is drawn twice as fast.
+    if (r * dpr < 1) return c.fillRect(x - r * 0.886, y - r * 0.886, r * 1.772, r * 1.772)
     c.beginPath()
     c.arc(x, y, r, 0, 6.2832)
     c.fill()
@@ -53,6 +80,4 @@ export function allokep(vaszon: HTMLCanvasElement, e: Elrendezes, dpr: number, t
     for (const [b, f, j, l] of e.tiltott) a *= sima(TAV[0], TAV[1], Math.hypot(Math.max(b - x, 0, x - j) / 2, Math.max(f - y, 0, y - l)))
     pont(x, y, p[i + 4], a)
   }
-  const v = adatPontok(e)
-  for (let i = 0; i < v.length; i += SZEM) pont(v[i], v[i + 1], v[i + 4], v[i + 5])
 }

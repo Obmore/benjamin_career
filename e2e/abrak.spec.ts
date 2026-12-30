@@ -61,6 +61,17 @@ test('a product can be chosen in place of the question, and nonsense stops the l
   await expect(page.locator('.tetel').nth(1)).toContainText('15 munkanap')
 })
 
+test('a decision keeps the check as high as it was, and a chosen key stays on', async ({ page }) => {
+  await page.goto('/')
+  const magas = () => page.locator('.munka').evaluate((e) => e.getBoundingClientRect().height)
+  const elotte = await magas()
+  for (const s of ['[data-kerdez]', '[data-reszben]', '[data-jo]']) {
+    await page.locator(s).click()
+    await expect(page.locator(s)).toHaveAttribute('aria-pressed', 'true')
+    expect(Math.abs((await magas()) - elotte), s).toBeLessThan(1)
+  }
+})
+
 test('the approval moves nothing below the opening, at any desktop width', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the widths are set here')
   for (const width of [1280, 1366, 1440, 1920]) {
@@ -70,6 +81,7 @@ test('the approval moves nothing below the opening, at any desktop width', async
     const eset = () => page.locator('#eset-01').evaluate((e) => e.getBoundingClientRect().top + scrollY)
     const elotte = await eset()
     await page.locator('.dontes button.fo').click()
+    await expect(page.locator('.valasz')).toBeVisible()
     expect(Math.abs((await eset()) - elotte), `at ${width} px`).toBeLessThan(1)
     expect(await page.locator('.valasz').evaluate((e) => e.scrollHeight - e.clientHeight), `at ${width} px`).toBeLessThanOrEqual(0)
   }
@@ -97,12 +109,16 @@ test('a number that is not in the data does not leave', async ({ page }) => {
   const abra = page.locator('#abra-forras')
   await abra.locator('input').fill('48,1')
   await expect(abra.locator('.itelet')).toContainText('nincs az adatokban')
-  await expect(abra.locator('.kotes path')).not.toHaveAttribute('d')
+  await expect(abra.locator('.kotes > path')).not.toHaveAttribute('d')
   await abra.locator('input').fill('39.6')
   // A true number of another day is still a false answer.
   await expect(abra.locator('.itelet')).toHaveText('Megállt. Ez a keddi adat, a válasz pedig szerdát ír.')
   await expect(abra.locator('.itelet')).toHaveClass(/all/)
-  await expect(abra.locator('.kotes path')).toHaveAttribute('d', /^M/)
+  await expect(abra.locator('.kotes > path')).toHaveAttribute('d', /^M/)
+  // A column writes its own number into the answer.
+  await abra.getByRole('button', { name: /péntek/ }).click()
+  await expect(abra.locator('input')).toHaveValue('37,9')
+  await expect(abra.locator('.itelet')).toContainText('pénteki adat')
 })
 
 test('the dots of the measurement are the table of the example page', async ({ page, isMobile }) => {
@@ -129,19 +145,36 @@ test('the dots of the measurement are the table of the example page', async ({ p
 test('a card opens the lock and leaves an event, a second one brings the scooter back', async ({ page }) => {
   await page.goto('/')
   const hely = page.locator('.hely').nth(1)
+  await expect(page.getByRole('button', { name: /^Kiveszem\s+2\. hely$/ })).toBeVisible()
   const esemenyek = page.getByRole('log', { name: 'Események' }).locator('li')
-  await page.getByRole('button', { name: '2. hely: kártya érintése' }).click()
+  await page.locator('[data-hely="2"]').click()
   await expect(esemenyek.first()).toContainText('2. hely, kiadva')
   await expect(hely).not.toHaveClass(/bent/)
-  await page.getByRole('button', { name: '2. hely: kártya érintése' }).click()
+  await page.locator('[data-hely="2"]').click()
   await expect(esemenyek.first()).toContainText('2. hely, visszavéve')
   await expect(hely).toHaveClass(/bent/)
+  // The messages stay: each can be looked at again, on its own wire.
+  const jel = page.locator('.jelek .a')
+  const utasitas = await jel.getAttribute('d')
+  await page.getByRole('button', { name: '1. kérdés' }).click()
+  await expect(page.locator('.irany')).toHaveText('A vezérlő sorban kérdez: 2. hely, van kártya?')
+  expect(await jel.getAttribute('d')).not.toBe(utasitas)
+})
+
+test('the whole place takes the card, not only its key', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.hely svg').first().scrollIntoViewIfNeeded()
+  const d = (await page.locator('.hely > svg').first().boundingBox())!
+  // The reader, where the title sends the visitor.
+  await page.mouse.click(d.x + d.width * 0.9, d.y + d.height * 0.38)
+  await expect(page.locator('.hely').first()).not.toHaveClass(/bent/)
+  await expect(page.locator('[data-hely="1"]')).toContainText('Leadom')
 })
 
 test('cards touched in a hurry all get their turn, in order', async ({ page, isMobile }) => {
   await page.goto('/')
   const helyek = isMobile ? [1, 3, 2] : [1, 5, 2, 4]
-  for (const n of helyek) await page.getByRole('button', { name: `${n}. hely: kártya érintése` }).click()
+  for (const n of helyek) await page.locator(`[data-hely="${n}"]`).click()
   await expect(page.locator('.irany')).toHaveText(/^Az 1\. hely válaszol/)
   const esemenyek = page.getByRole('log', { name: 'Események' }).locator('li')
   await expect(esemenyek).toHaveCount(helyek.length, { timeout: 12_000 })

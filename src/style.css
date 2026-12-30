@@ -46,7 +46,7 @@ b { font-weight: 500; }
 [tabindex='-1']:focus { outline: none; }
 .egyben { white-space: nowrap; }
 .hallhato { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.fej, .nyito, .kapcsolat, .lab { background: var(--kek); color: var(--papir); }
+.fej, .nyito, .kapcsolat, .lab { background: var(--kek); color: var(--papir); --rajz: var(--papir); --alap: var(--kek); }
 :is(.fej, .nyito, .kapcsolat, .lab) :focus-visible { outline-color: var(--papir); }
 
 .ugras { position: absolute; left: 12px; top: -80px; z-index: 30; padding: 10px 16px; background: var(--papir); color: var(--kek-mely); }
@@ -58,20 +58,29 @@ b { font-weight: 500; }
 .nev small { display: block; font-weight: 300; font-size: 13.5px; color: var(--kek-tinta); }
 .menu { margin-left: auto; display: flex; gap: 34px; }
 .menu a { text-decoration: none; padding: 12px 0; }
+.menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .menu a:hover { text-decoration: underline; text-underline-offset: 8px; }
 
-/* Keys: one white box for the main step, everything else is a word on the same dots as the data lines */
-.gomb, .menu-gomb, .mozgas {
+/* Three kinds, and nothing else on the page looks like them: the white box is the main step, a word on dots leads somewhere, an outlined key does something right here. */
+.gomb {
   display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit;
   font: 500 16px/1.2 var(--betu); white-space: nowrap; text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 9px; cursor: pointer;
 }
-:is(.gomb, .menu-gomb, .mozgas):hover { text-decoration-style: solid; }
+.gomb:hover { text-decoration-style: solid; }
 .gomb.fo { padding: 0 22px; background: var(--papir); color: var(--kek-mely); text-decoration: none; }
 .gomb.fo:hover { background: var(--jeloles); }
 .gomb[data-cv]::after { content: ''; flex: none; width: 16px; height: 16px; margin-left: 10px; background: currentColor; mask: var(--nyil); }
-@media (prefers-reduced-motion: no-preference) {
-  .gomb.fo { transition: background-color 0.15s; }
+/* --rajz is the ink of the sheet the key stands on, --alap its ground: a key that is on swaps the two. */
+.nyomo {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 13px; border: 1.5px solid var(--rajz, currentColor); border-radius: 4px; background: none; color: var(--rajz, inherit);
+  font: 500 15px/1.2 var(--betu); white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
+.nyomo:hover { background: color-mix(in srgb, var(--rajz, currentColor) 14%, transparent); }
+.nyomo:active { transform: scale(0.97); }
+.nyomo[aria-pressed='true'] { background: var(--rajz); color: var(--alap); }
+.gomb.fo, .nyomo { transition: background-color 0.15s, color 0.15s, transform 0.1s; }
+/* The visitor's own switch stops the stylesheet's movements too (src/mozgas.ts). */
+.nyugton * { transition: none !important; }
 .gombok { width: fit-content; max-width: 100%; display: flex; flex-wrap: wrap; gap: 14px 30px; }
 
 @media (min-width: 861px) { .menu-gomb { display: none; } }
@@ -100,29 +109,30 @@ h1 { width: fit-content; font-size: clamp(41px, 4.86vw, 78px); line-height: 1.06
 .level p + p { margin-top: 2px; }
 .level .alairas { margin-top: 12px; }
 .level-fej { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--vonal); font-size: 13.5px; line-height: 1.5; color: var(--halvany); }
-/* The requests are underlined with the same dots that carry them on. */
-/* Colour and thickness on their own: Safari before 26.2 drops the whole line when they are in the shorthand. */
-mark { background: none; color: inherit; text-decoration: underline dotted; text-decoration-color: var(--kek); text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-skip-ink: none; }
-.tetel { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 11px 16px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); }
+/* What the AI found in the letter, and what the decisions changed in the reply: marked as with a pen, because dots under a word mean a link. */
+mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: var(--jeloles); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tetel { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 11px 16px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); --rajz: var(--kek); --alap: var(--papir); transition: background-color 0.25s, color 0.25s; }
 .tetel + .tetel { margin-top: 12px; }
 .tetel b { font-size: 16px; }
 .tetel span { grid-column: 1; font-size: 14px; color: var(--halvany); }
 .tetel i { grid-area: 1 / 2 / 3; font-style: normal; font-weight: 500; font-size: 14.5px; color: var(--kek); }
 .tetel i::before { content: ''; display: inline-block; width: 12px; height: 6px; margin-right: 7px; border: solid; border-width: 0 0 2px 2px; transform: rotate(-48deg) translate(3px, -3px); }
 /* What matches steps back; where the system stopped, the sheet stays white and says why. */
-.tetel.rendben { background: #0a2ba8; color: var(--papir); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+.tetel.rendben { --rajz: var(--papir); --alap: #0a2ba8; background: var(--alap); color: var(--papir); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
 .tetel.rendben :is(span, i) { color: var(--kek-tinta); }
-.tetel.all { padding: 14px 16px; }
-.tetel.all span { grid-column: 1 / -1; margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--tinta); }
-.tetel.all i { grid-area: 1 / 2; }
+.tetel:is(.all, .dontott) { padding: 14px 16px; }
+.tetel:is(.all, .dontott) span { grid-column: 1 / -1; margin-top: 4px; font-size: 14.5px; line-height: 1.45; }
+.tetel.all span { color: var(--tinta); }
+.tetel:is(.all, .dontott) i { grid-area: 1 / 2; }
 .tetel.all i::before { width: 9px; height: 12px; margin-right: 8px; border-width: 0 3px; transform: none; vertical-align: -1px; }
-.dontes { display: grid; grid-template: auto auto 1fr auto / 1fr; padding: 24px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 4px; background: var(--kek-mely); box-shadow: var(--arnyek); }
-.dontes b { font-size: 25px; font-weight: 300; letter-spacing: -0.03em; }
-.dontes p { margin: 2px 0 14px; font-size: 15px; color: var(--kek-tinta); }
+.dontes { --alap: var(--kek-mely); display: grid; grid-template: auto 1fr auto / 1fr auto; align-items: baseline; padding: 24px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 4px; background: var(--kek-mely); box-shadow: var(--arnyek); }
+.dontes > :is(ul, .valasz, .fo) { grid-column: 1 / -1; }
+.dontes b { white-space: nowrap; font-size: 25px; font-weight: 300; letter-spacing: -0.03em; }
+.dontes p { margin: 0 0 10px; font-size: 15px; color: var(--kek-tinta); }
 .kerdes { padding: 12px 0; border-top: 1px solid rgb(255 255 255 / 0.25); font-weight: 400; font-size: 16px; letter-spacing: -0.005em; line-height: 1.35; }
 .kerdes em { font-style: normal; }
 .kerdes > span { display: block; margin-top: 2px; font-weight: 300; font-size: 14px; color: var(--kek-tinta); }
-.dontes .fo { min-height: 48px; margin-top: 16px; }
+.dontes .fo { min-height: 48px; margin-top: 10px; }
 .forras { grid-column: 1 / -1; margin-top: 22px; font-size: 14px; color: var(--kek-tinta); }
 .forras a { white-space: nowrap; }
 
@@ -169,11 +179,13 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
 /* Contact and footer: back to the blue, on the dotted ground */
 .kapcsolat { margin-top: 112px; padding: 88px var(--szel) 72px; background: radial-gradient(circle, rgb(255 255 255 / 0.3) 1.2px, transparent 1.7px) 0 0 / 28px 28px, linear-gradient(var(--kek-kozep), var(--kek)); }
 .kapcsolat .szakasz-cim { margin-bottom: 24px; color: inherit; }
-.kapcsolat p { max-width: 640px; margin-bottom: 26px; font-size: 21px; }
+.kapcsolat p { max-width: 640px; margin-bottom: 26px; font-size: 21px; text-wrap: balance; }
 .kapcsolat p.kicsi { margin: 22px 0 0; font-size: 16px; }
 .lab { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px var(--szel) 28px; font-size: 14px; color: var(--kek-tinta); }
-.mozgas { margin-left: auto; min-height: 44px; color: var(--papir); font-size: 14px; font-weight: 400; text-underline-offset: 6px; }
-.mozgas:disabled { text-decoration: none; cursor: default; }
+.mozgas { gap: 0; margin-left: auto; font-size: 14px; }
+.mozgas:disabled { border-style: dashed; background: none; cursor: default; }
+.masol { margin-left: 10px; font-size: 14px; }
+.masol[hidden] { display: none; }
 
 /* Privacy page: one column of plain text */
 .irat { max-width: 760px; margin: 0 auto; padding: 72px 24px 104px; }
@@ -181,8 +193,9 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
 .irat h2 { margin: 44px 0 12px; font-size: 24px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; color: var(--kek); }
 .irat p { margin-bottom: 14px; }
 .irat .kapcsolo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 8px 20px; background: var(--halvany-kek); }
-.irat .kapcsolo .gomb { margin-left: auto; color: var(--kek-mely); }
-.irat .kapcsolo .gomb[hidden] { display: none; }
+.irat { --rajz: var(--kek); }
+.irat .kapcsolo .nyomo { margin-left: auto; }
+.irat .kapcsolo .nyomo[hidden] { display: none; }
 .irat .kelt { margin-top: 44px; font-size: 15px; color: var(--halvany); }
 
 @media (min-width: 1700px) {
@@ -195,7 +208,7 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   h1 { font-size: clamp(63px, 4.95vw, 82px); letter-spacing: -0.05em; white-space: nowrap; }
   h1 br { display: none; }
   .munka { display: grid; grid-template-columns: 360px minmax(0, 1fr) 350px; column-gap: clamp(54px, 21vw - 215px, 150px); padding-top: 58px; }
-  .dontes { padding: 20px 22px 22px; }
+  .dontes { padding: 18px 22px 20px; }
   .level { padding: 22px 22px 20px; font-size: 15.5px; }
 }
 @media (min-width: 1280px) and (max-width: 1400px) {
@@ -229,9 +242,10 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   .eset > :is(.eset-cim, .eset-bevezeto) { grid-column: 1 / -1; }
   .eset > .eset-bevezeto { margin-top: 18px; }
   .fej-gomb { display: none; }
-  .menu-gomb { justify-content: flex-end; margin-left: auto; min-width: 64px; text-underline-offset: 7px; }
-  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; max-height: calc(100dvh - var(--fej)); overflow-y: auto; background: var(--kek-mely); }
-  .menu.nyitva { display: flex; }
+  .menu-gomb { margin-left: auto; min-width: 76px; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; max-height: calc(100dvh - var(--fej)); overflow-y: auto; background: var(--kek-mely); opacity: 0; transform: translateY(-8px); transition: opacity 0.18s, transform 0.18s ease-out, display 0.18s allow-discrete; }
+  .menu.nyitva { display: flex; opacity: 1; transform: none; }
+  @starting-style { .menu.nyitva { opacity: 0; transform: translateY(-8px); } }
   .menu a { padding: 15px var(--szel); font-size: 17px; border-top: 1px solid rgb(255 255 255 / 0.18); }
 }
 @media (max-width: 700px) {
@@ -251,9 +265,9 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   .tetel b { font-size: 14.5px; }
   .tetel i { font-size: 14px; }
   /* The state goes above the name, so a long name need not break. */
-  .tetel.all { grid-template-columns: 1fr; padding: 12px; }
-  .tetel.all i { grid-area: 1 / 1; margin-bottom: 2px; }
-  .tetel.all b { grid-row: 2; }
+  .tetel:is(.all, .dontott) { grid-template-columns: 1fr; padding: 12px; }
+  .tetel:is(.all, .dontott) i { grid-area: 1 / 1; margin-bottom: 2px; }
+  .tetel:is(.all, .dontott) b { grid-row: 2; }
   .esetek, .palya, .modszer { padding-top: 72px; }
   .szakasz-cim { margin-bottom: 32px; }
   .szakasz-cim span { display: block; margin: 10px 0 0; white-space: normal; }
@@ -287,16 +301,17 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   .gomb.fo, .level, .tetel { border: 1px solid; }
   .gomb[data-cv]::after { forced-color-adjust: none; background: LinkText; }
   /* The browser gives a <mark> its own black text, which a dark theme swallows. */
-  mark { forced-color-adjust: none; color: CanvasText; text-decoration-color: CanvasText; }
+  mark { forced-color-adjust: none; background: none; color: CanvasText; text-decoration: underline; }
   /* The pictures are drawn in two colours that belong together: they keep both, ground and line. */
   .abra { forced-color-adjust: none; }
 }
 
 /* On paper there is no blue ground, so the white texts turn dark; what can only be pressed stays off the sheet. */
 @media print {
+  * { transition: none !important; }
   :root { --szel: 0px; --arnyek: 0 0 0 1px var(--vonal); }
   body { font-size: 11pt; }
-  .ugras, .menu, .menu-gomb, .fej-gomb, .mozgas, .nyito > canvas, .nyito-szoveg .gombok { display: none; }
+  .ugras, .menu, .nyomo, .fej-gomb, .nyito > canvas, .nyito-szoveg .gombok { display: none; }
   /* The working pictures need a screen; the cases say the same in words. */
   .abra, .kezelo, .dontes button { display: none; }
   .fej { position: static; height: auto; padding-bottom: 12px; }

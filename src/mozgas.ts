@@ -11,9 +11,14 @@ try {
 
 export const mozgasKi = (): boolean => ki
 export const mozoghat = (): boolean => !csokkentett.matches && !ki
+/** The stylesheet's transitions follow the same answer. */
+const jelol = (): void => { document.documentElement.classList.toggle('nyugton', !mozoghat()) }
+csokkentett.addEventListener('change', jelol)
+jelol()
 
 export function mozgasValt(): void {
   ki = !ki
+  jelol()
   try {
     if (ki) localStorage.setItem(KULCS, 'ki')
     else localStorage.removeItem(KULCS)
@@ -23,8 +28,14 @@ export function mozgasValt(): void {
 }
 
 /** Plays an element animation and waits for it; with no motion it is over at once. */
-export async function mozdul(e: Element, kockak: Keyframe[], ms: number, easing = 'ease-in-out'): Promise<void> {
+export async function mozdul(e: Element, kockak: Keyframe[], ms: number, be: KeyframeAnimationOptions = {}): Promise<void> {
   if (!mozoghat() || document.hidden) return
-  await e.animate(kockak, { duration: ms, easing }).finished.catch(() => {})
+  await e.animate(kockak, { duration: ms, easing: 'ease-in-out', ...be }).finished.catch(() => {})
 }
 export const varj = (ms: number): Promise<void> => new Promise((kesz) => setTimeout(kesz, mozoghat() ? ms : 0))
+/** A larger change of the page: the browser carries every part over from its old place to the new one. */
+export function atmenet(valtoztat: () => void): void {
+  if (!mozoghat() || document.hidden || !document.startViewTransition) return valtoztat()
+  // Skipped (a second change, a hidden tab): the change itself is made all the same.
+  document.startViewTransition(valtoztat).ready.catch(() => {})
+}

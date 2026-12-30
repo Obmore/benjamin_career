@@ -1,4 +1,5 @@
 import { abrakIndit } from './abra/abrak.ts'
+import { fejIndit } from './fej.ts'
 import { gepIndit } from './gep.ts'
 import { meresIndit } from './meres.ts'
 import { csokkentett, mozgasKi, mozgasValt, mozoghat } from './mozgas.ts'
@@ -31,25 +32,15 @@ gomb?.addEventListener('click', () => {
 mozgasGomb()
 
 meresIndit()
+fejIndit()
 
-// Phone menu
-const menuGomb = document.querySelector<HTMLButtonElement>('.menu-gomb')
-const menu = document.getElementById('menu')
-function menuAllit(nyitva: boolean): void {
-  menu?.classList.toggle('nyitva', nyitva)
-  menuGomb?.setAttribute('aria-expanded', String(nyitva))
-  if (menuGomb) menuGomb.textContent = nyitva ? 'Bezár' : 'Menü'
+// The address for those whose browser has no mail program behind the main key.
+const masol = document.querySelector<HTMLButtonElement>('.masol')
+if (masol && navigator.clipboard) {
+  masol.hidden = false
+  masol.addEventListener('click', async () => {
+    const ok = await navigator.clipboard.writeText(masol.dataset.cim!).then(() => true, () => false)
+    masol.textContent = ok ? 'Kimásolva' : 'Nem sikerült'
+    setTimeout(() => { masol.textContent = 'Kimásolom' }, 2500)
+  })
 }
-menuGomb?.addEventListener('click', () => menuAllit(!menu?.classList.contains('nyitva')))
-// Every link of the header leads on the page, the name too.
-document.querySelector('.fej')?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menuAllit(false) })
-// It covers the page, so it closes when the visitor taps or tabs out of the header.
-for (const esemeny of ['pointerdown', 'focusin'] as const) {
-  document.addEventListener(esemeny, (e) => { if (!(e.target as Element).closest('.fej')) menuAllit(false) })
-}
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && menu?.classList.contains('nyitva')) {
-    menuAllit(false)
-    menuGomb?.focus()
-  }
-})

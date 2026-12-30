@@ -184,3 +184,19 @@ test('phone menu opens, and Escape closes it and returns focus', async ({ page, 
   await expect(gomb).toHaveAttribute('aria-expanded', 'false')
   await expect(gomb).toBeFocused()
 })
+
+test('the header shows which part is being read', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'on a phone the menu is closed while reading')
+  await page.goto('/')
+  await expect(page.locator('.menu a[aria-current]')).toHaveCount(0)
+  await page.locator('#palya').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }))
+  await expect(page.locator('.menu a[aria-current]')).toHaveText(['Pálya'])
+})
+
+test('the address can be copied', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Kimásolom' }).click()
+  await expect(page.locator('.masol')).toHaveText('Kimásolva')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('cv@ottbenjamin.hu')
+})

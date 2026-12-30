@@ -14,7 +14,9 @@ export function szamBe(s: string): number | null {
   const n = s.trim().replace(/^\d{1,3}(?:[\s.]\d{3})+(?=,|$)/, (e) => e.replace(/[\s.]/g, ''))
   return /^\d+([.,]\d+)?$/.test(n) ? Number(n.replace(',', '.')) : null
 }
-export const szamKi = (n: number, tizedes = 0): string => n.toLocaleString('hu-HU', { minimumFractionDigits: tizedes, maximumFractionDigits: tizedes })
+/** Kept, because making a formatter costs more than using it, and the slider writes numbers in every frame. */
+const IRO = [0, 1].map((t) => new Intl.NumberFormat('hu-HU', { minimumFractionDigits: t, maximumFractionDigits: t }))
+export const szamKi = (n: number, tizedes: 0 | 1 = 0): string => IRO[tizedes].format(n)
 /** A rising or falling key pair around a number, the same on every picture. */
 export const lepteto = (id: string, nev: string, ertek: string, mod: 'numeric' | 'decimal'): string =>
   `<span class="lepteto"><button type="button" data-lep="-1" aria-label="${nev}: kevesebb"></button><input id="${id}" type="text" inputmode="${mod}" autocomplete="off" aria-label="${nev}" value="${ertek}" /><button type="button" data-lep="1" aria-label="${nev}: több"></button></span>`
