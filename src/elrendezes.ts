@@ -81,21 +81,26 @@ export function elrendezes(nyito: HTMLElement): Elrendezes | null {
   const sorok = mind('.tetel')
   /** Where the system stopped: only these go on to the person. */
   const all = [...nyito.querySelectorAll('.tetel')].map((s) => s.classList.contains('all'))
+  /** Which question belongs to the check. */
+  const kerdese = [...nyito.querySelectorAll<HTMLElement>('.tetel')].map((s) => Number(s.dataset.kerdes ?? -1))
+  /** Approved: every check runs on into the reply. */
+  const kesz = nyito.classList.contains('kesz')
   const kerdesek = mind('.kerdes')
   const jelek = mind('.level mark')
-  const feliratok = mind('.lepes')
+  // After the approval one large sentence stands where the last two labels were.
+  const feliratok = mind(kesz ? '.munka > div:first-child .lepes, .osszegzes' : '.lepes')
   if (!level || !gombok || !dontes || !sorok.length || jelek.length !== sorok.length || o.width < 1) return null
 
   const w = o.width
   const keskeny = sorok[0][1] >= level[3]
   const kozep = (d: Doboz): number => (d[1] + d[3]) / 2
-  const alj = Math.max(gombok[3], egy('.tenyek')?.[3] ?? 0) // a hidden list measures as 0 or less (scripts/og-kep.mjs hides it)
+  const alj = Math.max(gombok[3], egy('.tenyek')?.[3] ?? 0)
   const teto = level[1]
   const b = level[0]
   const j = keskeny ? level[2] : dontes[2]
   const pontok: Pont[] = keskeny
     ? [[w + 40, alj + 16], [w * 0.64, alj + 34], [w * 0.5, alj + 66], [level[2] - 52, teto - 40], [level[2] - 48, teto + 8]]
-    : [[w + 90, alj * 0.18], [j - 246, -20], [j - 446, alj * 0.46], [j - 136, alj * 0.68], [j - 366, alj + 25], [level[2] + 156, alj + 17], [b + (level[2] - b) * 0.82, teto + 8]]
+    : [[w + 110, alj * 0.4], [w + 6, alj * 0.62], [j - 170, alj * 0.72], [j - 330, alj * 0.88], [j - 560, alj + 14], [level[2] + 150, alj + 26], [b + (level[2] - b) * 0.82, teto + 8]]
   const ut = Array.from({ length: UT_PONT }, (_, i) => gorbe(pontok, i / (UT_PONT - 1)))
 
   // Each line starts and ends a little under the sheets, so the moving dots appear and vanish out of sight.
@@ -110,17 +115,18 @@ export function elrendezes(nyito: HTMLElement): Elrendezes | null {
       vonalak.push(pontsor([[x, level[3] - ALA], [x, kozep(s)], [s[0] + ALA, kozep(s)]], 7))
     })
     sorok.forEach((_, i) => {
-      if (!all[i]) return
+      if (!all[i] && !kesz) return
       const x = (utolso[0] + utolso[2]) / 2 + (i - kozepso) * 11
-      vonalak.push(pontsor([[x, sorok[all.lastIndexOf(true)][3] - ALA], [x, felirat[1] - 8]], 7))
+      vonalak.push(pontsor([[x, sorok[kesz ? sorok.length - 1 : all.lastIndexOf(true)][3] - ALA], [x, felirat[1] - 8]], 7))
     })
   } else {
     let y = -Infinity
     sorok.forEach((s, i) => {
       y = Math.max(kozep(jelek[i]), y + 24)
       vonalak.push(pontsor(iv([level[2] - ALA, y], [s[0] + ALA, kozep(s)]), 8))
-      const k = kerdesek[all.slice(0, i).filter(Boolean).length]
-      if (all[i] && k) vonalak.push(pontsor(iv([s[2] - ALA, kozep(s)], [dontes[0] + ALA, kozep(k)]), 8))
+      const k = kesz ? s : kerdesek[kerdese[i]]
+      // Between phone and desktop the decision stands under the checks: no line has to lead there.
+      if ((all[i] || kesz) && k && dontes[0] > s[2]) vonalak.push(pontsor(iv([s[2] - ALA, kozep(s)], [dontes[0] + ALA, kozep(k)]), 8))
     })
   }
 

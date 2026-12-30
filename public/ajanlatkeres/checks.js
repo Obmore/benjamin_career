@@ -27,6 +27,8 @@ const DRAFT = {
     total: "Összesen nettó {sum}, az áfa ezen felül értendő.", discount: " Az ár {n}% kedvezményt tartalmaz.",
     ask: "Ezekhez egy-egy pontosítást kérünk:", held: "Ezekre külön válaszolunk:",
     bye: "Üdvözlettel:\nMinta Villamossági Nagyker (kitalált cég)", quote: ["„", "”"], instead: ", a kért termék helyett", currency: "Ft",
+    several: "Több termék is illik rá. Kérdés: ", tell: "Kérjük, írja meg: ", asked: { db: "db-ot", m: "m-t" },
+    pack: ". {asked} {asked_unit} kértek, de csak {pack} {unit}-os csomagban van.", stock: ". {asked} {asked_unit} kértek, de készleten csak {stock} {unit} van.",
   },
   en: {
     hello: ["Dear Customer,", "Thank you for your enquiry."],
@@ -34,6 +36,8 @@ const DRAFT = {
     total: "Net total {sum}, VAT is added to this.", discount: " The price includes a {n}% discount.",
     ask: "Please clarify these for us:", held: "We will reply about these separately:",
     bye: "Kind regards,\nMinta Villamossági Nagyker (invented company)", quote: ["“", "”"], instead: ", in place of the requested product", currency: "HUF",
+    several: "Several products fit. Question: ", tell: "Please tell us: ", asked: { db: "pcs", m: "m" },
+    pack: ". You asked for {asked} {asked_unit}, but it is sold only in packs of {pack} {unit}.", stock: ". You asked for {asked} {asked_unit}, but only {stock} {unit} are in stock.",
   },
 };
 
@@ -68,6 +72,7 @@ function recheck(line, quantity, sku, products, discount, lang) {
   const out = { ...line, quantity, edited: true, net: null };
   const gone = ["readings", ...BY_QUANTITY, ...(quantity === line.quantity ? [] : ["counted"])];
   let kept = line.findings.filter((f) => !gone.includes(f.rule));
+  if (sku !== line.sku) out.asked = null;
   if (product) {
     Object.assign(out, { sku, what: product.name, unit: product.unit });
     const rule = sku === line.sku ? "accepted" : "override";
@@ -92,7 +97,9 @@ function edit(lines, changes, products, discount, lang) {
     const fixed = line.status === "ok" || ["readings", ...BY_QUANTITY].includes(reasons(line)[0].rule);
     const quantity = "quantity" in change ? change.quantity : line.quantity;
     const left = "quantity" in change ? { ...line, findings: line.findings.filter((f) => f.rule !== "readings") } : line;
-    return recheck(left, quantity, change.sku ?? (fixed ? line.sku : null), products, discount, lang);
+    // Where the readings differ, or the amount is missing or in another unit, nobody can say what was asked for.
+    const asked = hasRule(line, "readings", "quantity") ? null : line.quantity;
+    return recheck({ ...left, asked }, quantity, change.sku ?? (fixed ? line.sku : null), products, discount, lang);
   });
   checkTogether(out, products, lang);
   return out;
@@ -111,6 +118,14 @@ function checkTogether(lines, products, lang) {
   }
 }
 
+// Why the quantity is not what the customer asked for: the reply must not leave it out.
+function changed(line, product, lang) {
+  if (line.asked == null || line.asked === line.quantity) return "";
+  const rule = quantityProblem(product, line.asked, lang)?.rule;
+  if (rule !== "pack" && rule !== "stock") return "";
+  return fill(DRAFT[lang][rule], { ...product, asked: count(line.asked, lang), asked_unit: DRAFT[lang].asked[product.kind] });
+}
+
 function draft(lines, products, discount, lang) {
   const say = DRAFT[lang];
   const own = (line) => say.quote[0] + line.words + say.quote[1];
@@ -118,12 +133,12 @@ function draft(lines, products, discount, lang) {
   const by = (status) => lines.filter((line) => line.status === status);
   const offered = by("ok");
   if (offered.length) {
-    const rows = offered.map((x) => `- ${products[x.sku].name} (${x.sku}): ${count(x.quantity, lang)} ${products[x.sku].unit}, ${say.net} ${money(x.net, lang)}${hasRule(x, "override") ? say.instead : ""}`);
+    const rows = offered.map((x) => `- ${products[x.sku].name} (${x.sku}): ${count(x.quantity, lang)} ${products[x.sku].unit}, ${say.net} ${money(x.net, lang)}${hasRule(x, "override") ? say.instead : ""}${changed(x, products[x.sku], lang)}`);
     const sum = money(offered.reduce((all, x) => all + x.net, 0), lang);
     parts.push([say.offer, ...rows].join("\n"));
     parts.push(fill(say.total, { sum }) + (discount ? fill(say.discount, { n: discount }) : ""));
   }
-  if (by("ask").length) parts.push([say.ask, ...by("ask").map((x) => `- ${own(x)}: ${reasons(x).map((f) => f.text).join(" ")}`)].join("\n"));
+  if (by("ask").length) parts.push([say.ask, ...by("ask").map((x) => `- ${own(x)}: ${reasons(x).map((f) => f.text.replace(say.several, say.tell)).join(" ")}`)].join("\n"));
   if (by("person").length) parts.push([say.held, ...by("person").map((x) => `- ${own(x)}`)].join("\n"));
   return [...parts, say.bye].join("\n\n");
 }

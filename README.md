@@ -3,21 +3,24 @@
 **[ottbenjamin.hu](https://ottbenjamin.hu/)** is the career portfolio of Benjámin Ott, an electrical engineer in Budapest who builds AI automation.
 The page is in Hungarian; its working example is also [in English](https://ottbenjamin.hu/ajanlatkeres/en/).
 
-[![The opening of the page: a customer's letter, the checks it goes through, and the three questions left for a person](public/og-rutinmunka.jpg)](https://ottbenjamin.hu/)
+[![The opening of the page: a customer's letter, the checks it goes through, and the three questions left for a person](public/og-te-dontesz.jpg)](https://ottbenjamin.hu/)
 
 The opening shows what I build, on a recorded run of my own example, with made-up data: an AI reads a customer's letter, a program checks every line,
-and wherever something does not add up, the system stops and leaves the decision to a person.
+and wherever something does not add up, the system stops and leaves the decision to a person. The visitor is that person: the checks run again in
+the browser after every change, and the reply is put together from the decisions. Nothing is sent anywhere.
 
 ## What is worth a look
 
 | Where | What |
 | --- | --- |
+| [`src/gep.ts`](src/gep.ts) | The working opening. It runs the example's own `checks.js` and recorded case, so the two pages cannot disagree. |
+| [`src/abra/`](src/abra) | The cases' pictures: a number and its source, a measurement in dots, an RS485 bus with a true CRC, a BB84 simulation. |
 | [`src/elrendezes.ts`](src/elrendezes.ts) | Measures the paths of the dust and the data lines from the page itself, so the picture fits every screen width. |
 | [`src/folyam-gl.ts`](src/folyam-gl.ts), [`src/allokep.ts`](src/allokep.ts) | The moving picture (WebGL2, no library) and the same picture as one still frame (2D canvas). |
 | [`meres/worker.ts`](meres/worker.ts) | A visit counter that stores daily sums only: no cookie, no identifier, no IP address. |
 | [`e2e/`](e2e) | What the page promises, as tests: layout from 320 to 1920 px, keyboard, reduced motion, no script, print, search and share tags. |
 
-The letter, the checks and the questions are plain HTML. The still frame is used where the picture should not move (reduced motion, the visitor's
+The letter, the checks and the questions are plain HTML, and without a script they show the recorded state. The still frame is used where the picture should not move (reduced motion, the visitor's
 switch) or cannot (no WebGL2, a software renderer, a device that cannot keep up).
 
 ## How it is built
@@ -42,9 +45,9 @@ npm run check     # build + privacy guard + e2e, the same as CI
 
 In a sandbox with its own Chromium: `CHROMIUM=/path/to/chrome npm run check`.
 Picture proof (desktop and phone, moving and reduced motion): `npm run build && node scripts/kepek.mjs`.
-Share card (`public/og-rutinmunka.jpg`, 1200 x 630, shot from the page's own opening): `npm run build && node scripts/og-kep.mjs`, then build again.
+Share card (`public/og-te-dontesz.jpg`, 1200 x 630, shot from the page's own opening): `npm run build && node scripts/og-kep.mjs`, then build again.
 Run it only when the opening or its headline changes. Chat apps cache the picture by its address, so a changed card needs a new file name
-(then change `og-rutinmunka.jpg` in `index.html`, `e2e/seo.spec.ts`, `scripts/og-kep.mjs` and the two pages of the example too).
+(keep the old file, links already shared point to it; then change `og-te-dontesz.jpg` in `index.html`, `e2e/seo.spec.ts`, `scripts/og-kep.mjs` and the two pages of the example too).
 
 ## Where it is published
 

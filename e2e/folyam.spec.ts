@@ -55,7 +55,6 @@ test('a lost graphics context leaves the still picture', async ({ page }) => {
   await expect(page.locator('.nyito')).not.toHaveClass(/mozog/)
   await expect(page.locator('canvas.folyam')).toBeHidden()
   expect(await porFeny(page, 'canvas.racs')).toBeGreaterThan(300)
-  await expect(page.locator('button.mozgas')).toBeDisabled()
 })
 
 test('the moving dust keeps clear of the texts', async ({ page }) => {
@@ -65,7 +64,7 @@ test('the moving dust keeps clear of the texts', async ({ page }) => {
     const k = c.width / o.width
     const m = new OffscreenCanvas(c.width, c.height).getContext('2d')!
     m.drawImage(c, 0, 0)
-    kesz([...document.querySelectorAll('.nyito h1, .alcim, .nyito-szoveg .gombok, .tenyek, .lepes')].map((e) => {
+    kesz([...document.querySelectorAll('.nyito h1, .alcim, .nyito-szoveg .gombok, .lepes')].map((e) => {
       const r = e.getBoundingClientRect()
       const d = m.getImageData((r.left - o.left) * k, (r.top - o.top) * k, r.width * k, r.height * k).data
       let n = 0
@@ -73,7 +72,7 @@ test('the moving dust keeps clear of the texts', async ({ page }) => {
       return n
     }))
   })))
-  expect(feny).toHaveLength(7)
+  expect(feny).toHaveLength(6)
   for (const n of feny) expect(n).toBeLessThan(20)
 })
 
@@ -130,5 +129,4 @@ test('a slow device falls back to the still picture, a steady 30 fps with late f
   await expect(nyito).toHaveClass(/mozog/)
   await leptet(240, 80)
   await expect(nyito).not.toHaveClass(/mozog/)
-  await expect(page.locator('button.mozgas')).toBeDisabled()
 })

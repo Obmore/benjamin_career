@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 
 /**
@@ -147,8 +148,29 @@ function atiranyitok(): Plugin {
   }
 }
 
+/**
+ * The opening runs the AI example's own checks on the example's own recorded case, so there is one copy of both:
+ * "virtual:ellenorzo" is public/ajanlatkeres/checks.js with exports, "virtual:eset" is the case "hianyos" from public/ajanlatkeres/index.html.
+ */
+const PELDA = 'public/ajanlatkeres/'
+function pelda(): Plugin {
+  const forras: Record<string, () => string> = {
+    'virtual:ellenorzo': () => `${readFileSync(`${PELDA}checks.js`, 'utf8').replace(/^if \(typeof module.*$/m, '')}\nexport { edit, draft, money, count, netPrice }\n`,
+    'virtual:eset': () => {
+      const adat = /<script type="application\/json" id="data">(.*?)<\/script>/s.exec(readFileSync(`${PELDA}index.html`, 'utf8'))
+      if (!adat) throw new Error('no recorded cases in the AI example page')
+      return `export default ${JSON.stringify(JSON.parse(adat[1]).cases.find((c: { id: string }) => c.id === 'hianyos'))}`
+    },
+  }
+  return {
+    name: 'pelda',
+    resolveId: (id) => (id in forras ? `\0${id}` : undefined),
+    load: (id) => forras[id.slice(1)]?.(),
+  }
+}
+
 export default defineConfig({
   build: { target: 'es2022', cssCodeSplit: false, rollupOptions: { input: ['index.html', 'adatvedelem/index.html'] } },
   define: { __MERES_CIM__: JSON.stringify(MERES_CIM) },
-  plugins: [cel(), vedelem(), atiranyitok()],
+  plugins: [pelda(), cel(), vedelem(), atiranyitok()],
 })

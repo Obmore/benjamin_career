@@ -35,8 +35,10 @@
   }
 
   const lineKind = (line) => (line.status === "ok" && byPerson(line) ? "yours" : line.status);
+  // Not "matches the request" on a line the visitor has changed.
+  const lineLabel = (line) => (line.edited && lineKind(line) === "ok" ? t.decided : t[lineKind(line)]);
   const lineResult = (line) =>
-    `${t[lineKind(line)]}<small>${safe(line.findings.map((f) => f.text).join(" ") || (line.edited ? t.edited_sub : t.ok_sub))}</small>`;
+    `${lineLabel(line)}<small>${safe(line.findings.map((f) => f.text).join(" ") || (line.edited ? t.edited_sub : t.ok_sub))}</small>`;
 
   function fields(i) {
     const recorded = current.lines[i];
@@ -189,7 +191,7 @@
     if (sku) changes[i] = { quantity, sku };
     else if (quantity !== recorded.quantity) changes[i] = { quantity };
     refresh();
-    live.textContent = `${t.rechecked}: ${t[lineKind(lines[i])]}. ${lines[i].findings.map((f) => f.text).join(" ")}`;
+    live.textContent = `${t.rechecked}: ${lineLabel(lines[i])}. ${lines[i].findings.map((f) => f.text).join(" ")}`;
   });
 
   panel.addEventListener("click", ({ target }) => {

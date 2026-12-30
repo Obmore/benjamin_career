@@ -1,42 +1,30 @@
+import { abrakIndit } from './abra/abrak.ts'
+import { gepIndit } from './gep.ts'
 import { meresIndit } from './meres.ts'
+import { csokkentett, mozgasKi, mozgasValt, mozoghat } from './mozgas.ts'
 import { nyitoIndit } from './nyito.ts'
-
-const MOZGAS_KULCS = 'mozgas'
-const csokkentett = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-let mozgasKi = false
-try {
-  mozgasKi = localStorage.getItem(MOZGAS_KULCS) === 'ki'
-} catch {
-  /* storage blocked: nothing is remembered */
-}
-
-const mozoghat = (): boolean => !csokkentett.matches && !mozgasKi
 
 const nyitoElem = document.getElementById('nyito')
 const nyito = nyitoElem && nyitoIndit(nyitoElem, mozoghat, () => mozgasGomb())
+if (nyitoElem) gepIndit(nyitoElem, (h) => nyito?.valtozas(h))
+if (location.hash) abrakIndit()
+else requestAnimationFrame(() => setTimeout(() => abrakIndit()))
 csokkentett.addEventListener('change', () => { nyito?.allit(); mozgasGomb() })
 
-// "Mozgás" switch: the visitor's own choice, kept on this device only. Disabled where the picture stays still anyway.
+// "Mozgás" switch: the visitor's own choice, kept on this device only. Disabled only where the system already asks for no motion.
 const gomb = document.querySelector<HTMLButtonElement>('button.mozgas')
 const allas = gomb?.querySelector('span')
 function mozgasGomb(): void {
   if (!gomb) return
-  const kepes = !csokkentett.matches && nyito?.kepes() !== false
-  const be = kepes && !mozgasKi
+  const kepes = !csokkentett.matches
+  const be = kepes && !mozgasKi()
   // The name stays "Mozgás"; a screen reader hears the state from aria-pressed.
   if (allas) allas.textContent = be ? ': be' : ': ki'
   gomb.setAttribute('aria-pressed', String(be))
   gomb.disabled = !kepes
 }
 gomb?.addEventListener('click', () => {
-  mozgasKi = !mozgasKi
-  try {
-    if (mozgasKi) localStorage.setItem(MOZGAS_KULCS, 'ki')
-    else localStorage.removeItem(MOZGAS_KULCS)
-  } catch {
-    /* storage blocked: the switch then only lasts for this page view */
-  }
+  mozgasValt()
   mozgasGomb()
   nyito?.allit()
 })
