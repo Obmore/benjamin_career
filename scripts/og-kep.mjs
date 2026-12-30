@@ -11,7 +11,7 @@ const server = await preview({ preview: { port: 4323, strictPort: true }, logLev
 const url = 'http://localhost:4323/'
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {})
 // The page is laid out 1440 px wide and shot at 5/6 of its size: 1200 x 630.
-const p = await browser.newPage({ viewport: { width: 1440, height: 756 }, deviceScaleFactor: 1200 / 1440, reducedMotion: 'reduce' })
+const p = await browser.newPage({ viewport: { width: 1440, height: 756 }, deviceScaleFactor: 1200 / 1440, reducedMotion: 'reduce', bypassCSP: true })
 // The hiding rules go in with the page itself, so the picture is measured on the final layout.
 const CSS = `
   .menu, .fej-gomb, .alcim, .tenyek, .forras, .ugras { display: none !important }

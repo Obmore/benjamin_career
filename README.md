@@ -1,13 +1,24 @@
 # benjamin_career
 
-Career portfolio of Benjámin Ott, an electrical engineer who builds AI automation.
+**[ottbenjamin.hu](https://ottbenjamin.hu/)** is the career portfolio of Benjámin Ott, an electrical engineer in Budapest who builds AI automation.
+The page is in Hungarian; its working example is also [in English](https://ottbenjamin.hu/ajanlatkeres/en/).
 
-The opening shows what I build, on a real run of my own example (`public/ajanlatkeres/`): loose dust runs into a customer's letter,
-dotted lines carry each request to its check, and wherever the system stops, one more line hands the question to a person. The letter,
-the checks and the questions are plain HTML. Behind them, one 2D canvas draws the dotted ground (`src/allokep.ts`) and a small WebGL2 program moves the dust and the dots
-(`src/folyam-gl.ts`). The paths are measured from the page itself (`src/elrendezes.ts`), so they follow every screen width. Where the
-picture should not move (reduced motion, the visitor's switch) or cannot (no WebGL2, a software renderer, a device that cannot keep up),
-the 2D canvas draws the same picture as one still frame.
+[![The opening of the page: a customer's letter, the checks it goes through, and the three questions left for a person](public/og-rutinmunka.jpg)](https://ottbenjamin.hu/)
+
+The opening shows what I build, on a recorded run of my own example, with made-up data: an AI reads a customer's letter, a program checks every line,
+and wherever something does not add up, the system stops and leaves the decision to a person.
+
+## What is worth a look
+
+| Where | What |
+| --- | --- |
+| [`src/elrendezes.ts`](src/elrendezes.ts) | Measures the paths of the dust and the data lines from the page itself, so the picture fits every screen width. |
+| [`src/folyam-gl.ts`](src/folyam-gl.ts), [`src/allokep.ts`](src/allokep.ts) | The moving picture (WebGL2, no library) and the same picture as one still frame (2D canvas). |
+| [`meres/worker.ts`](meres/worker.ts) | A visit counter that stores daily sums only: no cookie, no identifier, no IP address. |
+| [`e2e/`](e2e) | What the page promises, as tests: layout from 320 to 1920 px, keyboard, reduced motion, no script, print, search and share tags. |
+
+The letter, the checks and the questions are plain HTML. The still frame is used where the picture should not move (reduced motion, the visitor's
+switch) or cannot (no WebGL2, a software renderer, a device that cannot keep up).
 
 ## How it is built
 
@@ -17,7 +28,7 @@ are also reviewed by a separate agent. The commit history and the pull requests 
 
 ## Stack
 
-- Vite + TypeScript, one static page, no framework.
+- Vite + TypeScript, no framework and no runtime dependency: the home page, the privacy page and the example (`public/ajanlatkeres/`, generated in another repository).
 - Font: Geologica (Fontsource, self-hosted).
 - Tests: Playwright, desktop (1440 px) and phone (390 px).
 
@@ -74,6 +85,8 @@ npx wrangler pages secret put KIMUTATAS_JELSZO                 # the password of
 
 ## Rules the checks enforce
 
+- A content security policy in the built pages (`vedelem` in `vite.config.ts`, a meta tag, because GitHub Pages cannot send headers): only the page's
+  own files run, and only the visit counter can be called. A new outside address has to be added there.
 - `check:privacy`: no phone number or phone link, no Gmail address and no document file (PDF, Word) anywhere in
   the source or the build. The CV is sent on request, never published here.
 - With `ELES=1` (the live build) an open owner question, a visible `[KÉRDÉS: …]` marker, fails the build: drafts
