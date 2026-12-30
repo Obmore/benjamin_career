@@ -1,7 +1,5 @@
 /* The opening's controls and the five cases' pictures. The same dots everywhere: a white or a blue one is a thing that is there, a ring is a fault. */
 
-*::before, *::after { box-sizing: border-box; }
-.hallhato { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* A word that does something, on the dots of the data lines */
 .szo { padding: 6px 0; border: 0; background: none; color: inherit; font: 400 15px/1.2 var(--betu); text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
@@ -16,21 +14,8 @@
 .kezelo select { max-width: 150px; min-height: 42px; padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; appearance: none; background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 14px) 55% / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) calc(100% - 9px) 55% / 5px 5px no-repeat transparent; color: inherit; font: 300 15px var(--betu); padding-right: 24px; }
 .kezelo option { color: var(--tinta); }
 
-/* Opening */
-.nyito-sor { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 44px; margin-top: 16px; }
-.nyito { padding-top: 26px; }
-.nyito-sor .alcim { margin: 0; max-width: 480px; }
-.tenyek { width: fit-content; grid-template-columns: auto auto; gap: 5px 36px; margin-top: 22px; font-size: 15.5px; }
-.tenyek div { display: grid; grid-template-columns: 70px 1fr; }
-.tenyek dd { max-width: none; }
-.forras a { white-space: nowrap; }
+/* The opening's decision */
 @media (min-width: 1280px) {
-  /* The headline is one line here: the room it leaves goes to who he is. */
-  .nyito h1 { font-size: clamp(63px, 4.95vw, 82px); letter-spacing: -0.05em; white-space: nowrap; }
-  .nyito h1 br { display: none; }
-  .munka { grid-template-columns: 360px minmax(0, 1fr) 350px; column-gap: clamp(54px, 21vw - 215px, 150px); padding-top: 58px; }
-  .dontes { padding: 20px 22px 22px; }
-  .level { padding: 22px 22px 20px; font-size: 15.5px; }
   .kerdes { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 11px 0 12px; }
   .kerdes em { grid-column: 1 / -1; }
   .kerdes > span { grid-area: 2 / 1; margin: 0; line-height: 1.3; }
@@ -40,12 +25,10 @@
   .kerdes select { width: 104px; min-height: 38px; }
 }
 @media (min-width: 1280px) and (max-width: 1400px) {
-  .munka { grid-template-columns: 330px minmax(0, 1fr) 326px; }
   /* The dotted line already ties the question to its check: the name stays for screen readers. */
   .kerdes > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .kerdes .kezelo { grid-area: 2 / 1 / 3 / -1; }
 }
-.dontes .kerdes { letter-spacing: -0.005em; }
 .kerdes { transition: opacity 0.2s; }
 .kerdes.rendezett { opacity: 0.62; }
 .tetel.dontott { box-shadow: inset 0 0 0 1.5px var(--papir); }
@@ -78,19 +61,6 @@
 }
 @media (min-width: 1280px) and (max-width: 1400px) { .kesz .munka { grid-template-columns: 330px minmax(0, 1fr) 560px; column-gap: 48px; } .kesz .osszegzes { width: calc(100% - 330px - 48px); } .kesz .valasz { padding: 16px 20px; font-size: 13px; line-height: 1.42; } }
 .mit { display: none; }
-
-/* The case: title and introduction side by side, then what the case itself asks for: a question on the open page, a table of dots,
-   a bus that runs across the whole window, a sentence in large type, a panel with its controls beside it. */
-.eset { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32px; }
-.eset + .eset { margin-top: 128px; }
-.eset-cim { grid-column: 1 / 7; }
-.eset-bevezeto { grid-column: 7 / -1; margin-top: 4px; }
-.eset > :is(.abra, .sorok, .ketto, .eszkozok, .nagy, .szerepek) { grid-column: 1 / -1; }
-.eszkozok { margin-top: 22px; font-size: 15px; color: var(--halvany); }
-.ketto { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 48px; }
-.sorok.harom { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: 0 48px; border: 0; }
-.sorok.harom div { display: block; padding: 0; border: 0; }
-.sorok.harom dt { margin-bottom: 6px; }
 
 .abra { margin: 36px 0 34px; padding: 32px 36px 36px; border-radius: 6px; background: var(--halvany-kek); }
 .abra:not(.el) { display: none; }
@@ -197,6 +167,7 @@
 .jelmagyarazat .e { width: 4px; height: 4px; opacity: 0.6; vertical-align: 3px; }
 .pult { display: grid; grid-template: 'csuszka kijelzo gorbe' auto 'jelolo kijelzo gorbe' auto / minmax(0, 1fr) auto 330px; gap: 20px 56px; align-items: center; }
 .csuszka { grid-area: csuszka; font-size: 18px; }
+.csuszka small { display: block; font-size: 14.5px; line-height: 1.4; color: var(--kek-tinta); }
 .csuszka output { float: right; font-weight: 500; font-variant-numeric: tabular-nums; }
 .csuszka input { display: block; width: 100%; height: 44px; margin: 0; appearance: none; background: radial-gradient(circle, var(--papir) 2px, transparent 2.5px) 0 50% / 10px 5px repeat-x; cursor: pointer; }
 .csuszka input::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--papir); box-shadow: 0 0 0 6px var(--kek); }
@@ -235,17 +206,6 @@
 .sin rect { x: -100vw; width: calc(100% + 100vw); }
 .sin > svg { overflow: visible; }
 
-/* 4: said in words */
-.nagy { margin: 44px 0 40px; max-width: 1180px; font-size: clamp(27px, 3.5vw, 50px); font-weight: 250; letter-spacing: -0.04em; line-height: 1.14; color: var(--kek); }
-.szerepek { display: grid; grid-template-columns: repeat(5, 1fr) auto; margin: 0 0 40px; padding: 0; list-style: none; }
-.szerepek li { position: relative; padding: 30px 24px 0 0; background: radial-gradient(circle, var(--kek) 2px, transparent 2.5px) 0 7px / 10px 5px repeat-x; }
-.szerepek li::before { content: ''; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border: 3px solid var(--kek); border-radius: 50%; background: var(--papir); }
-.szerepek li:last-child { background: none; }
-.szerepek li:last-child::before { width: 31px; height: 31px; top: -6px; background: var(--kek); }
-.szerepek b { display: block; font-size: 18px; font-weight: 400; }
-.szerepek span { font-size: 15px; color: var(--halvany); }
-.szerepek li:last-child :is(b, span) { font-weight: 500; color: var(--kek); }
-
 /* 5: the photons on the left, what turns them on the right */
 @media (min-width: 1101px) {
   #abra-kulcs .szinpad { display: grid; grid-template: 'foton pult' 1fr 'jel itelet' auto / minmax(0, 1fr) 390px; gap: 0 56px; }
@@ -267,114 +227,63 @@
   .vezerlo { align-self: start; margin: 14px 0 0; }
   .vezerlo::before { top: auto; bottom: 100%; left: 26px; right: auto; height: 20px; }
   .felho { margin-top: 14px; }
+}
+@media (max-width: 1100px) {
+  #abra-forras .szinpad { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .lap { max-width: 520px; }
   .pult { grid-template: 'csuszka csuszka' auto 'jelolo jelolo' auto 'kijelzo gorbe' auto / auto minmax(0, 330px); }
-  .sorok.harom { grid-template-columns: 1fr; gap: 22px; }
 }
 @media (max-width: 860px) {
-  .eset-cim, .eset-bevezeto { grid-column: 1 / -1; }
-  .eset-bevezeto { margin-top: 18px; }
-  #abra-forras .szinpad { grid-template-columns: minmax(0, 1fr); gap: 64px; }
   .oszlopok { height: 190px; }
   .allasok, .pontsorok li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
   .allasok p:first-child { grid-column: 1; }
   .pontsorok li > p { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
-  .eset { column-gap: 0; }
-  .eset + .eset { margin-top: 84px; }
-  .abra { margin: 26px calc(-1 * var(--szel)) 28px; padding: 26px var(--szel) 30px; border-radius: 0; }
+  .abra { margin: 26px calc(-1 * var(--szel)) 28px; padding: 24px var(--szel) 26px; border-radius: 0; }
+  .abra.nyilt { margin-inline: 0; padding: 0; }
+  .abra.sav { margin-inline: 0; }
   .abra figcaption { margin-bottom: 24px; }
+  .abra.nyilt figcaption { margin-bottom: 14px; }
   .abra figcaption span { flex-basis: auto; }
-  .nyito-sor { margin-top: 16px; }
-  .tenyek { grid-template-columns: 1fr; gap: 4px; margin-top: 20px; font-size: 15px; }
-  .level { font-size: 14.5px; line-height: 1.65; }
+  #abra-forras .szinpad { gap: 48px; padding-top: 4px; }
+  #abra-forras .itelet { min-height: 60px; }
   .lap { padding: 20px 18px 14px; }
   .felel { font-size: 21px; }
   .felel .lepteto input { width: 58px; font-size: 19px; }
-  .oszlopok { gap: 0 6px; }
+  .oszlopok { height: 150px; gap: 0 6px; }
   .oszlopok li { font-size: 13.5px; }
-  .allasok b { display: block; font-size: 44px; }
-  .pontsorok li { padding: 14px 0; }
-  .mert p { flex-wrap: wrap; gap: 0 10px; margin-bottom: 6px; }
-  .mert b { font-size: 21px; }
-  .pontok { gap: 2.5px; }
-  .pontok i { width: 7px; height: 7px; border-width: 1.4px; }
+  /* The dots need width; on a phone the result is enough, the table is one tap away. */
+  .pontsorok, #abra-meres figcaption em { display: none; }
+  .allasok b { display: block; font-size: 68px; line-height: 1.05; }
   .helyek { grid-template-columns: repeat(3, 1fr); }
   .hely:nth-child(n + 4) { display: none; }
-  .allvany { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'helyek' 'sin' 'vezerlo' 'felho'; grid-template-rows: auto 20px auto auto; }
-  .vezerlo::after { left: 28px; top: 100%; width: 0; height: 16px; border-top: 0; border-left: 5px dotted var(--papir); }
-  .felho { min-height: 132px; }
-  .szkop { margin: 26px calc(-1 * var(--szel)) 0; padding: 18px var(--szel); border-radius: 0; }
-  .bajtok { font-size: 16px; }
-  .vezerlo svg { max-width: 130px; }
-  #abra-kulcs canvas { height: 180px; }
-  .pult { grid-template: 'csuszka' auto 'jelolo' auto 'kijelzo' auto 'gorbe' auto / minmax(0, 1fr); }
-  .kijelzo { grid-template-columns: 1fr 1fr; }
-  #abra-kulcs .itelet { font-size: 17px; }
-}
-@media (max-width: 700px) {
-  .eset + .eset { margin-top: 68px; }
-  .abra { padding-block: 24px 26px; }
-  .oszlopok { height: 150px; }
-  #abra-forras .szinpad { gap: 48px; padding-top: 4px; }
-  #abra-forras .itelet { min-height: 60px; }
-  .allvany { grid-template: 'helyek helyek' auto 'sin sin' 20px 'vezerlo felho' auto / 112px minmax(0, 1fr); gap: 0 20px; }
+  .allvany { grid-template-columns: 112px minmax(0, 1fr); gap: 0 20px; }
   .vezerlo { padding: 14px 12px; }
   .vezerlo svg { display: none; }
-  .vezerlo::after { left: 100%; top: 50%; width: 22px; height: 0; border-top: 5px dotted var(--papir); border-left: 0; }
+  .vezerlo::after { width: 22px; }
   .felho { padding: 12px 14px; min-height: 118px; }
   .felho li:nth-child(n + 3) { display: none; }
-  .allasok { margin-top: -8px; }
+  .szkop { margin: 26px calc(-1 * var(--szel)) 0; padding: 18px var(--szel); border-radius: 0; }
+  .bajtok { font-size: 16px; }
   .gorbe { display: none; }
   .jelmagyarazat { margin: 12px 0 20px; }
   .pult { grid-template: 'csuszka' auto 'jelolo' auto 'kijelzo' auto / minmax(0, 1fr); gap: 16px; }
+  .kijelzo { grid-template-columns: 1fr 1fr; }
   #abra-kulcs canvas { height: 171px; }
-  .palya, .modszer, .esetek { padding-top: 72px; }
-}
-@media (max-width: 1100px) {
-  .szerepek { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
-}
-@media (max-width: 700px) {
-  .abra.nyilt { margin-inline: 0; padding: 0; }
-  .abra.nyilt figcaption { margin-bottom: 14px; }
-  .abra.sav { margin-inline: 0; }
-  .nagy { margin: 28px 0 26px; }
-  /* The dots need width; on a phone the result is enough, the table is one tap away. */
-  .pontsorok, #abra-meres figcaption em { display: none; }
-  .allasok { margin: 0; }
-  .allasok b { font-size: 68px; line-height: 1.05; }
-  .szerepek { grid-template-columns: 1fr; row-gap: 0; margin-bottom: 30px; }
-  .szerepek li { display: flex; gap: 10px; align-items: baseline; padding: 0 0 13px 34px; background: radial-gradient(circle, var(--kek) 2px, transparent 2.5px) 7px 0 / 5px 10px repeat-y; }
-  .szerepek li:last-child { padding-bottom: 0; }
-  .szerepek li::before { top: 4px; }
-  .szerepek li:last-child::before { left: -5px; top: -1px; width: 29px; height: 29px; }
+  #abra-kulcs .itelet { font-size: 17px; }
 }
 @media (max-width: 350px) {
   .felel { font-size: 18px; }
   .felel .lepteto button { width: 34px; }
   .felel .lepteto input { width: 50px; }
 }
-@media (max-width: 1100px) {
-  #abra-forras .szinpad { grid-template-columns: minmax(0, 1fr); gap: 64px; }
-  .lap { max-width: 520px; }
-}
 /* A finger needs more room than the word shows: the touch area grows, the look does not. */
 @media (pointer: coarse) {
   .szo, .forras a, .eset-bevezeto a, .kicsi a { position: relative; }
   .szo::after, .forras a::after, .eset-bevezeto a::after, .kicsi a::after { content: ''; position: absolute; inset: -9px -4px; }
 }
-.csuszka small { display: block; font-size: 14.5px; line-height: 1.4; color: var(--kek-tinta); }
-/* Between phone and desktop: the letter on the left, the checks and the decision under each other on the right */
-@media (min-width: 861px) and (max-width: 1279px) {
-  .munka { display: grid; grid-template-columns: 340px minmax(0, 1fr); max-width: none; column-gap: 84px; padding-top: 96px; }
-  .munka > div:first-child { grid-row: 1 / 3; }
-  .munka .level { flex: none; }
-  .tetelek { margin-top: 0; padding-left: 0; }
-  .jovahagyas { margin-top: 32px; }
-  .munka .forras { grid-column: 1 / -1; }
-}
 @media print {
   .kezelo, .osszegzes { display: none; }
   .oszlop .dontes ul { display: block; }
-  .eset-bevezeto { margin-bottom: 14px; }
 }
