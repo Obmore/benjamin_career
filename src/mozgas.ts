@@ -19,6 +19,8 @@ jelol()
 export function mozgasValt(): void {
   ki = !ki
   jelol()
+  // What is on its way is there at once.
+  if (ki) document.getAnimations().forEach((a) => a.finish())
   try {
     if (ki) localStorage.setItem(KULCS, 'ki')
     else localStorage.removeItem(KULCS)

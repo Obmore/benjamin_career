@@ -30,8 +30,8 @@ export function allomas(szinpad: HTMLElement): void {
       <div class="futar" aria-hidden="true">${'<i></i>'.repeat(NEVEK.length)}</div>
     </div>
     <div class="szkop">
-      <div class="menet" role="group" aria-label="Az üzenetek">${LEPESEK.map((l, i) => `<button type="button" class="nyomo" data-lepes="${i}" aria-pressed="false" aria-disabled="true">${i + 1}. ${l}</button>`).join('')}</div>
-      <p class="irany">Érints kártyát, és itt végignézheted a három üzenetet.</p>
+      <div class="menet" role="group" aria-label="Az üzenetek">${LEPESEK.map((l, i) => `<button type="button" class="nyomo" data-lepes="${i}" aria-pressed="false" disabled>${i + 1}. ${l}</button>`).join('')}</div>
+      <p class="irany">Vegyél ki egy rollert, és itt végignézheted a három üzenetet.</p>
       <div class="kep" aria-hidden="true"><ol class="bajtok">${NEVEK.map((n) => `<li><span>${n}</span><b></b></li>`).join('')}</ol><div class="jelek"><svg viewBox="0 0 50 40" preserveAspectRatio="none"><path class="a" /><path class="b" /></svg><i class="fedo"></i></div><span class="ny-a">A</span><span class="ny-b">B</span></div>
     </div>`))
   const helyek = [...szinpad.querySelectorAll<HTMLElement>('.hely')]
@@ -43,7 +43,7 @@ export function allomas(szinpad: HTMLElement): void {
   const allapot = kell(szinpad, '.allapot')
   const pottyok = [...szinpad.querySelectorAll<HTMLElement>('.futar i')]
   const bajtok = [...szinpad.querySelectorAll<HTMLElement>('.bajtok li')]
-  const lepesek = [...szinpad.querySelectorAll<HTMLElement>('.menet button')]
+  const lepesek = [...szinpad.querySelectorAll<HTMLButtonElement>('.menet button')]
   const irany = kell(szinpad, '.irany')
   const fedo = kell(szinpad, '.fedo')
   const [utA, utB] = ['.jelek .a', '.jelek .b'].map((m) => kell<SVGPathElement>(szinpad, m))
@@ -56,6 +56,8 @@ export function allomas(szinpad: HTMLElement): void {
   /** What the key of a place does next. */
   const felirat = (hely: HTMLElement): void => { kell(hely, '.nyomo > span').textContent = hely.classList.contains('bent') ? 'Kiveszem' : 'Leadom' }
   function sorAllas(): void {
+    // One card at a time: a place that waits for its turn takes no second one.
+    helyek.forEach((h, i) => kell(h, '.nyomo').setAttribute('aria-disabled', String(sorban.includes(i + 1))))
     allapot.textContent = sorban.length ? `sorban: ${sorban.join(', ')}` : 'Raspberry Pi'
     helyek.forEach((h, i) => h.classList.toggle('olvas', sorban.includes(i + 1)))
   }
@@ -68,7 +70,7 @@ export function allomas(szinpad: HTMLElement): void {
   function lepesAllas(k: number): void {
     lepesek.forEach((l, i) => {
       l.setAttribute('aria-pressed', String(i === k))
-      l.setAttribute('aria-disabled', String(dolgozik || !uzenetek.length))
+      l.disabled = dolgozik || !uzenetek.length
     })
   }
 
@@ -105,13 +107,17 @@ export function allomas(szinpad: HTMLElement): void {
     ])
   }
 
-  mutat({ szoveg: '', bajtok: uzenet(3, KARTYA, 0xa3) })
+  // Nobody talks yet: no bytes, and nothing drives the two wires apart.
+  bajtok.forEach((b) => { kell(b, 'b').textContent = '–' })
+  utA.setAttribute('d', 'M0 19H50')
+  utB.setAttribute('d', 'M0 21H50')
   helyek.forEach(felirat)
 
   szinpad.addEventListener('click', (e) => {
     const g = (e.target as Element).closest<HTMLElement>('button')
     if (g?.dataset.hely) {
       const n = Number(g.dataset.hely)
+      if (sorban.includes(n)) return
       void mozdul(kell(helyek[n - 1], '.kartya'), [{ transform: 'translate(-86px, 104px)', opacity: 1 }, { transform: 'none', opacity: 1, offset: 0.55 }, { transform: 'none', opacity: 1, offset: 0.85 }, { transform: 'none', opacity: 0 }], 620)
       sorban.push(n)
       sorAllas()
@@ -124,12 +130,20 @@ export function allomas(szinpad: HTMLElement): void {
     }
   })
 
+  // The dots know their way in pixels: when the window changes under them, the message is there at once.
+  let szeles = 0
+  new ResizeObserver(() => {
+    if (szeles && szeles !== allvany.clientWidth) for (const p of pottyok) for (const a of p.getAnimations()) a.finish()
+    szeles = allvany.clientWidth
+  }).observe(allvany)
+
   async function kezel(): Promise<void> {
     dolgozik = true
     uzenetek = []
+    irany.removeAttribute('aria-live')
     const n = sorban[0]
-    // A longer queue moves faster, so nobody has to wait it out.
-    const u = 1 / Math.min(3, sorban.length)
+    // With others waiting it goes a little faster, but it can still be followed.
+    const u = sorban.length > 1 ? 0.55 : 1
     const hely = helyek[n - 1]
     const bent = hely.classList.contains('bent')
     await varj(300 * u)
@@ -155,6 +169,9 @@ export function allomas(szinpad: HTMLElement): void {
     void mozdul(sor, [{ opacity: 0, transform: 'translateX(-16px)' }, { opacity: 1, transform: 'none' }], 240, { easing: 'ease-out' })
     dolgozik = false
     lepesAllas(2)
-    if (sorban.length) void kezel()
+    if (sorban.length) return void kezel()
+    irany.textContent += ' Bármelyik üzenetet visszanézheted.'
+    // From here on it changes only when the visitor asks for a message: then it is worth reading out.
+    irany.setAttribute('aria-live', 'polite')
   }
 }

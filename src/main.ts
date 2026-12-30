@@ -38,9 +38,11 @@ fejIndit()
 const masol = document.querySelector<HTMLButtonElement>('.masol')
 if (masol && navigator.clipboard) {
   masol.hidden = false
+  let vissza: ReturnType<typeof setTimeout>
   masol.addEventListener('click', async () => {
     const ok = await navigator.clipboard.writeText(masol.dataset.cim!).then(() => true, () => false)
     masol.textContent = ok ? 'Kimásolva' : 'Nem sikerült'
-    setTimeout(() => { masol.textContent = 'Kimásolom' }, 2500)
+    clearTimeout(vissza)
+    vissza = setTimeout(() => { masol.textContent = 'Kimásolom' }, 2500)
   })
 }

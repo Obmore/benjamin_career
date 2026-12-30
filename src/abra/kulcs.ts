@@ -20,7 +20,7 @@ export function kulcs(szinpad: HTMLElement): void {
       <label class="csuszka" for="zaj">Zaj a vonalon <output for="zaj"></output><input id="zaj" type="range" min="0" max="50" value="8" aria-describedby="zaj-magyarazat" /><small id="zaj-magyarazat">Ennyi foton veszti el az állapotát. A fele véletlenül így is jó bitet ad.</small></label>
       <label class="jelolo"><input id="kem" type="checkbox" /><span>Valaki lehallgatja a vonalat</span></label>
       <div class="kijelzo"><p><b class="qber"></b><span>hibaarány</span></p><p><b class="hossz"></b><span>titkos bit marad</span></p></div>
-      <svg class="gorbe" viewBox="-4 -8 ${SZ + 8} ${M + 34}" aria-hidden="true"><path class="tengely" d="M0 ${M}H${SZ}" /><path class="hatar" d="M${(HATAR / QMAX) * SZ} 0V${M}" /><path class="ut" d="${gorbe}" /><circle r="7" /><text x="${(HATAR / QMAX) * SZ + 8}" y="12">11%: innen nincs kulcs</text><text x="0" y="${M + 20}">hibaarány 0%</text><text x="${SZ}" y="${M + 20}" text-anchor="end">30%</text></svg>
+      <svg class="gorbe" viewBox="-4 -26 ${SZ + 8} ${M + 52}" aria-hidden="true"><path class="tengely" d="M0 ${M}H${SZ}" /><path class="hatar" d="M${(HATAR / QMAX) * SZ} 0V${M}" /><path class="ut" d="${gorbe}" /><circle r="5.5" /><text x="0" y="-11">titkos rész</text><text x="${(HATAR / QMAX) * SZ + 8}" y="12">11%: innen nincs kulcs</text><text x="0" y="${M + 20}">hibaarány 0%</text><text x="${SZ}" y="${M + 20}" text-anchor="end">30%</text></svg>
     </div>
     <p class="itelet"></p><p class="hallhato" role="status"></p>`))
   const vaszon = kell<HTMLCanvasElement>(szinpad, 'canvas')

@@ -191,6 +191,9 @@ test('the header shows which part is being read', async ({ page, isMobile }) => 
   await expect(page.locator('.menu a[aria-current]')).toHaveCount(0)
   await page.locator('#palya').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }))
   await expect(page.locator('.menu a[aria-current]')).toHaveText(['Pálya'])
+  // The last part is too short to reach the reading line.
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  await expect(page.locator('.menu a[aria-current]')).toHaveText(['Kapcsolat'])
 })
 
 test('the address can be copied', async ({ page, context }) => {
@@ -199,4 +202,22 @@ test('the address can be copied', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Kimásolom' }).click()
   await expect(page.locator('.masol')).toHaveText('Kimásolva')
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('cv@ottbenjamin.hu')
+})
+
+test('the keys of the header can be reached without the page moving away', async ({ page, isMobile }) => {
+  await page.goto('/')
+  // The pictures are in place: from here on nothing grows above.
+  await expect(page.locator('#zaj')).toBeAttached()
+  await page.evaluate(() => scrollTo({ top: 3000, behavior: 'instant' }))
+  await page.locator('.nev').focus()
+  if (!isMobile) await page.keyboard.press('Tab')
+  expect(await page.evaluate(() => scrollY)).toBe(3000)
+})
+
+test("with the visitor's switch off the page jumps instead of gliding", async ({ page }) => {
+  await page.goto('/')
+  const gordul = () => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
+  expect(await gordul()).toBe('smooth')
+  await page.locator('button.mozgas').click()
+  expect(await gordul()).toBe('auto')
 })

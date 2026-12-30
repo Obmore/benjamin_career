@@ -8,7 +8,7 @@
 .lepteto button[data-lep='1']::after { transform: rotate(90deg); }
 .lepteto input { width: 58px; border: 0; border-radius: 0; background: none; color: inherit; font: 500 17px/1 var(--betu); text-align: center; font-variant-numeric: tabular-nums; }
 .kezelo { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.kezelo select { max-width: 160px; min-height: 42px; padding: 0 26px 0 11px; border: 1.5px solid var(--rajz); border-radius: 4px; appearance: none; background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 15px) 55% / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) calc(100% - 10px) 55% / 5px 5px no-repeat transparent; color: var(--rajz); font: 500 15px var(--betu); cursor: pointer; }
+.kezelo select { flex: 1 1 150px; max-width: 185px; min-height: 42px; padding: 0 26px 0 11px; border: 1.5px solid var(--rajz); border-radius: 4px; appearance: none; background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 15px) 55% / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) calc(100% - 10px) 55% / 5px 5px no-repeat transparent; color: var(--rajz); font: 500 15px var(--betu); cursor: pointer; }
 .kezelo select:hover { background-color: color-mix(in srgb, var(--rajz) 14%, transparent); }
 .kezelo select:has(option:checked:not([value=''])) { background-color: var(--rajz); color: var(--alap); }
 .kezelo option { background: var(--papir); color: var(--tinta); }
@@ -26,10 +26,15 @@
 /* Settled: a tick, and the chosen key stays filled. */
 .kerdes.rendezett > span::before { content: ''; display: inline-block; width: 11px; height: 6px; margin: 0 8px 0 2px; border: solid; border-width: 0 0 2px 2px; transform: translateY(-3px) rotate(-48deg); }
 .tetel.dontott { box-shadow: inset 0 0 0 1.5px var(--papir); }
+/* Asked for the approval too early: the page points at the first open question. */
+.kezelo { border-radius: 4px; outline: 3px solid transparent; outline-offset: 4px; transition: outline-color 0.2s; }
+.kezelo.itt { outline-color: var(--rajz); }
 /* Not a key yet: it counts what is left, and becomes the main step when nothing is. */
-.dontes:not(.mehet, .kesz *) .gomb.fo { background: rgb(255 255 255 / 0.09); color: var(--kek-tinta); font-weight: 400; }
+.dontes:not(.mehet) .fo { background: var(--halvany-kek); color: var(--kek); font-weight: 400; }
+.dontes:not(.mehet) .fo:hover { background: var(--jeloles); }
 .dontes button.fo { width: 100%; }
-.valasz { overflow: auto; margin: 0 -8px; padding: 16px; border-radius: 4px; background: var(--papir); color: var(--tinta); font-size: 14px; line-height: 1.5; white-space: pre-line; scrollbar-color: var(--kek) var(--halvany-kek); }
+.dontes > .nyomo { justify-self: end; margin-top: 12px; }
+.valasz { overflow: auto; font-size: 14px; line-height: 1.5; white-space: pre-line; scrollbar-color: var(--kek) var(--halvany-kek); }
 /* What the opening leads up to: the largest words on the page after the headline, and the whole reply under them. */
 .osszegzes { font-size: 35px; font-weight: 250; letter-spacing: -0.04em; line-height: 1.12; text-wrap: balance; }
 .kesz .dontes .valasz p { margin: 0; font-size: inherit; color: inherit; }
@@ -42,10 +47,10 @@
   .kesz .tetelek .lepes, .kesz .dontes > b { visibility: hidden; }
   .kesz .osszegzes { position: absolute; right: 0; bottom: calc(100% - 58px - 32px); width: calc(100% - 360px - 56px); font-size: clamp(33px, 2.65vw, 46px); line-height: 32px; white-space: nowrap; }
   .kesz .jovahagyas::before { content: ''; height: 47.5px; }
-  .kesz .dontes { display: flex; padding: 0; border: 0; background: var(--papir); }
+  .kesz .dontes { display: flex; padding: 0; }
   .kesz .dontes > b { position: absolute; }
-  .kesz .valasz { flex: 1; margin: 0; padding: 20px 24px; font-size: 14px; line-height: 1.45; }
-  .kesz .dontes button.fo { position: absolute; right: 0; top: calc(100% - 24px); width: auto; margin: 0; }
+  .kesz .valasz { flex: 1; padding: 20px 24px; line-height: 1.45; }
+  .kesz .dontes > .nyomo { position: absolute; right: 20px; bottom: 16px; margin: 0; background: var(--papir); }
   .kesz .tetelek .lepes { white-space: nowrap; }
   .kesz .tetelek .tetel { display: block; min-height: 0 !important; padding: 10px 13px; }
   .kesz .tetelek .tetel b { display: block; font-size: 14.5px; line-height: 1.3; }
@@ -57,7 +62,7 @@
 
 .abra { margin: 36px 0 34px; padding: 32px 36px 36px; border-radius: 6px; background: var(--halvany-kek); }
 .abra:not(.el) { display: none; }
-.abra.kek { background: radial-gradient(circle, rgb(255 255 255 / 0.16) 1.1px, transparent 1.6px) 0 0 / 26px 26px, linear-gradient(var(--kek-kozep), var(--kek-lent)); color: var(--papir); }
+.abra.kek { background: linear-gradient(var(--kek-kozep), var(--kek-lent)); color: var(--papir); }
 .abra.kek :focus-visible { outline-color: var(--papir); }
 .abra figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 48px; margin-bottom: 30px; }
 .abra figcaption b { font-size: clamp(22px, 2vw, 28px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.2; color: var(--kek); }
@@ -74,25 +79,26 @@
 
 /* 1: the number and its source */
 #abra-forras .szinpad { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 60px clamp(40px, 8vw, 130px); align-items: end; padding-top: 18px; }
-.lap { position: relative; z-index: 1; padding: 26px 28px 20px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); }
+.lap { position: relative; z-index: 1; padding: 26px 28px 20px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: 0 14px 34px -18px rgb(2 11 58 / 0.4); }
 .abra.kek .lap :focus-visible { outline-color: var(--kek); }
 .halk { font-size: 14px; color: var(--halvany); }
 .kerdez { margin-bottom: 20px; font-size: 18px; }
 .felel { padding: 6px 0 14px; font-size: 26px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.8; white-space: nowrap; }
 .felel .lepteto { color: var(--kek); }
 .felel .lepteto input { width: 74px; font-size: 22px; }
-#abra-forras .itelet { border-top: 1px solid var(--vonal); padding-top: 12px; min-height: 72px; font-size: 16px; color: var(--kek); }
+#abra-forras .itelet { border-top: 1px solid var(--vonal); padding-top: 12px; min-height: 72px; font-size: 16px; color: var(--kek); text-wrap: balance; }
 .kotes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .kotes path { fill: none; stroke: var(--kek); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 9; }
 .oszlopok { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0 clamp(8px, 1.4vw, 22px); height: 310px; }
 /* The whole column is a key: it writes its number into the answer. */
 .oszlopok button { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: 300 15px/1.55 var(--betu); text-align: center; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.oszlopok i { flex: none; height: calc((100% - 62px) * var(--m)); margin: 6px 0; border-radius: 3px 3px 0 0; background: #ccd7fb; transition: background-color 0.25s; }
-.oszlopok b { width: fit-content; margin: 0 auto; padding: 0 5px; border-bottom: 2px solid transparent; white-space: nowrap; font-weight: 400; color: var(--halvany); }
+.oszlopok i { flex: none; height: calc((100% - 66px) * var(--m)); margin: 7px 0 6px; border-radius: 3px 3px 0 0; background: #ccd7fb; transition: background-color 0.25s; }
+/* The numbers are drawn as the small keys they are. */
+.oszlopok b { width: fit-content; min-width: 100%; max-width: 64px; margin: 0 auto; padding: 1px 4px; border: 1.5px solid var(--kek); border-radius: 4px; white-space: nowrap; font-weight: 500; color: var(--kek); transition: background-color 0.15s, color 0.15s; }
 .oszlopok button:hover i { background: #a9bcf7; }
-.oszlopok button:hover b { border-color: var(--kek); color: var(--kek); }
+.oszlopok button:hover b { background: var(--jeloles); }
 .oszlopok .talalt i, .oszlopok .talalt:hover i { background: var(--kek); }
-.oszlopok .talalt b { font-weight: 600; color: var(--kek); }
+.oszlopok .talalt b, .oszlopok .talalt:hover b { background: var(--kek); color: var(--papir); }
 .egyseg { margin-top: 10px; }
 
 /* 2: the two measurements side by side */
@@ -117,7 +123,7 @@
 .allvany { position: relative; display: grid; grid-template: 'helyek vezerlo felho' auto 'sin sin felho' 20px / minmax(0, 1fr) 170px 240px; gap: 0 28px; }
 .helyek { grid-area: helyek; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 /* A place: the scooter, its reader and its key are one target; the key alone looks like one. */
-.hely { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 20px; }
+.hely { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 20px; }
 .hely::before { content: ''; position: absolute; left: 90.7%; top: calc(100% - 92px); bottom: -8px; margin-left: -2.5px; border-left: 5px dotted var(--papir); }
 .hely svg { fill: none; stroke: var(--papir); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .hely > svg { width: 100%; }
@@ -125,6 +131,10 @@
 .hely .nyomo::after { content: ''; position: absolute; inset: 0; }
 .hely .nyomo:active { transform: none; }
 .hely .jel { width: 20px; stroke-width: 1.8; }
+/* The key ends before the line that runs down behind it, whatever the width of the place. */
+@container (max-width: 150px) { .hely .nyomo { padding: 0 11px; font-size: 14px; } .hely .jel { display: none; } }
+@container (max-width: 108px) { .hely .nyomo { padding: 0 6px; } }
+@container (max-width: 98px) { .hely .nyomo { padding: 0 4px; font-size: 13px; } }
 .kartya { opacity: 0; fill: var(--papir); stroke: var(--kek); stroke-width: 2.4; }
 .hely:has(.nyomo:hover) .olvaso { fill: color-mix(in srgb, var(--papir) 35%, var(--kek)); }
 /* Out: the lock lets go first, then the scooter rolls away. Back: it rolls in, then the lock closes. */
@@ -154,12 +164,10 @@
 .vezerlo svg { display: block; margin-top: 14px; fill: var(--kek-tinta); }
 .felho { grid-area: felho; align-self: stretch; min-height: 190px; padding: 16px 18px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 4px; background: var(--kek); }
 .felho b { font-weight: 400; font-size: 19px; }
-.felho li { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / 0.25); font-size: 14.5px; }
+.felho li { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / 0.25); font-size: 14.5px; white-space: nowrap; }
 .felho time { margin-right: 6px; color: var(--kek-tinta); font-variant-numeric: tabular-nums; }
 .szkop { margin-top: 36px; padding: 18px 22px 20px; border-radius: 4px; background: var(--kek-mely); }
 .szkop .nyomo[aria-pressed='true'] { color: var(--kek-mely); }
-.nyomo[aria-disabled='true'] { cursor: default; }
-.nyomo[aria-disabled='true']:not([aria-pressed='true']) { border-style: dashed; background: none; opacity: 0.6; }
 .menet { display: flex; gap: 8px; margin-bottom: 14px; }
 .irany { font-size: 16px; }
 .szkop .kep { position: relative; margin-top: 14px; padding-left: 26px; }
@@ -189,6 +197,10 @@
 .csuszka output { float: right; font-weight: 500; font-variant-numeric: tabular-nums; }
 .csuszka input { display: block; width: 100%; height: 44px; margin: 0; appearance: none; background: linear-gradient(var(--papir) 0 0) 0 50% / calc(15px + (100% - 30px) * var(--z, 0.16)) 5px no-repeat, radial-gradient(circle, var(--papir) 2px, transparent 2.5px) 0 50% / 10px 5px repeat-x; cursor: grab; }
 .csuszka input:active { cursor: grabbing; }
+/* The focus ring goes on the knob, which is what moves. */
+.csuszka input:focus-visible { outline: none; }
+.csuszka input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--papir); outline-offset: 3px; }
+.csuszka input:focus-visible::-moz-range-thumb { outline: 3px solid var(--papir); outline-offset: 3px; }
 .csuszka input::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--fogo); box-shadow: 0 0 0 5px var(--kek); }
 .csuszka input::-moz-range-thumb { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--fogo); box-shadow: 0 0 0 5px var(--kek); }
 .jelolo { grid-area: jelolo; display: flex; align-items: center; gap: 14px; min-height: 44px; font-size: 18px; cursor: pointer; }
@@ -202,9 +214,9 @@
 .gorbe path { fill: none; stroke: var(--papir); stroke-width: 3; }
 .gorbe .tengely { stroke-width: 1; }
 .gorbe .hatar { stroke-width: 1.5; stroke-dasharray: 3 5; }
-.gorbe circle { fill: var(--papir); stroke: var(--kek); stroke-width: 3; }
+.gorbe circle { fill: var(--kek); stroke: var(--papir); stroke-width: 3; }
 .gorbe text { fill: var(--kek-tinta); font: 300 14px var(--betu); }
-#abra-kulcs .itelet { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.3); font-size: 19px; }
+#abra-kulcs .itelet { margin-top: 22px; padding-top: 16px; min-height: 76px; border-top: 1px solid rgb(255 255 255 / 0.3); font-size: 19px; }
 
 /* 1 stands on the page itself, its question beside the bars */
 .abra.nyilt { padding: 0; background: none; }
@@ -227,20 +239,28 @@
   #abra-kulcs canvas { grid-area: foton; height: 100%; min-height: 440px; }
   #abra-kulcs .pult { grid-area: pult; grid-template: 'csuszka' auto 'jelolo' auto 'kijelzo' auto 'gorbe' auto / minmax(0, 1fr); gap: 22px; align-content: start; }
   #abra-kulcs .kijelzo { grid-template-columns: 1fr 1fr; }
-  #abra-kulcs .jelmagyarazat { grid-area: jel; margin: 18px 0 0; align-self: center; }
-  #abra-kulcs .itelet { grid-area: itelet; font-size: 17px; }
+  #abra-kulcs .jelmagyarazat { grid-area: jel; margin: 18px 0 0; align-self: start; }
+  #abra-kulcs .itelet { grid-area: itelet; min-height: 96px; font-size: 17px; }
 }
 
 /* The approval: the browser carries the checks and the box to their new places, so it can be seen that the reply comes from them. */
+.fej { view-transition-name: fej; }
 .tetelek { view-transition-name: tetelek; }
 .dontes { view-transition-name: dontes; }
 .osszegzes { view-transition-name: osszegzes; }
 ::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
 /* The sheets change size, their words must not be stretched: the old ones go before the new ones come. */
 ::view-transition-old(tetelek), ::view-transition-new(tetelek), ::view-transition-old(dontes), ::view-transition-new(dontes) { height: 100%; object-fit: none; object-position: 0 0; }
+/* The decision and the reply are the same white sheet: it grows to the left, only the words on it change. */
+::view-transition-group(dontes) { border-radius: 4px; background: var(--papir); box-shadow: var(--arnyek); }
+::view-transition-image-pair(dontes) { overflow: clip; }
+::view-transition-old(dontes), ::view-transition-new(dontes) { object-position: 100% 0; }
 ::view-transition-old(tetelek), ::view-transition-old(dontes) { animation-duration: 0.18s; }
-::view-transition-new(*) { animation-delay: 0.12s; animation-fill-mode: both; }
+::view-transition-new(*) { animation-delay: 0.06s; animation-fill-mode: both; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; animation-delay: 0s; }
+/* The header stays where it is, above whatever moves. */
+::view-transition-old(fej) { display: none; }
+::view-transition-new(fej) { animation: none; }
 
 @media (max-width: 1279px) {
   .oszlop .dontes ul { display: none; }
@@ -272,7 +292,7 @@
   .abra.nyilt figcaption { margin-bottom: 14px; }
   .abra figcaption span { flex-basis: auto; }
   #abra-forras .szinpad { gap: 48px; padding-top: 4px; }
-  #abra-forras .itelet { min-height: 60px; }
+  #abra-forras .itelet { min-height: 64px; }
   .lap { padding: 20px 18px 14px; }
   .felel { font-size: 21px; }
   .felel .lepteto input { width: 58px; font-size: 19px; }
@@ -284,14 +304,14 @@
   .allasok b { display: block; font-size: 68px; line-height: 1.05; }
   .helyek { grid-template-columns: repeat(3, 1fr); }
   .hely:nth-child(n + 4) { display: none; }
-  .hely .nyomo { padding: 0 11px; font-size: 14px; }
-  .hely .jel { display: none; }
+  .irany { min-height: 3.1em; }
   .menet .nyomo { flex: 1; padding: 0 6px; font-size: 14px; }
   .allvany { grid-template-columns: 112px minmax(0, 1fr); gap: 0 20px; }
   .vezerlo { padding: 14px 12px; }
   .vezerlo svg { display: none; }
   .vezerlo::after { width: 22px; }
-  .felho { padding: 12px 14px; min-height: 118px; }
+  .felho { padding: 12px 14px; min-height: 132px; }
+  .felho li { font-size: 13px; }
   .felho li:nth-child(n + 3) { display: none; }
   .szkop { margin: 26px calc(-1 * var(--szel)) 0; padding: 18px var(--szel); border-radius: 0; }
   .bajtok { font-size: 16px; }
@@ -300,17 +320,24 @@
   .pult { grid-template: 'csuszka' auto 'jelolo' auto 'kijelzo' auto / minmax(0, 1fr); gap: 16px; }
   .kijelzo { grid-template-columns: 1fr 1fr; }
   #abra-kulcs canvas { height: 171px; }
-  #abra-kulcs .itelet { font-size: 17px; }
+  #abra-kulcs .itelet { min-height: 96px; font-size: 17px; }
 }
-@media (max-width: 350px) {
+@media (max-width: 359px) {
+  .helyek { gap: 6px; }
+  .irany { min-height: 4.65em; }
+  .felho { min-height: 176px; }
+  .felho time { display: block; }
+  #abra-forras .itelet { min-height: 88px; }
+  #abra-kulcs .itelet { min-height: 122px; }
   .felel { font-size: 18px; }
   .felel .lepteto button { width: 34px; }
   .felel .lepteto input { width: 50px; }
 }
 /* A finger needs more room than the word shows: the touch area grows, the look does not. */
 @media (pointer: coarse) {
-  .forras a, .eset-bevezeto a, .kicsi a { position: relative; }
-  .forras a::after, .eset-bevezeto a::after, .kicsi a::after { content: ''; position: absolute; inset: -9px -4px; }
+  :is(.forras, .eset-bevezeto, .kicsi, .lab) a { position: relative; }
+  :is(.forras, .eset-bevezeto, .kicsi, .lab) a::after { content: ''; position: absolute; inset: -11px -4px; }
+  .nyomo, .kezelo select, .lepteto button { min-height: 44px; }
 }
 @media print {
   .kezelo, .osszegzes { display: none; }

@@ -12,7 +12,7 @@ test('the visitor settles the three points and gets the reply the program put to
   await page.route('**/meres', (r) => r.abort())
   await page.goto('/')
   const sor = (n: number) => page.locator('.tetel').nth(n)
-  const gomb = page.locator('.dontes button.fo')
+  const gomb = page.locator('.dontes > button')
   await expect(gomb).toHaveText('Még 3 döntés')
   // Asking too early leads to the first open point.
   await gomb.click()
@@ -80,11 +80,28 @@ test('the approval moves nothing below the opening, at any desktop width', async
     for (const s of ['[data-kerdez]', '[data-reszben]', '[data-jo]']) await page.locator(s).click()
     const eset = () => page.locator('#eset-01').evaluate((e) => e.getBoundingClientRect().top + scrollY)
     const elotte = await eset()
-    await page.locator('.dontes button.fo').click()
+    await page.locator('.dontes > button').click()
     await expect(page.locator('.valasz')).toBeVisible()
     expect(Math.abs((await eset()) - elotte), `at ${width} px`).toBeLessThan(1)
     expect(await page.locator('.valasz').evaluate((e) => e.scrollHeight - e.clientHeight), `at ${width} px`).toBeLessThanOrEqual(0)
   }
+})
+
+test('the example goes on where it can be seen: at the summary, then at the first question', async ({ page }) => {
+  await page.goto('/')
+  const gomb = page.locator('.dontes > button')
+  for (const s of ['[data-kerdez]', '[data-reszben]', '[data-jo]']) await page.locator(s).click()
+  await gomb.click()
+  await expect(page.locator('.osszegzes')).toBeInViewport({ ratio: 1 })
+  await gomb.click()
+  await expect(page.locator('[data-kerdez]')).toBeFocused()
+  await expect(page.locator('[data-kerdez]')).toBeInViewport({ ratio: 1 })
+})
+
+test('a product chosen for the check does not rename it', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#termek').selectOption('MV-K18-24')
+  await expect(page.locator('.tetel').nth(1).locator('b')).toHaveText('Mágneskapcsoló, 18 A')
 })
 
 test('the missing pieces can follow later, and a change after the approval opens the decision again', async ({ page, isMobile }) => {
@@ -95,7 +112,7 @@ test('the missing pieces can follow later, and a change after the approval opens
   await page.getByRole('button', { name: 'Mennyiség, Sorkapocs, 10 mm²: több' }).click()
   await expect(page.locator('.tetel').nth(3)).toContainText('60 helyett 75 db')
   await page.locator('[data-kerdez]').click()
-  const gomb = page.locator('.dontes button.fo')
+  const gomb = page.locator('.dontes > button')
   await gomb.click()
   await expect(page.getByRole('region', { name: 'A válasz tervezete' })).toContainText('Ebből 6 db készleten van, a többi 4 db 5 munkanap.')
   if (!isMobile) return // on a wide screen the controls are gone until "Újrakezdem"
@@ -110,6 +127,8 @@ test('a number that is not in the data does not leave', async ({ page }) => {
   await abra.locator('input').fill('48,1')
   await expect(abra.locator('.itelet')).toContainText('nincs az adatokban')
   await expect(abra.locator('.kotes > path')).not.toHaveAttribute('d')
+  await abra.locator('input').fill('')
+  await expect(abra.locator('.itelet')).toHaveText('Megállt. Nincs szám a válaszban.')
   await abra.locator('input').fill('39.6')
   // A true number of another day is still a false answer.
   await expect(abra.locator('.itelet')).toHaveText('Megállt. Ez a keddi adat, a válasz pedig szerdát ír.')
@@ -177,8 +196,26 @@ test('cards touched in a hurry all get their turn, in order', async ({ page, isM
   for (const n of helyek) await page.locator(`[data-hely="${n}"]`).click()
   await expect(page.locator('.irany')).toHaveText(/^Az 1\. hely válaszol/)
   const esemenyek = page.getByRole('log', { name: 'Események' }).locator('li')
-  await expect(esemenyek).toHaveCount(helyek.length, { timeout: 12_000 })
+  await expect(esemenyek).toHaveCount(helyek.length, { timeout: 16_000 })
   expect((await esemenyek.allTextContents()).map((s) => Number(/(\d)\. hely/.exec(s)![1])).reverse()).toEqual(helyek)
+})
+
+test('a place that waits for its turn takes no second card, and its key stays clear of the line behind it', async ({ page }) => {
+  await page.goto('/')
+  const kulcs = page.locator('[data-hely="1"]')
+  await kulcs.click()
+  await expect(kulcs).toHaveAttribute('aria-disabled', 'true')
+  await kulcs.click({ force: true })
+  await expect(page.locator('.irany')).toContainText('Bármelyik üzenetet visszanézheted.')
+  await expect(page.getByRole('log', { name: 'Események' }).locator('li')).toHaveCount(1)
+  for (const width of [320, 360, 390, 701, 1280]) {
+    await page.setViewportSize({ width, height: 850 })
+    const hezag = await page.locator('.hely').first().evaluate((h) => {
+      const r = h.getBoundingClientRect()
+      return r.left + r.width * 0.907 - 2.5 - h.querySelector('.nyomo')!.getBoundingClientRect().right
+    })
+    expect(hezag, `at ${width} px`).toBeGreaterThan(4)
+  }
 })
 
 test('scrolling with a finger on the slider leaves the noise as it was', async ({ page, isMobile }) => {

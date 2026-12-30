@@ -29,12 +29,14 @@
   --nyil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   --szel: 64px;
   --fej: 84px;
+  /* Where a link on the page stops: under the header, with some air. */
+  --folott: 108px;
   color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 108px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--kek) var(--halvany-kek); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--folott); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--kek) var(--halvany-kek); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--papir); color: var(--tinta); font: 300 17px/1.55 var(--betu); overflow-wrap: break-word; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -56,6 +58,8 @@ b { font-weight: 500; }
 .fej { position: sticky; top: 0; z-index: 20; height: var(--fej); display: flex; align-items: center; gap: 34px; padding: 0 var(--szel); background: var(--kek-fent); font-size: 15.5px; font-weight: 400; }
 .nev { font-weight: 600; font-size: 19px; line-height: 1.3; text-decoration: none; }
 .nev small { display: block; font-weight: 300; font-size: 13.5px; color: var(--kek-tinta); }
+/* The header is always in sight: reaching its keys with Tab must not scroll the page. */
+.fej :is(a, button) { scroll-margin-top: calc(-1 * var(--folott)); }
 .menu { margin-left: auto; display: flex; gap: 34px; }
 .menu a { text-decoration: none; padding: 12px 0; }
 .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
@@ -78,8 +82,12 @@ b { font-weight: 500; }
 .nyomo:hover { background: color-mix(in srgb, var(--rajz, currentColor) 14%, transparent); }
 .nyomo:active { transform: scale(0.97); }
 .nyomo[aria-pressed='true'] { background: var(--rajz); color: var(--alap); }
+/* Not now: it is already on its way, or there is nothing to show yet. */
+.nyomo:is(:disabled, [aria-disabled='true']) { border-style: dashed; cursor: default; transform: none; }
+.nyomo:is(:disabled, [aria-disabled='true']):not([aria-pressed='true']) { background: none; opacity: 0.6; }
 .gomb.fo, .nyomo { transition: background-color 0.15s, color 0.15s, transform 0.1s; }
 /* The visitor's own switch stops the stylesheet's movements too (src/mozgas.ts). */
+.nyugton { scroll-behavior: auto; }
 .nyugton * { transition: none !important; }
 .gombok { width: fit-content; max-width: 100%; display: flex; flex-wrap: wrap; gap: 14px 30px; }
 
@@ -125,14 +133,17 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
 .tetel.all span { color: var(--tinta); }
 .tetel:is(.all, .dontott) i { grid-area: 1 / 2; }
 .tetel.all i::before { width: 9px; height: 12px; margin-right: 8px; border-width: 0 3px; transform: none; vertical-align: -1px; }
-.dontes { --alap: var(--kek-mely); display: grid; grid-template: auto 1fr auto / 1fr auto; align-items: baseline; padding: 24px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 4px; background: var(--kek-mely); box-shadow: var(--arnyek); }
+/* The visitor's part: a white sheet with blue keys, the brightest thing on the right. */
+.dontes { --rajz: var(--kek); --alap: var(--papir); position: relative; display: grid; grid-template: auto 1fr auto / 1fr auto; align-items: baseline; padding: 24px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); }
+.dontes :focus-visible { outline-color: var(--kek); }
 .dontes > :is(ul, .valasz, .fo) { grid-column: 1 / -1; }
-.dontes b { white-space: nowrap; font-size: 25px; font-weight: 300; letter-spacing: -0.03em; }
-.dontes p { margin: 0 0 10px; font-size: 15px; color: var(--kek-tinta); }
-.kerdes { padding: 12px 0; border-top: 1px solid rgb(255 255 255 / 0.25); font-weight: 400; font-size: 16px; letter-spacing: -0.005em; line-height: 1.35; }
+.dontes b { white-space: nowrap; font-size: 25px; font-weight: 300; letter-spacing: -0.03em; color: var(--kek); }
+.dontes p { margin: 0 0 10px; font-size: 15px; color: var(--halvany); }
+.kerdes { padding: 12px 0; border-top: 1px solid var(--vonal); font-weight: 400; font-size: 16px; letter-spacing: -0.005em; line-height: 1.35; }
 .kerdes em { font-style: normal; }
-.kerdes > span { display: block; margin-top: 2px; font-weight: 300; font-size: 14px; color: var(--kek-tinta); }
-.dontes .fo { min-height: 48px; margin-top: 10px; }
+.kerdes > span { display: block; margin-top: 2px; font-weight: 300; font-size: 14px; color: var(--halvany); }
+.dontes .fo { min-height: 48px; margin-top: 10px; background: var(--kek); color: var(--papir); }
+.dontes .fo:hover { background: var(--kek-mely); }
 .forras { grid-column: 1 / -1; margin-top: 22px; font-size: 14px; color: var(--kek-tinta); }
 .forras a { white-space: nowrap; }
 
@@ -177,14 +188,15 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
 .lepesek b { display: block; margin-bottom: 8px; font-size: 24px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.2; color: var(--kek); }
 
 /* Contact and footer: back to the blue, on the dotted ground */
-.kapcsolat { margin-top: 112px; padding: 88px var(--szel) 72px; background: radial-gradient(circle, rgb(255 255 255 / 0.3) 1.2px, transparent 1.7px) 0 0 / 28px 28px, linear-gradient(var(--kek-kozep), var(--kek)); }
+.kapcsolat { margin-top: 112px; padding: 88px var(--szel) 72px; background: radial-gradient(circle, rgb(255 255 255 / 0.17) 1.1px, transparent 1.6px) 0 0 / 28px 28px, linear-gradient(var(--kek-kozep), var(--kek)); }
 .kapcsolat .szakasz-cim { margin-bottom: 24px; color: inherit; }
 .kapcsolat p { max-width: 640px; margin-bottom: 26px; font-size: 21px; text-wrap: balance; }
 .kapcsolat p.kicsi { margin: 22px 0 0; font-size: 16px; }
 .lab { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px var(--szel) 28px; font-size: 14px; color: var(--kek-tinta); }
+/* It says its state in words, so it stays an outline: filled, it would be the loudest thing down here. */
 .mozgas { gap: 0; margin-left: auto; font-size: 14px; }
-.mozgas:disabled { border-style: dashed; background: none; cursor: default; }
-.masol { margin-left: 10px; font-size: 14px; }
+.mozgas[aria-pressed='true'] { background: none; color: inherit; }
+.masol { min-width: 118px; margin-left: 10px; font-size: 14px; }
 .masol[hidden] { display: none; }
 
 /* Privacy page: one column of plain text */
@@ -209,6 +221,9 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
   h1 br { display: none; }
   .munka { display: grid; grid-template-columns: 360px minmax(0, 1fr) 350px; column-gap: clamp(54px, 21vw - 215px, 150px); padding-top: 58px; }
   .dontes { padding: 18px 22px 20px; }
+  /* The keys stand in the decision here, so the stopped checks give it the white: a strong frame and the pause mark them. */
+  .tetel.all { background: var(--kek-mely); color: var(--papir); box-shadow: inset 0 0 0 2px var(--papir), var(--arnyek); }
+  .tetel.all :is(span, i) { color: inherit; }
   .level { padding: 22px 22px 20px; font-size: 15.5px; }
 }
 @media (min-width: 1280px) and (max-width: 1400px) {
@@ -236,21 +251,20 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
 }
 /* One column: the data lines run down the left side of the checks (src/elrendezes.ts reads this from the places) */
 @media (max-width: 860px) {
-  .munka { max-width: 620px; padding-top: 130px; }
+  .munka { padding-top: 130px; }
   .tetelek { margin-top: 44px; padding-left: 64px; }
   .jovahagyas { margin-top: 64px; }
   .eset > :is(.eset-cim, .eset-bevezeto) { grid-column: 1 / -1; }
   .eset > .eset-bevezeto { margin-top: 18px; }
   .fej-gomb { display: none; }
   .menu-gomb { margin-left: auto; min-width: 76px; }
-  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; max-height: calc(100dvh - var(--fej)); overflow-y: auto; background: var(--kek-mely); opacity: 0; transform: translateY(-8px); transition: opacity 0.18s, transform 0.18s ease-out, display 0.18s allow-discrete; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; max-height: calc(100dvh - var(--fej)); overflow-y: auto; background: var(--kek-mely); box-shadow: 0 0 0 100vmax rgb(2 11 58 / 0.45); clip-path: inset(0 0 -100vmax); opacity: 0; transform: translateY(-8px); transition: opacity 0.18s, transform 0.18s ease-out, display 0.18s allow-discrete; }
   .menu.nyitva { display: flex; opacity: 1; transform: none; }
   @starting-style { .menu.nyitva { opacity: 0; transform: translateY(-8px); } }
-  .menu a { padding: 15px var(--szel); font-size: 17px; border-top: 1px solid rgb(255 255 255 / 0.18); }
+  .menu a { padding: 15px var(--szel); font-size: 17px; border-top: 1px solid rgb(255 255 255 / 0.18); outline-offset: -4px; }
 }
 @media (max-width: 700px) {
-  :root { --szel: 20px; --fej: 68px; }
-  html { scroll-padding-top: 88px; }
+  :root { --szel: 20px; --fej: 68px; --folott: 88px; }
   .nev small { font-size: 12px; }
   .nyito { padding-bottom: 36px; }
   h1 { font-size: clamp(34px, 10.5vw, 56px); }
@@ -286,6 +300,7 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
   .lepesek { grid-template-columns: 1fr; gap: 20px; }
   .kapcsolat { margin-top: 80px; padding-top: 64px; padding-bottom: 56px; }
   .kapcsolat p { font-size: 19px; }
+  .kapcsolat .gomb.fo { width: 100%; }
   .mozgas { margin-left: 0; }
 }
 @media (max-width: 350px) {
@@ -298,7 +313,7 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
 
 /* Windows high contrast drops the backgrounds: the sheets and the main keys get an outline, the arrow is as bright as its text. */
 @media (forced-colors: active) {
-  .gomb.fo, .level, .tetel { border: 1px solid; }
+  .gomb.fo, .level, .tetel, .dontes { border: 1px solid; }
   .gomb[data-cv]::after { forced-color-adjust: none; background: LinkText; }
   /* The browser gives a <mark> its own black text, which a dark theme swallows. */
   mark { forced-color-adjust: none; background: none; color: CanvasText; text-decoration: underline; }
@@ -315,11 +330,10 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
   /* The working pictures need a screen; the cases say the same in words. */
   .abra, .kezelo, .dontes button { display: none; }
   .fej { position: static; height: auto; padding-bottom: 12px; }
-  .fej, .nyito, .kapcsolat, .lab, .dontes, .tetel.rendben { background: none; color: var(--tinta); }
-  .nev small, .alcim, .tenyek dt, .lab, .dontes p, .kerdes span, .forras, .tetel.rendben :is(span, i) { color: var(--halvany); }
+  .fej, .nyito, .kapcsolat, .lab, .tetel { background: none !important; color: var(--tinta) !important; }
+  .nev small, .alcim, .tenyek dt, .lab, .forras, .tetel :is(span, i) { color: var(--halvany) !important; }
   .munka { padding-top: 32px; }
   .tetelek { padding-left: 0; }
-  .dontes, .kerdes { border-color: var(--vonal); }
   .gomb.fo { padding: 0; }
   .esetek, .palya, .modszer, .kapcsolat { padding-top: 40px; }
   .kapcsolat { margin-top: 0; padding-bottom: 16px; }

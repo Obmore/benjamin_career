@@ -20,19 +20,25 @@ export function fejIndit(): void {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !menu.classList.contains('nyitva')) return
     allit(false)
-    gomb.focus()
+    gomb.focus({ preventScroll: true })
   })
 
-  // The part that crosses the line a third of the way down is the one being read.
-  const figyelo = new IntersectionObserver((sorok) => {
-    for (const s of sorok) {
-      const link = menu.querySelector(`a[href="#${s.target.id}"]`)
-      if (s.isIntersecting) link?.setAttribute('aria-current', 'true')
-      else link?.removeAttribute('aria-current')
-    }
-  }, { rootMargin: '-33% 0px -66% 0px' })
-  for (const a of menu.querySelectorAll('a')) {
-    const resz = document.querySelector(a.hash)
-    if (resz) figyelo.observe(resz)
+  // The part that crosses the line a third of the way down is the one being read. The last one may be too short to get there: the footer in sight speaks for it.
+  const linkek = [...menu.querySelectorAll('a')]
+  const lab = document.querySelector('.lab')
+  let olvasott: string | undefined
+  let vegen = false
+  const figyel = (cel: (Element | null)[], margo: string, valt: (s: IntersectionObserverEntry) => void): void => {
+    const f = new IntersectionObserver((sorok) => {
+      sorok.forEach(valt)
+      const most = vegen ? linkek.at(-1)!.hash : olvasott
+      for (const a of linkek) a.hash === most ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')
+    }, { rootMargin: margo })
+    for (const e of cel) if (e) f.observe(e)
   }
+  figyel(linkek.map((a) => document.querySelector(a.hash)), '-33% 0px -66% 0px', ({ isIntersecting, target }) => {
+    if (isIntersecting) olvasott = `#${target.id}`
+    else if (olvasott === `#${target.id}`) olvasott = undefined
+  })
+  figyel([lab], '0px', (s) => { vegen = s.isIntersecting })
 }

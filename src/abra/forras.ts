@@ -19,7 +19,7 @@ export function forras(szinpad: HTMLElement): void {
       <p class="itelet" role="status"></p>
     </div>
     <svg class="kotes" aria-hidden="true"><path /></svg>
-    <div><ol class="oszlopok" aria-label="Fogyasztás naponta, MWh">${NAPOK.map(([r, h, n], i) => `<li><button type="button" data-nap="${i}"><b>${szamKi(n, 1)}</b><i></i><span aria-hidden="true">${r}</span><span class="hallhato">, ${h}: beírom a válaszba</span></button></li>`).join('')}</ol><p class="halk egyseg" aria-hidden="true">Fogyasztás naponta, MWh</p></div>`))
+    <div><ol class="oszlopok" aria-label="Fogyasztás naponta, MWh">${NAPOK.map(([r, h, n], i) => `<li><button type="button" data-nap="${i}"><b>${szamKi(n, 1)}</b><i></i><span aria-hidden="true">${r}</span><span class="hallhato">, ${h}: beírom a válaszba</span></button></li>`).join('')}</ol><p class="halk egyseg"><span aria-hidden="true">Fogyasztás naponta, MWh. </span>Másik nap oszlopát is választhatod.</p></div>`))
   const oszlopok = [...szinpad.querySelectorAll<HTMLElement>('.oszlopok button')]
   // Set here, not in the markup: the page's security policy refuses style attributes.
   oszlopok.forEach((o, i) => o.style.setProperty('--m', (NAPOK[i][2] / max).toFixed(3)))
@@ -35,19 +35,21 @@ export function forras(szinpad: HTMLElement): void {
     oszlopok.forEach((o, k) => o.classList.toggle('talalt', k === i))
     itelet.className = `itelet ${i === JO ? 'rendben' : 'all'}`
     itelet.textContent = i < 0
-      ? 'Megállt. Ez a szám nincs az adatokban, a válasz nem megy ki.'
+      ? n === null ? 'Megállt. Nincs szám a válaszban.' : 'Megállt. Ez a szám nincs az adatokban, a válasz nem megy ki.'
       : i === JO ? 'Kimehet. A forrása a szerdai adat.' : `Megállt. Ez a ${NAPOK[i][1]}i adat, a válasz pedig szerdát ír.`
     const uj = i !== kotve
     kotve = i
     if (i < 0) return vonal.removeAttribute('d')
     const o = szinpad.getBoundingClientRect()
     const a = mezo.parentElement!.getBoundingClientRect()
+    const lap = kell(szinpad, '.lap').getBoundingClientRect()
     const c = kell(oszlopok[i], 'b').getBoundingClientRect()
     const [x1, y1, x2, y2] = [a.right - o.left + 4, a.top + a.height / 2 - o.top, c.left + c.width / 2 - o.left, c.top - o.top - 8]
-    const g = kell(szinpad, '.oszlopok').getBoundingClientRect().left - o.left - 40
+    const bal = kell(szinpad, '.oszlopok').getBoundingClientRect().left
+    const g = bal - o.left - 40
     const teto = kell(oszlopok[JO], 'b').getBoundingClientRect().top - o.top - 30
     // Side by side the line runs over the columns to its own; stacked it drops from the number to it.
-    const mellette = c.left > a.right
+    const mellette = bal >= lap.right
     vonal.setAttribute('d', mellette
       ? `M${x1} ${y1} C${g} ${y1} ${g - 20} ${teto} ${g + 40} ${teto} L${x2 - 26} ${teto} Q${x2} ${teto} ${x2} ${y2}`
       : `M${a.left + a.width / 2 - o.left} ${a.bottom - o.top + 4} C${a.left + a.width / 2 - o.left} ${y2 - 30} ${x2} ${y2 - 60} ${x2} ${y2}`)

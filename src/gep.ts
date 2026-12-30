@@ -36,9 +36,10 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
   const pontok = kell(doboz, 'p')
   const osszegzes = kell(nyito, '.osszegzes')
   const cim = kell(doboz, 'b')
+  const [levelFelett, ellenorzesFelett] = [...nyito.querySelectorAll<HTMLElement>('.lepes')]
+  const mondat = [levelFelett.textContent, ellenorzesFelett.textContent]
   const gomb = document.createElement('button')
   gomb.type = 'button'
-  gomb.className = 'gomb fo'
   kell(doboz, 'a.fo').replaceWith(gomb)
   const valasz = document.createElement('div')
   valasz.className = 'valasz'
@@ -117,7 +118,7 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
       const rendben = rendezett(i)
       const allt = t.classList.contains('all')
       t.className = `tetel ${rendben ? 'rendben dontott' : 'all'}`
-      kell(t, 'b').textContent = s.what.replace(' A,', ' A,')
+      kell(t, 'b').textContent = lines[i].what.replace(' A,', ' A,')
       kell(t, 'i').textContent = s.status === 'ok' ? 'Te döntötted el' : rendben ? 'Kérdés a vevőnek' : elfogyott(i) ? 'Nincs készleten' : i === KERDEZ && s.status === 'ask' ? 'Vissza kell kérdezni' : 'Megállt'
       kell(t, 'span').textContent = s.net !== null
         ? `${s.quantity === lines[i].quantity ? '' : `${count(lines[i].quantity!, 'hu')} helyett `}${count(s.quantity!, 'hu')} ${s.unit}${i === KESZLET && ketReszben ? ' két részben' : ''}, nettó ${money(s.net, 'hu')}`
@@ -131,6 +132,10 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
     cim.textContent = kesz ? 'Kész a válasz erre a levélre' : 'Te döntesz'
     osszegzes.hidden = !kesz
     pontok.textContent = kesz ? '' : n ? `${n} pont vár rád` : `Mind a ${nyitott.length} megvan`
+    // The sentence over the three parts ends with the approval: then each names what stands under it.
+    levelFelett.textContent = kesz ? 'A vevő levele' : mondat[0]
+    ellenorzesFelett.textContent = kesz ? 'Az ellenőrzés' : mondat[1]
+    gomb.className = kesz ? 'nyomo' : 'gomb fo'
     gomb.textContent = kesz ? 'Újrakezdem' : n ? `Még ${n} döntés` : 'Jóváhagyom a választ'
     nyito.classList.toggle('kesz', kesz)
     kerdesek.hidden = kesz
@@ -195,7 +200,10 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
   function jovahagy(): void {
     const elso = nyitott.find((i) => !rendezett(i))
     if (elso !== undefined) {
-      kell(kezelok.get(elso)!, '.nyomo').focus()
+      const k = kezelok.get(elso)!
+      kell(k, '.nyomo').focus()
+      k.classList.add('itt')
+      setTimeout(() => k.classList.remove('itt'), 1200)
       return
     }
     atmenet(() => {
@@ -210,8 +218,12 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
       const o = nyito.getBoundingClientRect()
       valtozott({ x: r.left - o.left + r.width / 2, y: r.top - o.top + 40 })
       doboz.focus({ preventScroll: true })
+      latszodjon(osszegzes, OSZLOP.matches ? 'start' : 'nearest')
     })
   }
+
+  /** The page changes above or below what the visitor pressed: it shows the place where the example goes on. */
+  const latszodjon = (e: HTMLElement, block: ScrollLogicalPosition): void => e.scrollIntoView({ block, behavior: 'instant' })
 
   /** The approved box keeps its height, whatever the flex column would give it. */
   function meretez(rogzit: boolean): void {
@@ -229,6 +241,9 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
     rajzol()
     hir.textContent = 'A példa újra az elején áll.'
     valtozott()
+    // In one column the first question is a screen higher than the key that was just pressed.
+    latszodjon(OSZLOP.matches ? sora(nyitott[0]) : doboz, OSZLOP.matches ? 'start' : 'nearest')
+    kell(kezelok.get(nyitott[0])!, '.nyomo').focus({ preventScroll: true })
   }
 
   OSZLOP.addEventListener('change', () => { meretez(false); tetelek.forEach((t) => { t.style.minHeight = '' }); elhelyez(); valtozott() })

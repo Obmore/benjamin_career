@@ -19,4 +19,4 @@ const IRO = [0, 1].map((t) => new Intl.NumberFormat('hu-HU', { minimumFractionDi
 export const szamKi = (n: number, tizedes: 0 | 1 = 0): string => IRO[tizedes].format(n)
 /** A rising or falling key pair around a number, the same on every picture. */
 export const lepteto = (id: string, nev: string, ertek: string, mod: 'numeric' | 'decimal'): string =>
-  `<span class="lepteto"><button type="button" data-lep="-1" aria-label="${nev}: kevesebb"></button><input id="${id}" type="text" inputmode="${mod}" autocomplete="off" aria-label="${nev}" value="${ertek}" /><button type="button" data-lep="1" aria-label="${nev}: több"></button></span>`
+  `<span class="lepteto"><button type="button" data-lep="-1" aria-label="${nev}: kevesebb"></button><input id="${id}" type="text" inputmode="${mod}" maxlength="6" autocomplete="off" aria-label="${nev}" value="${ertek}" /><button type="button" data-lep="1" aria-label="${nev}: több"></button></span>`
