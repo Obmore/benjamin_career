@@ -3,7 +3,7 @@
 import eset, { type Valtozasok } from 'virtual:eset'
 import { count, draft, edit, money, netPrice } from 'virtual:ellenorzo'
 import { html, kell, kijeloli, lepteto, szamBe } from './elem.ts'
-import { atmenet, mozdul } from './mozgas.ts'
+import { atmenet, gorgesVege, lathatora, mozdul } from './mozgas.ts'
 
 const { lines, products, discount, run } = eset
 const KERDEZ = 2
@@ -160,7 +160,7 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
     rajzol()
     hir.textContent = `${sorok[i].what}: ${kell(sora(i), 'i').textContent}. ${kell(sora(i), 'span').textContent}`
     // The last one is settled: the main step may be under the edge of the screen. Not while a number is being typed.
-    if (gombbal && elotte && !var_()) gomb.scrollIntoView({ block: 'nearest' })
+    if (gombbal && elotte && !var_()) lathatora(gomb, 28)
     const r = sor.getBoundingClientRect()
     const o = nyito.getBoundingClientRect()
     valtozott(var_() < elotte ? { x: r.right - o.left, y: r.top + r.height / 2 - o.top } : undefined)
@@ -237,7 +237,10 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
   }
 
   /** The page changes above or below what the visitor pressed: it shows the place where the example goes on. */
-  const latszodjon = (e: HTMLElement, block: ScrollLogicalPosition): void => e.scrollIntoView({ block, behavior: 'instant' })
+  function latszodjon(e: HTMLElement, block: ScrollLogicalPosition): void {
+    gorgesVege()
+    e.scrollIntoView({ block, behavior: 'instant' })
+  }
 
   /** The approved box keeps its height, whatever the flex column would give it. */
   function meretez(rogzit: boolean): void {

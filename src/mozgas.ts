@@ -35,6 +35,27 @@ export async function mozdul(e: Element, kockak: Keyframe[], ms: number, be: Key
   await e.animate(kockak, { duration: ms, easing: 'ease-in-out', ...be }).finished.catch(() => {})
 }
 export const varj = (ms: number): Promise<void> => new Promise((kesz) => setTimeout(kesz, mozoghat() ? ms : 0))
+let gorgo = 0
+/** Ends the glide below: the page stays where it is now. */
+export const gorgesVege = (): void => { cancelAnimationFrame(gorgo) }
+for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, gorgesVege, { passive: true })
+/**
+ * Glides down until the element is in sight, with some room under it. Not the browser's own smooth scrolling: that one cannot be
+ * called off, and a fast hand that presses the next key on the way would be carried past the place the page then shows.
+ */
+export function lathatora(e: Element, ala: number): void {
+  const ut = e.getBoundingClientRect().bottom + ala - innerHeight
+  if (ut <= 0) return
+  gorgesVege()
+  const honnan = scrollY
+  const kezd = performance.now()
+  const lep = (most: number): void => {
+    const t = mozoghat() ? Math.min(1, Math.max(0, most - kezd) / 350) : 1
+    scrollTo({ top: honnan + ut * (1 - (1 - t) ** 3), behavior: 'instant' })
+    if (t < 1) gorgo = requestAnimationFrame(lep)
+  }
+  gorgo = requestAnimationFrame(lep)
+}
 /** A larger change of the page: the browser carries every part over from its old place to the new one. */
 export function atmenet(valtoztat: () => void): void {
   if (!mozoghat() || document.hidden || !document.startViewTransition) return valtoztat()

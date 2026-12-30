@@ -98,6 +98,32 @@ test('the example goes on where it can be seen: at the summary, then at the firs
   await expect(page.locator('[data-kerdez]')).toBeInViewport({ ratio: 1 })
 })
 
+test('approving while the page still glides to the approval shows the summary all the same', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#zaj')).toBeAttached()
+  for (const ms of [0, 40, 80, 120, 180, 260]) {
+    await page.locator('[data-kerdez]').click()
+    await page.locator('[data-reszben]').click()
+    await page.evaluate(async (ido) => {
+      const jo = document.querySelector<HTMLElement>('[data-jo]')!
+      jo.scrollIntoView({ block: 'end', behavior: 'instant' })
+      await new Promise(requestAnimationFrame)
+      jo.click()
+      await new Promise((kesz) => setTimeout(kesz, ido))
+      document.querySelector<HTMLElement>('.dontes > button')!.click()
+    }, ms)
+    await page.waitForTimeout(700)
+    const hol = await page.evaluate(() => {
+      const r = document.querySelector('.osszegzes')!.getBoundingClientRect()
+      return { felul: r.top - document.querySelector('.fej')!.getBoundingClientRect().bottom, alul: innerHeight - r.bottom }
+    })
+    expect(hol.felul, `after ${ms} ms, under the header`).toBeGreaterThanOrEqual(0)
+    expect(hol.alul, `after ${ms} ms, over the bottom edge`).toBeGreaterThanOrEqual(0)
+    await page.locator('.dontes > button').click()
+    await expect(page.locator('[data-kerdez]')).toBeFocused()
+  }
+})
+
 test('a product chosen for the check does not rename it', async ({ page }) => {
   await page.goto('/')
   await page.locator('#termek').selectOption('MV-K18-24')

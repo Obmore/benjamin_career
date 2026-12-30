@@ -201,6 +201,11 @@ test('the address can be copied', async ({ page, context }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Kimásolom' }).click()
   await expect(page.locator('.masol')).toHaveText('Kimásolva')
+  // The result is read out from its own place, and the label's return is not.
+  const hir = page.locator('.masol + [role=status]')
+  await expect(hir).toHaveText('Kimásolva')
+  await expect(page.locator('.masol')).toHaveText('Kimásolom')
+  await expect(hir).toBeEmpty()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('cv@ottbenjamin.hu')
 })
 

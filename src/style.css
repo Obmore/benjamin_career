@@ -142,7 +142,7 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
 .kerdes { padding: 12px 0; border-top: 1px solid var(--vonal); font-weight: 400; font-size: 16px; letter-spacing: -0.005em; line-height: 1.35; }
 .kerdes em { font-style: normal; }
 .kerdes > span { display: block; margin-top: 2px; font-weight: 300; font-size: 14px; color: var(--halvany); }
-.dontes .fo { scroll-margin-bottom: 28px; min-height: 48px; margin-top: 10px; background: var(--kek); color: var(--papir); }
+.dontes .fo { min-height: 48px; margin-top: 10px; background: var(--kek); color: var(--papir); }
 .dontes .fo:hover { background: var(--kek-mely); }
 .forras { grid-column: 1 / -1; margin-top: 22px; font-size: 14px; color: var(--kek-tinta); }
 .forras a { white-space: nowrap; }
@@ -324,6 +324,8 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
   .gomb.fo, .level, .tetel, .dontes { border: 1px solid; }
   .gomb[data-cv]::after { forced-color-adjust: none; background: LinkText; }
   .lepteto button::before, .lepteto button::after { forced-color-adjust: none; background: ButtonText !important; }
+  /* What is chosen says so in the system's own colours. */
+  .nyito :is(.nyomo[aria-pressed='true'], .kezelo select:has(option:checked:not([value='']))) { forced-color-adjust: none; border-color: Highlight; background-color: Highlight; color: HighlightText; }
   /* The browser gives a <mark> its own black text, which a dark theme swallows. */
   mark { forced-color-adjust: none; background: none; color: CanvasText; text-decoration: underline; }
   /* The pictures are drawn in two colours that belong together: they keep both, ground and line. */

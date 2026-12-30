@@ -38,11 +38,14 @@ fejIndit()
 const masol = document.querySelector<HTMLButtonElement>('.masol')
 if (masol && navigator.clipboard) {
   masol.hidden = false
+  const hir = masol.nextElementSibling!
   let vissza: ReturnType<typeof setTimeout>
   masol.addEventListener('click', async () => {
     const ok = await navigator.clipboard.writeText(masol.dataset.cim!).then(() => true, () => false)
     masol.textContent = ok ? 'Kimásolva' : 'Nem sikerült'
+    // Read out from its own place: on the key itself the label's return would be read out too.
+    hir.textContent = masol.textContent
     clearTimeout(vissza)
-    vissza = setTimeout(() => { masol.textContent = 'Kimásolom' }, 2500)
+    vissza = setTimeout(() => { masol.textContent = 'Kimásolom'; hir.textContent = '' }, 2500)
   })
 }
