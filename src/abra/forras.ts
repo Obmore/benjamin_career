@@ -15,7 +15,7 @@ export function forras(szinpad: HTMLElement): void {
       <p class="halk">Kérdés</p>
       <p class="kerdez">Melyik nap volt a múlt héten a legnagyobb a fogyasztás?</p>
       <p class="halk">Az agent válasza</p>
-      <p class="felel">Szerdán, ${lepteto('valasz-szam', 'A válaszban szereplő szám', szamKi(NAPOK[JO][2], 1), 'decimal')} MWh.</p>
+      <p class="felel">Szerdán, ${lepteto('valasz-szam', 'A válaszban szereplő szám', szamKi(NAPOK[JO][2], 1), 'decimal', 5)} MWh.</p>
       <p class="itelet" role="status"></p>
     </div>
     <svg class="kotes" aria-hidden="true"><path /></svg>

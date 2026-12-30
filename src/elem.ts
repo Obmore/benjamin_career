@@ -28,5 +28,5 @@ export function kijeloli(mezo: HTMLInputElement): void {
   })
 }
 /** A rising or falling key pair around a number, the same on every picture. */
-export const lepteto = (id: string, nev: string, ertek: string, mod: 'numeric' | 'decimal'): string =>
-  `<span class="lepteto"><button type="button" data-lep="-1" aria-label="${nev}: kevesebb"></button><input id="${id}" type="text" inputmode="${mod}" maxlength="6" autocomplete="off" aria-label="${nev}" value="${ertek}" /><button type="button" data-lep="1" aria-label="${nev}: több"></button></span>`
+export const lepteto = (id: string, nev: string, ertek: string, mod: 'numeric' | 'decimal', hossz: number): string =>
+  `<span class="lepteto"><button type="button" data-lep="-1" aria-label="${nev}: kevesebb"></button><input id="${id}" type="text" inputmode="${mod}" maxlength="${hossz}" autocomplete="off" aria-label="${nev}" value="${ertek}" /><button type="button" data-lep="1" aria-label="${nev}: több"></button></span>`

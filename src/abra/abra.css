@@ -27,11 +27,10 @@
 .kerdes.rendezett > span::before { content: ''; display: inline-block; width: 11px; height: 6px; margin: 0 8px 0 2px; border: solid; border-width: 0 0 2px 2px; transform: translateY(-3px) rotate(-48deg); }
 .tetel.dontott { box-shadow: inset 0 0 0 1.5px var(--papir); }
 /* Asked for the approval too early: the page points at the first open question. */
-.kezelo { border-radius: 4px; outline: 3px solid transparent; outline-offset: 4px; transition: outline-color 0.2s; }
-.kezelo.itt { outline-color: var(--rajz); }
+.kezelo.itt { border-radius: 4px; outline: 3px solid var(--rajz); outline-offset: 4px; }
 /* Not a key yet: it counts what is left, and becomes the main step when nothing is. */
-.dontes:not(.mehet) .fo { background: var(--halvany-kek); color: var(--kek); font-weight: 400; }
-.dontes:not(.mehet) .fo:hover { background: var(--jeloles); }
+.dontes:not(.mehet) button.fo { background: var(--halvany-kek); color: var(--kek); font-weight: 400; }
+.dontes:not(.mehet) button.fo:hover { background: var(--jeloles); }
 .dontes button.fo { width: 100%; }
 .dontes > .nyomo { justify-self: end; margin-top: 12px; }
 .valasz { overflow: auto; font-size: 14px; line-height: 1.5; white-space: pre-line; scrollbar-color: var(--kek) var(--halvany-kek); }
@@ -112,7 +111,7 @@
 .pontsorok li > p b { display: block; font-weight: 500; }
 .pontsorok li > p span, .mert em { font-size: 14.5px; color: var(--halvany); font-style: normal; }
 .mert p { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
-.mert b { font-size: 24px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; color: var(--kek); font-variant-numeric: tabular-nums; }
+.mert b { white-space: nowrap; font-size: 24px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; color: var(--kek); font-variant-numeric: tabular-nums; }
 .mert.bukott em { color: var(--tinta); font-weight: 500; }
 .pontok { display: flex; flex-wrap: wrap; gap: 4px; }
 .pontok i { width: 10px; height: 10px; border: 1.8px solid var(--kek); border-radius: 50%; background: var(--kek); }
@@ -279,11 +278,13 @@
   .lap { max-width: 520px; }
   .pult { grid-template: 'csuszka csuszka' auto 'jelolo jelolo' auto 'kijelzo gorbe' auto / auto minmax(0, 330px); }
 }
-@media (max-width: 860px) {
-  .oszlopok { height: 190px; }
+@media (max-width: 1000px) {
   .allasok, .pontsorok li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
   .allasok p:first-child { grid-column: 1; }
   .pontsorok li > p { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .oszlopok { height: 190px; }
 }
 @media (max-width: 700px) {
   .abra { margin: 26px calc(-1 * var(--szel)) 28px; padding: 24px var(--szel) 26px; border-radius: 0; }
@@ -322,6 +323,10 @@
   .kijelzo { grid-template-columns: 1fr 1fr; }
   #abra-kulcs canvas { height: 171px; }
   #abra-kulcs .itelet { min-height: 96px; font-size: 17px; }
+}
+@media (max-width: 374px) {
+  .felel { font-size: 19px; }
+  .felel .lepteto input { width: 52px; }
 }
 @media (max-width: 359px) {
   .helyek { gap: 6px; }

@@ -66,7 +66,7 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
       const { stock } = products[sor.sku!]
       k2.append(html(`<button type="button" class="nyomo" data-reszben aria-pressed="false">${stock} most, ${sor.quantity! - stock} később</button><button type="button" class="nyomo" data-csak aria-pressed="false">csak ${stock}</button>`))
     } else {
-      k2.append(html(`${lepteto(`db-${i}`, `Mennyiség, ${sor.what}`, count(sor.quantity!, 'hu'), 'numeric')}<button type="button" class="nyomo" data-jo aria-pressed="false">legyen ${jo}</button>`))
+      k2.append(html(`${lepteto(`db-${i}`, `Mennyiség, ${sor.what}`, count(sor.quantity!, 'hu'), 'numeric', 4)}<button type="button" class="nyomo" data-jo aria-pressed="false">legyen ${jo}</button>`))
     }
     k2.prepend(html(`<span class="mit">${kell(li, 'em').textContent}</span>`))
     kezelok.set(i, k2)
@@ -261,7 +261,14 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
     kell(kezelok.get(nyitott[0])!, '.nyomo').focus({ preventScroll: true })
   }
 
-  OSZLOP.addEventListener('change', () => { meretez(false); tetelek.forEach((t) => { t.style.minHeight = '' }); elhelyez(); valtozott() })
+  OSZLOP.addEventListener('change', () => { meretez(false); elhelyez(); valtozott() })
+  // The kept heights belong to one width of the window: a turned phone starts afresh. Its height changes with every scroll, that is no reason.
+  let szeles = innerWidth
+  addEventListener('resize', () => {
+    if (innerWidth === szeles) return
+    szeles = innerWidth
+    for (const t of tetelek) t.style.minHeight = ''
+  })
   elhelyez()
   rajzol()
 }

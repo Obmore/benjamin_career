@@ -323,6 +323,7 @@ mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: va
 @media (forced-colors: active) {
   .gomb.fo, .level, .tetel, .dontes { border: 1px solid; }
   .gomb[data-cv]::after { forced-color-adjust: none; background: LinkText; }
+  .lepteto button::before, .lepteto button::after { forced-color-adjust: none; background: ButtonText !important; }
   /* The browser gives a <mark> its own black text, which a dark theme swallows. */
   mark { forced-color-adjust: none; background: none; color: CanvasText; text-decoration: underline; }
   /* The pictures are drawn in two colours that belong together: they keep both, ground and line. */
