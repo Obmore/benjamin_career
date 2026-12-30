@@ -9,7 +9,7 @@
       content="Villamosmérnök vagyok, AI-automatizálást építek, és a hozzá tartozó projektet is viszem. Öt eset: mi volt a feladat, mit építettem, mi lett belőle."
     />
     <link rel="canonical" href="https://ottbenjamin.hu/" />
-    <!-- Share card (Open Graph; X reads these too and only adds the card type). Title and description are the two above; the picture is public/og-rutinmunka.jpg (scripts/og-kep.mjs), its alt text the headline. -->
+    <!-- Share card (Open Graph; X reads these too and only adds the card type). Title and description are the two above; the picture is public/og-te-dontesz.jpg (scripts/og-kep.mjs), its alt text the headline. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="hu_HU" />
     <meta property="og:url" content="https://ottbenjamin.hu/" />
@@ -18,7 +18,7 @@
       property="og:description"
       content="Villamosmérnök vagyok, AI-automatizálást építek, és a hozzá tartozó projektet is viszem. Öt eset: mi volt a feladat, mit építettem, mi lett belőle."
     />
-    <meta property="og:image" content="https://ottbenjamin.hu/og-rutinmunka.jpg" />
+    <meta property="og:image" content="https://ottbenjamin.hu/og-te-dontesz.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -48,6 +48,7 @@
       }
     </script>
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/abra/abra.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -77,20 +78,23 @@
             AI-ra bízom a&nbsp;rutinmunkát,<br />
             a&nbsp;döntést&nbsp;rád.
           </h1>
-          <p class="alcim">Villamosmérnök vagyok Budapesten. <span class="egyben">AI-automatizálást</span> építek, és a projektet is én viszem.</p>
-          <div class="gombok">
-            <a class="gomb fo" data-cv href="#kapcsolat">CV-t kérek</a>
-            <a class="gomb egyben" href="#eset-01">Megnézem, mit építettem</a>
+          <div class="nyito-sor">
+            <p class="alcim">Villamosmérnök vagyok Budapesten. <span class="egyben">AI-automatizálást</span> építek, és a projektet is én viszem.</p>
+            <div class="gombok">
+              <a class="gomb fo" data-cv href="#kapcsolat">CV-t kérek</a>
+              <a class="gomb egyben" href="#eset-01">Megnézem, mit építettem</a>
+            </div>
           </div>
           <dl class="tenyek" aria-label="Röviden">
             <div><dt>projekt</dt><dd>műszaki projektmenedzser, főállásban</dd></div>
+            <div><dt>szoftver</dt><dd>Rollin kölcsönzőrendszer, full-stack, <span class="egyben">2023–2025</span></dd></div>
             <div><dt>AI</dt><dd>belső asszisztens egy energetikai cégnek</dd></div>
-            <div><dt>szoftver</dt><dd>Rollin kölcsönzőrendszer, full-stack fejlesztés, <span class="egyben">2023–2025</span></dd></div>
             <div><dt>képzés</dt><dd>BME MSc villamosmérnök, kitüntetéses</dd></div>
           </dl>
         </div>
 
-        <!-- The AI example's "Hiányos kérés, kevés készlet" case (id: hianyos) from public/ajanlatkeres/index.html; the four matching lines are shown two by two. Keep the texts and sums the same there and here. -->
+        <!-- The AI example's "Hiányos kérés, kevés készlet" case (id: hianyos) from public/ajanlatkeres/index.html; matching neighbours share a row.
+             Without a script this is the recorded state. src/gep.ts turns it into the working thing: the same checks.js as on the example page. -->
         <div class="munka" role="group" aria-label="Ajánlatkérés, amelynél a rendszer megáll">
           <div>
             <p class="lepes">A levelet az AI olvassa,</p>
@@ -101,107 +105,133 @@
               <p><mark>1. 5 db 24 V DC tápegység, 2,5 A<br />2. 6 db mágneskapcsoló, 9 A, 24 V DC tekercs</mark></p>
               <p><mark>3. 2 db mágneskapcsoló, 18 A</mark></p>
               <p><mark>4. 10 db kismegszakító, hárompólusú, C32</mark></p>
-              <p><mark>5. 60 db sorkapocs, 10 mm²</mark></p>
-              <p><mark>6. 150 db sorkapocs, 4 mm²<br />7. 4 db elosztószekrény, 12 modulos, IP65</mark></p>
+              <p><mark>5. 60 db sorkapocs, 10&nbsp;mm²</mark></p>
+              <p><mark>6. 150 db sorkapocs, 4&nbsp;mm²<br />7. 4 db elosztószekrény, 12 modulos, IP65</mark></p>
               <p class="alairas">Beszerzés</p>
             </div>
           </div>
           <div class="tetelek">
             <p class="lepes">ha valami nem stimmel, megáll,</p>
             <ul>
-              <li class="tetel rendben"><b>Tápegység, mágneskapcsoló 9&nbsp;A</b><span>2 tétel, nettó 90&nbsp;552&nbsp;Ft</span><i>Egyezik</i></li>
-              <li class="tetel all"><b>Mágneskapcsoló, 18&nbsp;A</b><i>Vissza kell kérdezni</i><span>Több termék is illik rá. Kérdés: pólusszám, tekercsfeszültség.</span></li>
-              <li class="tetel all"><b>Kismegszakító, 3P, C32</b><i>Megállt</i><span>Készleten 6 db, a többi 5 munkanap.</span></li>
-              <li class="tetel all"><b>Sorkapocs, 10 mm²</b><i>Megállt</i><span>Csak 25 db-os csomagban van. A következő mennyiség: 75.</span></li>
-              <li class="tetel rendben"><b>Sorkapocs 4 mm², elosztószekrény</b><span>2 tétel, nettó 72&nbsp;248&nbsp;Ft</span><i>Egyezik</i></li>
+              <li class="tetel rendben" data-sorok="0 1"><b>Tápegység, mágneskapcsoló 9&nbsp;A</b><span>2 tétel, nettó 90&nbsp;552&nbsp;Ft</span><i>Egyezik</i></li>
+              <li class="tetel all" data-sorok="2" data-kerdes="0"><b>Mágneskapcsoló, 18&nbsp;A</b><i>Vissza kell kérdezni</i><span>Több termék is illik rá. Kérdés: pólusszám, tekercsfeszültség.</span></li>
+              <li class="tetel all" data-sorok="3" data-kerdes="1"><b>Kismegszakító, 3P, C32</b><i>Megállt</i><span>Készleten 6 db, a többi 5 munkanap.</span></li>
+              <li class="tetel all" data-sorok="4" data-kerdes="2"><b>Sorkapocs, 10&nbsp;mm²</b><i>Megállt</i><span>Csak 25 db-os csomagban van. A következő mennyiség: 75.</span></li>
+              <li class="tetel rendben" data-sorok="5 6"><b>Sorkapocs 4&nbsp;mm², elosztószekrény</b><span>2 tétel, nettó 72&nbsp;248&nbsp;Ft</span><i>Egyezik</i></li>
             </ul>
           </div>
           <div class="jovahagyas">
             <p class="lepes">és rád bízza a döntést.</p>
-            <div class="dontes">
+            <p class="osszegzes" hidden></p>
+            <div class="dontes" tabindex="-1">
               <b>Te döntesz</b>
               <p>3 pont vár rád</p>
               <ul>
-                <li class="kerdes">Mehet a kérdés a vevőnek?<span>Mágneskapcsoló, 18 A</span></li>
-                <li class="kerdes">Mi legyen a hiányzó darabokkal?<span>Kismegszakító, 3P, C32</span></li>
-                <li class="kerdes">Mennyit ajánljunk a csomagolás miatt?<span>Sorkapocs, 10 mm²</span></li>
+                <li class="kerdes"><em>Mehet a kérdés a vevőnek?</em><span>Mágneskapcsoló, 18 A</span></li>
+                <li class="kerdes"><em>Mi legyen a hiányzó darabokkal?</em><span>Kismegszakító, 3P, C32</span></li>
+                <li class="kerdes"><em>Mennyit ajánljunk a csomagolás miatt?</em><span>Sorkapocs, 10&nbsp;mm²</span></li>
               </ul>
               <a class="gomb fo" href="/ajanlatkeres/#hianyos">Kipróbálom a példát</a>
             </div>
           </div>
-          <p class="forras">Rögzített futás, kitalált adatokkal.</p>
+          <p class="forras">Az AI futása rögzített, a cégek és az adatok kitaláltak. <span class="elo" hidden>Az ellenőrzés most, a böngésződben fut. </span><a href="/ajanlatkeres/#hianyos">Mind a hat eset</a></p>
         </div>
+        <p class="hallhato" id="gep-hir" role="status"></p>
       </section>
 
       <section class="esetek" id="esetek" aria-labelledby="esetek-cim">
-        <h2 id="esetek-cim" class="szakasz-cim">Esetek <span>feladat, döntés, eredmény</span></h2>
+        <h2 id="esetek-cim" class="szakasz-cim">Esetek <span>kipróbálható ábrákkal</span></h2>
 
         <article class="eset" id="eset-01" aria-labelledby="eset-01-cim">
-          <div class="eset-cim">
+          <header class="eset-cim">
             <h3 id="eset-01-cim">Magyarul kérdezel, az AI az üzemi adatokból válaszol</h3>
             <p class="eset-fej">megbízás a saját vállalkozásomon keresztül · 2026</p>
-            <p class="eset-bevezeto">Egy energetikai cégnél több forrásból, kézzel kellett kikeresni az üzemi adatokat. Olyan belső asszisztenst fejlesztek, amely magyar kérdésre megkeresi őket, és megmutatja, honnan valók.</p>
-          </div>
-          <dl class="sorok">
-            <div><dt>amit építettem</dt><dd>LLM-agent, amely több lépésben, csak olvasási joggal kérdezi le az adatokat. Csak olyan számot ad ki, amely az adatokban is szerepel. Egy kézzel vezetett napi és havi riportot is automatizáltam, egy kolléga képletei alapján. A projektet is én viszem: heti sprintek, backlog, döntési napló.</dd></div>
-            <div class="dontesem"><dt>döntésem</dt><dd><b>Az első változatban kézzel írt szabályok vezették az AI-t, ezeket agentre cseréltem.</b> A fejlesztési teszten az agent pontosabb, gyorsabb és olcsóbb volt.</dd></div>
-            <div class="eredmeny"><dt>eredmény</dt><dd>Az asszisztens Azure-ban fut. Az októberi változata teljesítette a záróteszt előre leírt küszöbét, most a próbaüzem és a riport végső átvétele következik.</dd></div>
-            <div><dt>eszközök</dt><dd>Python, FastAPI, Next.js, PostgreSQL, Docker, Azure</dd></div>
+          </header>
+          <p class="eset-bevezeto">Egy energetikai cégnél több forrásból, kézzel kellett kikeresni az üzemi adatokat. Olyan belső asszisztenst fejlesztek, amely magyar kérdésre megkeresi őket, és megmutatja, honnan valók.</p>
+          <figure class="abra nyilt" id="abra-forras" aria-labelledby="abra-forras-cim">
+            <figcaption><b id="abra-forras-cim">Írd át a számot a válaszban</b><span>A szám csak akkor mehet ki, ha az adatokban annál a napnál szerepel. Ez az elv kicsiben, kitalált adatokkal.</span></figcaption>
+            <div class="szinpad"></div>
+          </figure>
+          <dl class="sorok harom">
+            <div><dt>amit építettem</dt><dd>LLM-agent, amely több lépésben, csak olvasási joggal kérdezi le az adatokat. Egy kézzel vezetett napi és havi riportot is automatizáltam, egy kolléga képletei alapján. A projektet is én viszem: heti sprintek, backlog, a döntési naplóban több mint 40 rögzített döntés.</dd></div>
+            <div><dt>döntésem</dt><dd><b>Az első változatban kézzel írt szabályok vezették az AI-t, ezeket agentre cseréltem.</b> A fejlesztési teszten az agent pontosabb, gyorsabb és olcsóbb volt.</dd></div>
+            <div><dt>eredmény</dt><dd>Az első működő változat három hét alatt készült el, az asszisztens ma Azure-ban fut. Az októberi változata teljesítette a záróteszt előre leírt küszöbét, most a próbaüzem és a riport végső átvétele következik.</dd></div>
           </dl>
+          <p class="eszkozok">Python, FastAPI, Next.js, PostgreSQL, Docker, Azure</p>
         </article>
 
         <article class="eset" id="eset-02" aria-labelledby="eset-02-cim">
-          <div class="eset-cim">
+          <header class="eset-cim">
             <h3 id="eset-02-cim">Ajánlatkérésből ellenőrzött ajánlat</h3>
             <p class="eset-fej">saját projekt · 2026</p>
-            <p class="eset-bevezeto">A rendszer egy kitalált villamossági nagykereskedőhöz érkező levelekből készít ajánlattervezetet. Ha valami nem egyértelmű, megáll, és szól. A választ mindig ember hagyja jóvá. <a class="egyben" href="/ajanlatkeres/">Megnézem a példát</a></p>
+          </header>
+          <p class="eset-bevezeto">A rendszer egy kitalált villamossági nagykereskedőhöz érkező levelekből készít ajánlattervezetet, ahogy a fenti példában. Az első mérésen a négy küszöbből egyet sem teljesített, ezért javítást kértem. A másodikon mind a négyet, olyan leveleken, amelyeket a fejlesztő agent addig nem látott. Húsz levél éles használatra még nem bizonyíték. <a class="egyben" href="/ajanlatkeres/#meres">A teljes mérés</a></p>
+          <figure class="abra" id="abra-meres" aria-labelledby="abra-meres-cim">
+            <figcaption><b id="abra-meres-cim">Négy küszöb a javítás előtt és után</b><span><em>Egy pont egy tétel vagy egy levél, egy futásban. A karika a hiba. </em>Mérésenként 20 levél, mindegyik háromszor.</span></figcaption>
+            <div class="szinpad"></div>
+          </figure>
+          <div class="ketto">
+            <p>Egyetlen hosszú AI-utasítás elsőre teljesítette a küszöböket. A másodikon ugyanolyan pontos volt, mint az én rendszerem, 15,4 helyett 4,7 másodperc alatt végzett, és sűrűn érkező leveleknél olcsóbb is. Az enyém annyival ad többet, hogy az árat és a készletet mindig program ellenőrzi.</p>
+            <p>Én választottam a feladatot, és én hagytam jóvá a 14 ellenőrzési szabályt és a négy küszöböt. A küszöbök az első mérés előtt készültek, azóta nem változtak. A kódot, a szabályokat és a leveleket AI-eszközök írták.</p>
           </div>
-          <dl class="sorok">
-            <div><dt>amit csináltam</dt><dd>Én választottam a feladatot, és én hagytam jóvá a 14 ellenőrzési szabályt és az elfogadási küszöböket. A kódot, a szabályokat és a leveleket AI-eszközök írták.</dd></div>
-            <div class="dontesem"><dt>döntésem</dt><dd><b>A rossz első mérés után javítást és új leveleken új mérést kértem.</b> Az első változat egyik küszöböt sem teljesítette. Az új leveleket a fejlesztő agent előre nem látta.</dd></div>
-            <div class="eredmeny"><dt>eredmény</dt><dd>A javított változat 20 új levélen mind a négy előre leírt küszöböt teljesítette. Egyetlen hosszú AI-utasítás ugyanilyen pontos volt. Ez a rendszer viszont az árat és a készletet mindig programmal ellenőrzi. Húsz levél éles használatra még nem bizonyíték.</dd></div>
-            <div><dt>eszközök</dt><dd>Python, Claude API, MCP, Docker, GitHub Actions</dd></div>
-          </dl>
+          <p class="eszkozok">Python, Claude API, MCP, Docker, GitHub Actions</p>
         </article>
 
         <article class="eset" id="eset-03" aria-labelledby="eset-03-cim">
-          <div class="eset-cim">
+          <header class="eset-cim">
             <h3 id="eset-03-cim">Kölcsönzőrendszer, a&nbsp;zártól a webes felületig</h3>
             <p class="eset-fej">Rollin · 2023–2025</p>
-            <p class="eset-bevezeto">A Rollin szállodáknak ad állomásos <span class="egyben">e-roller-</span> és <span class="egyben">e-bike-kölcsönzőt.</span> Először az állomások vezérlőprogramját írtam meg, később háromfős csapatban fejlesztettük tovább a működő rendszert.</p>
+          </header>
+          <p class="eset-bevezeto">A Rollin szállodáknak ad állomásos <span class="egyben">e-roller-</span> és <span class="egyben">e-bike-kölcsönzőt.</span> Először az állomások vezérlőprogramját írtam meg, később háromfős csapatban fejlesztettük tovább a működő rendszert.</p>
+          <figure class="abra kek sav" id="abra-allomas" aria-labelledby="abra-allomas-cim">
+            <figcaption><b id="abra-allomas-cim">Érints kártyát az egyik helyhez</b><span>Egyszerűsített modell, kitalált üzenetekkel. A jelalakot és az ellenőrző összeget (CRC) a böngésző számolja ki.</span></figcaption>
+            <div class="szinpad"></div>
+          </figure>
+          <div class="ketto">
+            <p>A vezérlő Raspberry Pi-n fut. RS485-ön kezeli a zárakat, a LED-eket és az RFID-olvasókat, a felhőnek Azure Queue-n küld eseményeket.</p>
+            <p>Később hárman fejlesztettük a backendet, a React felületet, a foglalást és a nyomkövetést. A fejlesztéseink bekerültek a működő rendszerbe. Eseti megrendelésre ma is dolgozom rajta.</p>
           </div>
-          <dl class="sorok">
-            <div><dt>amit építettem</dt><dd>Vezérlőprogram Raspberry Pi-re: RS485-ön kezeli a zárakat, a LED-eket és az RFID-olvasókat, a felhőnek Azure Queue-n küld eseményeket. Később hárman fejlesztettük a backendet, a React felületet, a foglalást és a nyomkövetést.</dd></div>
-            <div class="eredmeny"><dt>eredmény</dt><dd>A fejlesztéseink bekerültek a működő rendszerbe. Eseti megrendelésre ma is dolgozom rajta.</dd></div>
-            <div><dt>eszközök</dt><dd>C#, SQL Server, React, Ant Design, Azure, Raspberry Pi</dd></div>
-          </dl>
+          <p class="eszkozok">C#, SQL Server, React, Ant Design, Azure, Raspberry Pi</p>
         </article>
 
         <article class="eset" id="eset-04" aria-labelledby="eset-04-cim">
-          <div class="eset-cim">
+          <header class="eset-cim">
             <h3 id="eset-04-cim">AI-agentek irányítása: én specifikálok, ők fejlesztenek</h3>
             <p class="eset-fej">saját projekt · 2026</p>
-            <p class="eset-bevezeto">A Rendben nevű háztartási webalkalmazást és ezt az oldalt is AI-agentek készítik. Én vagyok a termékgazda: én írom a specifikációt, és én döntök.</p>
+          </header>
+          <p class="eset-bevezeto">A Rendben nevű háztartási webalkalmazást és ezt az oldalt is AI-agentek készítik. Én vagyok a termékgazda: én írom a specifikációt, és én döntök.</p>
+          <p class="nagy">A Rendben projektben semmi nem kerül élesbe a&nbsp;jóváhagyásom nélkül. A&nbsp;hibáért én felelek, ezért az utolsó szó az&nbsp;enyém.</p>
+          <ol class="szerepek" aria-label="Ki mit csinál">
+            <li><b>tervezés</b><span>agent</span></li>
+            <li><b>fejlesztés</b><span>agent</span></li>
+            <li><b>tesztelés</b><span>agent</span></li>
+            <li><b>biztonsági átnézés</b><span>agent</span></li>
+            <li><b>design</b><span>agent</span></li>
+            <li><b>jóváhagyás</b><span>én</span></li>
+          </ol>
+          <div class="ketto">
+            <p>A Rendbent egyelőre senki nem használja. Eddig mintegy 160 beolvasztott módosításból (pull requestből) épült.</p>
+            <p>Ennek az oldalnak az első arculata már működött, de nem tetszett. Újat kértem, a csere 1741 sort törölt.</p>
           </div>
-          <dl class="sorok">
-            <div><dt>amit csinálok</dt><dd>Szerepekre bontom a munkát. A Rendben projektben a tervezés, a fejlesztés, a tesztelés, a biztonsági átnézés és a design külön-külön agent dolga.</dd></div>
-            <div class="dontesem"><dt>döntésem</dt><dd><b>A Rendben projektben semmi nem kerül élesbe a jóváhagyásom nélkül.</b> Az agent gyorsan dolgozik, de a hibáért én felelek, ezért az utolsó szó az enyém.</dd></div>
-            <div class="eredmeny"><dt>eredmény</dt><dd>A Rendben eddig mintegy 160 beolvasztott módosításból (pull requestből) épült. Ennek az oldalnak a teljes története a <a href="https://github.com/Obmore/benjamin_career">GitHub-repóban</a> látható.</dd></div>
-            <div><dt>eszközök</dt><dd>Claude Code, GitHub Actions, Playwright, Expo, Cloudflare</dd></div>
-          </dl>
+          <p class="eszkozok">Claude Code, GitHub Actions, Playwright, Expo, Cloudflare</p>
         </article>
 
         <article class="eset" id="eset-05" aria-labelledby="eset-05-cim">
-          <div class="eset-cim">
+          <header class="eset-cim">
             <h3 id="eset-05-cim">Kvantumtitkosítás a laborban: vezérlés és zajmérés</h3>
             <p class="eset-fej">BME · szakdolgozat, majd kutatás az Ericsson és a Sigma Technology partnerségével · 2022–2025</p>
-            <p class="eset-bevezeto">Vezérlőfelületet írtam egy kvantumkulcs-szétosztó (QKD) rendszerhez, így a két gépét egy helyről, egyszerre lehet vezérelni. Később azt mértem, mennyi zajt visel el egy ilyen rendszer.</p>
+          </header>
+          <p class="eset-bevezeto">Vezérlőfelületet írtam egy kvantumkulcs-szétosztó (QKD) rendszerhez, így a két gépét egy helyről, egyszerre lehet vezérelni. Később azt mértem, mennyi zajt visel el egy ilyen rendszer.</p>
+          <figure class="abra kek" id="abra-kulcs" aria-labelledby="abra-kulcs-cim">
+            <figcaption><b id="abra-kulcs-cim">Mennyi zajt visel el egy kvantumkulcs?</b><span>A BB84 nevű alapeljárás tankönyvi szimulációja, nem a labor mérése. A 11%-os határ egyirányú hibajavításra és végtelen hosszú kulcsra szól.</span></figcaption>
+            <div class="szinpad"></div>
+          </figure>
+          <div class="ketto">
+            <p>A hangolás után a hibaarány elég alacsony lett a kulcsképzéshez. A zajmérésekből csatornakiosztási javaslat készült.</p>
+            <p>Egy kimért, állandó feszültséget a kódban rögzítettem, nem a felületen. Így ezt az értéket senki nem állíthatja el véletlenül egy fontos mérés előtt.</p>
+            <p>Harmadik szerzője vagyok a SoftCOM 2025 konferencián bemutatott cikknek: <a href="https://2025.softcom.fesb.unist.hr/wp-content/uploads/2025/09/FINAL_PROGRAM_2025.pdf#page=6" lang="en">Investigation of Nonlinear Effects on a Quantum Key Distribution System in DWDM Scenarios</a> (a program 6. oldalán).</p>
           </div>
-          <dl class="sorok">
-            <div class="dontesem"><dt>döntésem</dt><dd><b>Egy kimért, állandó feszültséget a kódban rögzítettem, nem a felületen.</b> Így ezt az értéket senki nem állíthatja el véletlenül egy fontos mérés előtt.</dd></div>
-            <div class="eredmeny"><dt>eredmény</dt><dd>A hangolás után a hibaarány elég alacsony lett a kulcsképzéshez. A zajmérésekből csatornakiosztási javaslat készült, és társszerzője vagyok <a class="egyben" href="https://2025.softcom.fesb.unist.hr/wp-content/uploads/2025/09/FINAL_PROGRAM_2025.pdf">egy cikknek</a>, amelyet a SoftCOM 2025 konferencián mutattak be.</dd></div>
-            <div><dt>eszközök</dt><dd>Python, XML-RPC, Spectrum-kártyák, OptiSystem, VPIphotonics</dd></div>
-          </dl>
+          <p class="eszkozok">Python, XML-RPC, Spectrum-kártyák, OptiSystem, VPIphotonics</p>
         </article>
       </section>
 

@@ -20,6 +20,8 @@ const LASSU_MS = 45
 export interface Nyito {
   /** Re-reads whether the picture may move (reduced motion, the visitor's switch). */
   allit(): void
+  /** The checks or the decision changed: the lines are laid out again. A place (page px from the opening's corner) sends a ring through the dust. */
+  valtozas(hullam?: { x: number; y: number }): void
   /** False once this machine has turned out to keep the still picture. */
   kepes(): boolean
 }
@@ -113,5 +115,9 @@ export function nyitoIndit(nyito: HTMLElement, mozoghat: () => boolean, valtozot
     const o = nyito.getBoundingClientRect()
     Object.assign(eger, { x: m.clientX - o.left, y: m.clientY - o.top, cel: 1 })
   })
-  return { allit, kepes: () => gl !== null }
+  const valtozas = (h?: { x: number; y: number }): void => {
+    if (h) gl?.hullam(h.x, h.y, ido)
+    frissit(true)
+  }
+  return { allit, valtozas, kepes: () => gl !== null }
 }

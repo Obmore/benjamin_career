@@ -59,16 +59,19 @@ test('without a fast GPU the opening keeps its still picture, dust and data line
   expect(pontok).toBeGreaterThan(300)
   // Above the letter there is only dust.
   expect(await porFeny(page, 'canvas.racs')).toBeGreaterThan(300)
-  await expect(page.locator('button.mozgas')).toBeDisabled()
-  await expect(page.locator('button.mozgas')).toHaveText('Mozgás: ki')
+  // The cases' pictures can still move, so the switch stays.
+  await expect(page.locator('button.mozgas')).toBeEnabled()
 })
 
-test('the example on the opening is the example page\'s incomplete request, word for word', async ({ page }) => {
-  await page.goto('/ajanlatkeres/')
-  const { eset, t } = await page.evaluate(() => {
+test('the example on the opening is the example page\'s incomplete request, word for word', async ({ page: elo, browser }) => {
+  await elo.goto('/ajanlatkeres/')
+  const { eset, t } = await elo.evaluate(() => {
     const { cases, t } = JSON.parse(document.getElementById('data')!.textContent!)
     return { eset: cases.find((c: { id: string }) => c.id === 'hianyos'), t }
   })
+  // Without a script the page shows the recorded state; what the visitor can do with it is in abrak.spec.ts.
+  const ctx = await browser.newContext({ javaScriptEnabled: false })
+  const page = await ctx.newPage()
   await page.goto('/')
   const sima = (s: string): string => s.replace(/\s+/g, ' ').trim()
   expect(sima(await page.locator('.level').innerText())).toContain(sima(eset.letter.body))
@@ -106,11 +109,13 @@ test('the example on the opening is the example page\'s incomplete request, word
   }
   await expect(kerdesek).toHaveCount(megallt)
   await expect(page.locator('.dontes p')).toHaveText(`${megallt} pont vár rád`)
-  // The key opens this same case on the example page.
-  await page.getByRole('link', { name: 'Kipróbálom a példát' }).click()
-  await expect(page).toHaveURL(/\/ajanlatkeres\/#hianyos$/)
-  await expect(page.getByText(eset.title).first()).toBeVisible()
-  await expect(page.getByText(eset.lines[2].findings[0].text).first()).toBeVisible()
+  await ctx.close()
+  // The link opens this same case on the example page.
+  await elo.goto('/')
+  await elo.getByRole('link', { name: 'Mind a hat eset' }).click()
+  await expect(elo).toHaveURL(/\/ajanlatkeres\/#hianyos$/)
+  await expect(elo.getByText(eset.title).first()).toBeVisible()
+  await expect(elo.getByText(eset.lines[2].findings[0].text).first()).toBeVisible()
 })
 
 test('nothing sticks out sideways at any width, not even clipped by the opening', async ({ page, isMobile }) => {
@@ -122,7 +127,7 @@ test('nothing sticks out sideways at any width, not even clipped by the opening'
       const w = document.documentElement.clientWidth
       const tul = [...document.querySelectorAll('body *')].filter((e) => {
         const r = e.getBoundingClientRect()
-        return r.width > 0 && r.height > 0 && (r.right > w + 0.5 || (r.left < -0.5 && !e.matches('.ugras')))
+        return r.width > 0 && r.height > 0 && !e.closest('.hallhato, .sin') && (r.right > w + 0.5 || (r.left < -0.5 && !e.matches('.ugras')))
       })
       return [document.documentElement.scrollWidth - w, ...tul.map((e) => e.className || e.tagName)]
     })
@@ -143,7 +148,7 @@ test('the dust keeps clear of the texts', async ({ page }) => {
     const c = document.querySelector<HTMLCanvasElement>('canvas.racs')!
     const o = c.getBoundingClientRect()
     const k = c.width / o.width
-    return [...document.querySelectorAll('.nyito h1, .alcim, .nyito-szoveg .gombok, .tenyek, .lepes')].map((e) => {
+    return [...document.querySelectorAll('.nyito h1, .alcim, .nyito-szoveg .gombok, .lepes')].map((e) => {
       const r = e.getBoundingClientRect()
       const d = c.getContext('2d')!.getImageData((r.left - o.left) * k, (r.top - o.top) * k, r.width * k, r.height * k).data
       let m = 0
@@ -151,7 +156,7 @@ test('the dust keeps clear of the texts', async ({ page }) => {
       return m
     })
   })
-  expect(feny).toHaveLength(7)
+  expect(feny).toHaveLength(6)
   for (const m of feny) expect(m).toBeLessThan(130)
 })
 

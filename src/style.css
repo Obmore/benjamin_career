@@ -1,5 +1,6 @@
 @import '@fontsource-variable/geologica/wght.css';
 
+
 /* Tokens: cobalt for the opening, the header and the contact, white sheets for everything to read. One accent, no second colour. */
 :root {
   --kek: #0a2fbf;
@@ -51,9 +52,9 @@ b { font-weight: 500; }
 /* Keys: one white box for the main step, everything else is a word on the same dots as the data lines */
 .gomb, .menu-gomb, .mozgas {
   display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit;
-  font: 500 16px/1.2 var(--betu); white-space: nowrap; text-decoration: underline dotted 2px; text-underline-offset: 9px; cursor: pointer;
+  font: 500 16px/1.2 var(--betu); white-space: nowrap; text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 9px; cursor: pointer;
 }
-:is(.gomb, .menu-gomb, .mozgas):hover { text-decoration: underline solid 2px; }
+:is(.gomb, .menu-gomb, .mozgas):hover { text-decoration-style: solid; }
 .gomb.fo { padding: 0 22px; background: var(--papir); color: var(--kek-mely); text-decoration: none; }
 .gomb.fo:hover { background: var(--jeloles); }
 .gomb[data-cv]::after { content: ''; flex: none; width: 16px; height: 16px; margin-left: 10px; background: currentColor; mask: var(--nyil); }
@@ -106,7 +107,8 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
 .dontes b { font-size: 25px; font-weight: 300; letter-spacing: -0.03em; }
 .dontes p { margin: 2px 0 14px; font-size: 15px; color: var(--kek-tinta); }
 .kerdes { padding: 12px 0; border-top: 1px solid rgb(255 255 255 / 0.25); font-weight: 400; font-size: 16px; line-height: 1.35; }
-.kerdes span { display: block; margin-top: 2px; font-weight: 300; font-size: 14px; color: var(--kek-tinta); }
+.kerdes em { font-style: normal; }
+.kerdes > span { display: block; margin-top: 2px; font-weight: 300; font-size: 14px; color: var(--kek-tinta); }
 .dontes .fo { min-height: 48px; margin-top: 16px; }
 .forras { grid-column: 1 / -1; margin-top: 22px; font-size: 14px; color: var(--kek-tinta); }
 
@@ -126,9 +128,6 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
 .sorok { align-self: start; border-top: 2px solid var(--kek); }
 .sorok div { display: grid; grid-template-columns: 150px minmax(0, 1fr); padding: 16px 0; border-bottom: 1px solid var(--vonal); }
 .sorok dt { font-weight: 500; color: var(--kek); }
-.sorok .eredmeny dd { font-size: 21px; line-height: 1.42; letter-spacing: -0.015em; }
-/* The row with my own decision */
-.sorok .dontesem { background: var(--halvany-kek); box-shadow: -20px 0 var(--halvany-kek), 20px 0 var(--halvany-kek); }
 
 /* Timeline: the opening's dotted line, upright */
 .idovonal { position: relative; }
@@ -227,13 +226,11 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   .szakasz-cim span { display: block; margin: 10px 0 0; white-space: normal; }
   .eset + .eset { margin-top: 64px; }
   .sorok div { grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
-  .sorok .eredmeny dd { font-size: 19px; }
-  .sorok .dontesem { box-shadow: -14px 0 var(--halvany-kek), 14px 0 var(--halvany-kek); }
   .idovonal::before { left: 5px; }
   .idovonal li { grid-template-columns: 1fr; padding: 13px 0 13px 32px; }
   .idovonal li::before { left: 0; top: 18px; }
   .idovonal b:last-child, .idovonal li span { grid-column: auto; }
-  .lepesek { grid-template-columns: 1fr; gap: 32px; }
+  .lepesek { grid-template-columns: 1fr; gap: 20px; }
   .kapcsolat { margin-top: 80px; padding-top: 64px; padding-bottom: 56px; }
   .kapcsolat p { font-size: 19px; }
   .mozgas { margin-left: 0; }
@@ -248,6 +245,8 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   .gomb[data-cv]::after { forced-color-adjust: none; background: LinkText; }
   /* The browser gives a <mark> its own black text, which a dark theme swallows. */
   mark { forced-color-adjust: none; color: CanvasText; text-decoration-color: CanvasText; }
+  /* The pictures are drawn in two colours that belong together: they keep both, ground and line. */
+  .abra { forced-color-adjust: none; }
 }
 
 /* On paper there is no blue ground, so the white texts turn dark; what can only be pressed stays off the sheet. */
@@ -255,6 +254,8 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   :root { --szel: 0px; --arnyek: 0 0 0 1px var(--vonal); }
   body { font-size: 11pt; }
   .ugras, .menu, .menu-gomb, .fej-gomb, .mozgas, .nyito > canvas, .nyito-szoveg .gombok { display: none; }
+  /* The working pictures need a screen; the cases say the same in words. */
+  .abra, .kezelo, .dontes button { display: none; }
   .fej { position: static; height: auto; padding-bottom: 12px; }
   .fej, .nyito, .kapcsolat, .lab, .dontes, .tetel.rendben { background: none; color: var(--tinta); }
   .nev small, .alcim, .tenyek dt, .lab, .dontes p, .kerdes span, .forras, .tetel.rendben :is(span, i) { color: var(--halvany); }

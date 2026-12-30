@@ -11,6 +11,7 @@ uniform vec2 u_ut[${UT_PONT}];
 uniform vec4 u_tiltott[${TILTOTT_MAX}];
 uniform vec2 u_meret;   // the canvas in CSS px
 uniform vec3 u_eger;    // the pointer in CSS px and its strength 0..1
+uniform vec3 u_hullam;  // a decision sends one ring through the dust: its centre and its age in seconds (negative: none)
 uniform float u_ido, u_dpr, u_vastag;
 uniform bool u_adat;
 out float v_ero;
@@ -29,6 +30,13 @@ void main() {
     p = mix(u_ut[k], u_ut[k + 1], s - float(k)) + vec2(a.y * co - a.z * si, a.y * si + a.z * co) * w * vec2(1.25, 0.62);
     vec2 d = p - u_eger.xy;
     p += normalize(d + 1e-3) * 26.0 * u_eger.z * exp(-dot(d, d) / 9000.0);
+    if (u_hullam.z >= 0.0) {
+      vec2 h = p - u_hullam.xy;
+      float r = u_hullam.z * 620.0;
+      float gyuru = exp(-pow((length(h) - r) / 58.0, 2.0)) * exp(-r / 1100.0);
+      p += normalize(h + 1e-3) * 44.0 * gyuru;
+      ero = min(1.0, ero + 0.6 * gyuru);
+    }
     ero *= smoothstep(0.0, 0.02, t) * (1.0 - smoothstep(0.985, 1.0, t)) * smoothstep(0.0, 40.0, p.y);
     for (int i = 0; i < ${TILTOTT_MAX}; i++) {
       vec4 r = u_tiltott[i];
@@ -55,6 +63,8 @@ export interface Folyam {
   /** New sizes or places: everything is uploaded again. */
   meret(e: Elrendezes, dpr: number): void
   rajz(ido: number, eger: readonly [number, number, number]): void
+  /** One ring through the dust from this place, starting at `ido`. */
+  hullam(x: number, y: number, ido: number): void
   /** Half the dust, for a device that cannot keep up. */
   felez(): void
 }
@@ -85,7 +95,7 @@ export function folyamKeszit(vaszon: HTMLCanvasElement, lassuIs: boolean): Folya
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   const u = (nev: string): WebGLUniformLocation | null => gl.getUniformLocation(prog, nev)
-  const hely = { ido: u('u_ido'), eger: u('u_eger'), adat: u('u_adat'), ut: u('u_ut'), tiltott: u('u_tiltott'), meret: u('u_meret'), dpr: u('u_dpr'), vastag: u('u_vastag') }
+  const hely = { ido: u('u_ido'), eger: u('u_eger'), hullam: u('u_hullam'), adat: u('u_adat'), ut: u('u_ut'), tiltott: u('u_tiltott'), meret: u('u_meret'), dpr: u('u_dpr'), vastag: u('u_vastag') }
 
   const reteg = (): { vao: WebGLVertexArrayObject; tar: WebGLBuffer; db: number } => {
     const vao = gl.createVertexArray()
@@ -107,6 +117,7 @@ export function folyamKeszit(vaszon: HTMLCanvasElement, lassuIs: boolean): Folya
   }
   let resz = 1
   let porMost = 0
+  let gyuru: readonly [number, number, number] | null = null
 
   return {
     meret(e, dpr) {
@@ -129,12 +140,17 @@ export function folyamKeszit(vaszon: HTMLCanvasElement, lassuIs: boolean): Folya
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.uniform1f(hely.ido, ido)
+      const kor = gyuru ? ido - gyuru[2] : -1
+      gl.uniform3f(hely.hullam, gyuru?.[0] ?? 0, gyuru?.[1] ?? 0, kor < 4 ? kor : -1)
       gl.uniform3f(hely.eger, ...(eger as [number, number, number]))
       for (const [r, a, db] of [[por, 0, Math.round(por.db * resz)], [adat, 1, adat.db]] as const) {
         gl.uniform1i(hely.adat, a)
         gl.bindVertexArray(r.vao)
         gl.drawArrays(gl.POINTS, 0, db)
       }
+    },
+    hullam(x, y, ido) {
+      gyuru = [x, y, ido]
     },
     felez() {
       resz /= 2

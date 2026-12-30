@@ -1,4 +1,4 @@
-// Share-card picture (Open Graph / Twitter): serves dist/ and shoots the opening into public/og-rutinmunka.jpg, 1200 x 630.
+// Share-card picture (Open Graph / Twitter): serves dist/ and shoots the opening into public/og-te-dontesz.jpg, 1200 x 630.
 // It is the page's own opening, not a separate design: the still picture (reduced motion), the name, the headline and the example.
 // Only the navigation, the sub-line, the keys and facts above the example and the source line are hidden; no text is added.
 // Usage: npm run build && node scripts/og-kep.mjs [outFile]   (cloud: CHROMIUM=/opt/pw-browsers/chromium)
@@ -6,7 +6,7 @@
 import { preview } from 'vite'
 import { chromium } from '@playwright/test'
 
-const out = process.argv[2] ?? 'public/og-rutinmunka.jpg'
+const out = process.argv[2] ?? 'public/og-te-dontesz.jpg'
 const server = await preview({ preview: { port: 4323, strictPort: true }, logLevel: 'silent' })
 const url = 'http://localhost:4323/'
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {})
@@ -18,7 +18,8 @@ const CSS = `
   .nyito-szoveg .gombok { visibility: hidden; height: 60px }
   .munka { padding-top: 44px !important }
   .nyito { min-height: 700px }
-  h1 { font-size: 84px !important }
+  .nyito h1 { font-size: 84px !important; white-space: normal }
+  .nyito h1 br { display: inline !important }
 `
 await p.route(url, async (route) => {
   const r = await route.fetch()
