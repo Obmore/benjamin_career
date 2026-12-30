@@ -17,6 +17,7 @@ the browser after every change, and the reply is put together from the decisions
 | [`src/abra/`](src/abra) | The cases' pictures: a number and its source, a measurement in dots, an RS485 bus with a true CRC, a BB84 simulation. |
 | [`src/elrendezes.ts`](src/elrendezes.ts) | Measures the paths of the dust and the data lines from the page itself, so the picture fits every screen width. |
 | [`src/folyam-gl.ts`](src/folyam-gl.ts), [`src/allokep.ts`](src/allokep.ts) | The moving picture (WebGL2, no library) and the same picture as one still frame (2D canvas). |
+| [`src/mozgas.ts`](src/mozgas.ts) | The one place that decides whether anything may move: the system's setting and the visitor's own switch. |
 | [`meres/worker.ts`](meres/worker.ts) | A visit counter that stores daily sums only: no cookie, no identifier, no IP address. |
 | [`e2e/`](e2e) | What the page promises, as tests: layout from 320 to 1920 px, keyboard, reduced motion, no script, print, search and share tags. |
 

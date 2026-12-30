@@ -76,7 +76,7 @@ export function nyitoIndit(nyito: HTMLElement, mozoghat: () => boolean, valtozot
   }
 
   /** Starts, stops or redraws; `meret` when sizes or places changed. */
-  function frissit(meret: boolean): void {
+  function frissit(meret: boolean, dontes = false): void {
     const mozog = mozoghat() && gl !== null
     if (mozog && gl === undefined) {
       gl = folyamKeszit(vaszon!, proba)
@@ -88,7 +88,7 @@ export function nyitoIndit(nyito: HTMLElement, mozoghat: () => boolean, valtozot
     if (meret) e = elrendezes(nyito)
     if (e && (meret || valt)) {
       allokep(racs!, e, dpr(), !mozog)
-      if (mozog) gl?.meret(e, dpr())
+      if (mozog) gl?.meret(e, dpr(), dontes && !valt)
     }
     const fut = mozog && e !== null && latszik && !document.hidden
     // New sizes clear the canvas after this frame was drawn: draw it again, or the dust blinks while the window is resized.
@@ -106,8 +106,8 @@ export function nyitoIndit(nyito: HTMLElement, mozoghat: () => boolean, valtozot
     latszik = b[b.length - 1].isIntersecting
     allit()
   }).observe(nyito)
-  // The first call comes at once; later ones when the layout or the web font changes the opening's boxes.
-  new ResizeObserver(() => frissit(true)).observe(nyito)
+  // The places are measured with the page's own font: drawing before it arrives would be drawing twice. Later calls come when the layout changes.
+  new ResizeObserver(() => { if (e || document.fonts.status === 'loaded') frissit(true) }).observe(nyito)
   void document.fonts.ready.then(() => frissit(true))
   document.addEventListener('visibilitychange', allit)
   nyito.addEventListener('pointermove', (m) => {
@@ -117,7 +117,7 @@ export function nyitoIndit(nyito: HTMLElement, mozoghat: () => boolean, valtozot
   })
   const valtozas = (h?: { x: number; y: number }): void => {
     if (h) gl?.hullam(h.x, h.y, ido)
-    frissit(true)
+    frissit(true, true)
   }
   return { allit, valtozas, kepes: () => gl !== null }
 }

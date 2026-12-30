@@ -12,7 +12,7 @@ uniform vec4 u_tiltott[${TILTOTT_MAX}];
 uniform vec2 u_meret;   // the canvas in CSS px
 uniform vec3 u_eger;    // the pointer in CSS px and its strength 0..1
 uniform vec3 u_hullam;  // a decision sends one ring through the dust: its centre and its age in seconds (negative: none)
-uniform float u_ido, u_dpr, u_vastag;
+uniform float u_ido, u_dpr, u_vastag, u_fatyol;
 uniform bool u_adat;
 out float v_ero;
 out float v_sugar;
@@ -46,7 +46,7 @@ void main() {
   gl_Position = vec4(p.x / u_meret.x * 2.0 - 1.0, 1.0 - p.y / u_meret.y * 2.0, 0.0, 1.0);
   v_sugar = b.x * u_dpr;
   gl_PointSize = 2.0 * v_sugar + 1.0;
-  v_ero = ero;
+  v_ero = ero * u_fatyol;
 }`
 
 const FS = `#version 300 es
@@ -60,14 +60,17 @@ void main() {
 }`
 
 export interface Folyam {
-  /** New sizes or places: everything is uploaded again. */
-  meret(e: Elrendezes, dpr: number): void
+  /** New sizes or places. `attunik`: a decision moved the lines, so the old ones fade into the new ones. */
+  meret(e: Elrendezes, dpr: number, attunik: boolean): void
   rajz(ido: number, eger: readonly [number, number, number]): void
   /** One ring through the dust from this place, starting at `ido`. */
   hullam(x: number, y: number, ido: number): void
   /** Half the dust, for a device that cannot keep up. */
   felez(): void
 }
+
+/** How long the lines take to change after a decision (seconds). */
+const ATTUNES = 0.4
 
 /** Drawing on the processor instead of a graphics card. Browsers do not always count this as a performance caveat, so the name is checked too. */
 const SZOFTVERES = /swiftshader|llvmpipe|softpipe|basic render|warp/i
@@ -93,9 +96,8 @@ export function folyamKeszit(vaszon: HTMLCanvasElement, lassuIs: boolean): Folya
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null
   gl.useProgram(prog)
   gl.enable(gl.BLEND)
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   const u = (nev: string): WebGLUniformLocation | null => gl.getUniformLocation(prog, nev)
-  const hely = { ido: u('u_ido'), eger: u('u_eger'), hullam: u('u_hullam'), adat: u('u_adat'), ut: u('u_ut'), tiltott: u('u_tiltott'), meret: u('u_meret'), dpr: u('u_dpr'), vastag: u('u_vastag') }
+  const hely = { ido: u('u_ido'), eger: u('u_eger'), hullam: u('u_hullam'), adat: u('u_adat'), ut: u('u_ut'), tiltott: u('u_tiltott'), meret: u('u_meret'), dpr: u('u_dpr'), vastag: u('u_vastag'), fatyol: u('u_fatyol') }
 
   const reteg = (): { vao: WebGLVertexArrayObject; tar: WebGLBuffer; db: number } => {
     const vao = gl.createVertexArray()
@@ -109,7 +111,9 @@ export function folyamKeszit(vaszon: HTMLCanvasElement, lassuIs: boolean): Folya
     return { vao, tar, db: 0 }
   }
   const por = reteg()
-  const adat = reteg()
+  let adat = reteg()
+  /** The lines before the last decision, while they fade. */
+  let regi = reteg()
   const tolt = (r: typeof por, adatok: Float32Array): void => {
     gl.bindBuffer(gl.ARRAY_BUFFER, r.tar)
     gl.bufferData(gl.ARRAY_BUFFER, adatok, gl.STATIC_DRAW)
@@ -117,12 +121,16 @@ export function folyamKeszit(vaszon: HTMLCanvasElement, lassuIs: boolean): Folya
   }
   let resz = 1
   let porMost = 0
+  /** Whether a fade was asked for, and when it started (undefined: at the next frame). */
+  let attunes = false
+  let kezdet: number | undefined
   let gyuru: readonly [number, number, number] | null = null
 
   return {
-    meret(e, dpr) {
-      vaszon.width = Math.round(e.w * dpr)
-      vaszon.height = Math.round(e.h * dpr)
+    meret(e, dpr, attunik) {
+      const [sz, m] = [Math.round(e.w * dpr), Math.round(e.h * dpr)]
+      // Setting the size, even to the same number, throws the whole picture away.
+      if (vaszon.width !== sz || vaszon.height !== m) Object.assign(vaszon, { width: sz, height: m })
       gl.viewport(0, 0, vaszon.width, vaszon.height)
       gl.uniform2f(hely.meret, e.w, e.h)
       gl.uniform1f(hely.dpr, dpr)
@@ -134,6 +142,11 @@ export function folyamKeszit(vaszon: HTMLCanvasElement, lassuIs: boolean): Folya
         porMost = porDb(e)
         tolt(por, porSzemek(porMost))
       }
+      if (attunik) {
+        ;[adat, regi] = [regi, adat]
+        kezdet = undefined
+      }
+      attunes = attunik
       tolt(adat, adatPontok(e))
     },
     rajz(ido, eger) {
@@ -143,8 +156,18 @@ export function folyamKeszit(vaszon: HTMLCanvasElement, lassuIs: boolean): Folya
       const kor = gyuru ? ido - gyuru[2] : -1
       gl.uniform3f(hely.hullam, gyuru?.[0] ?? 0, gyuru?.[1] ?? 0, kor < 4 ? kor : -1)
       gl.uniform3f(hely.eger, ...(eger as [number, number, number]))
-      for (const [r, a, db] of [[por, 0, Math.round(por.db * resz)], [adat, 1, adat.db]] as const) {
+      const retegek: [typeof por, number, number, number][] = [[por, 0, Math.round(por.db * resz), 1]]
+      if (attunes) {
+        kezdet ??= ido
+        const t = Math.min(1, (ido - kezdet) / ATTUNES)
+        retegek.push([regi, 1, regi.db, 1 - t], [adat, 1, adat.db, t])
+        attunes = t < 1
+      } else retegek.push([adat, 1, adat.db, 1])
+      for (const [r, a, db, ero] of retegek) {
         gl.uniform1i(hely.adat, a)
+        gl.uniform1f(hely.fatyol, ero)
+        // The two halves of a fade add up: a line that stays keeps its full light.
+        gl.blendFunc(gl.ONE, ero < 1 ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA)
         gl.bindVertexArray(r.vao)
         gl.drawArrays(gl.POINTS, 0, db)
       }

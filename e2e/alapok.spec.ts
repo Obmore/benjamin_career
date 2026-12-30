@@ -92,6 +92,21 @@ for (const colorScheme of ['dark', 'light'] as const) {
       const g = (await page.locator('.nyito-szoveg .gomb.fo').boundingBox())!
       expect(await kontraszt(await page.screenshot({ clip: { x: g.x + g.width - 40, y: g.y + 12, width: 30, height: g.height - 24 } })), 'arrow').toBeGreaterThan(4.5)
     })
+    test('a chosen key and a chosen product take the highlight colours, the others do not', async ({ page }) => {
+      await page.goto('/')
+      /** The computed ground and ink, and what the two system colours are here. */
+      const szin = (s: string): Promise<string[]> => page.locator(s).evaluate((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e).color])
+      const kiemelt = await page.evaluate(() => {
+        const p = document.body.appendChild(document.createElement('p'))
+        p.style.cssText = 'forced-color-adjust: none; background-color: Highlight; color: HighlightText'
+        return [getComputedStyle(p).backgroundColor, getComputedStyle(p).color]
+      })
+      await page.locator('#termek').selectOption('MV-K18-24')
+      await page.locator('[data-reszben]').click()
+      await page.locator('[data-jo]').click()
+      for (const s of ['#termek', '[data-reszben]', '[data-jo]']) await expect.poll(() => szin(s), s).toEqual(kiemelt)
+      for (const s of ['[data-kerdez]', '[data-csak]', 'button.mozgas']) expect((await szin(s))[0], s).not.toBe(kiemelt[0])
+    })
   })
 }
 

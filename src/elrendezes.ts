@@ -15,6 +15,8 @@ export interface Elrendezes {
   /** The data lines, each as dots at even distances. */
   vonalak: Pont[][]
   tiltott: Doboz[]
+  /** The note under the example: the dotted ground leaves it out, or its dots read as punctuation. */
+  jegyzet: Doboz | null
   /** The top of the letter: the dotted ground starts a little above it. */
   levelTeteje: number
 }
@@ -131,5 +133,5 @@ export function elrendezes(nyito: HTMLElement): Elrendezes | null {
   }
 
   const tiltott = [...mind('h1, .alcim, .gombok, .tenyek'), ...feliratok].slice(0, TILTOTT_MAX)
-  return { w, h: o.height, keskeny, ut, vonalak, tiltott, levelTeteje: teto }
+  return { w, h: o.height, keskeny, ut, vonalak, tiltott, jegyzet: egy('.forras'), levelTeteje: teto }
 }

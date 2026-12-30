@@ -1,5 +1,14 @@
-@import '@fontsource-variable/geologica/wght.css';
-
+/* Geologica, only the two subsets Hungarian and English need. The ranges are Fontsource's own. */
+@font-face {
+  font-family: 'Geologica Variable'; font-display: swap; font-weight: 100 900;
+  src: url('@fontsource-variable/geologica/files/geologica-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Geologica Variable'; font-display: swap; font-weight: 100 900;
+  src: url('@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* Tokens: cobalt for the opening, the header and the contact, white sheets for everything to read. One accent, no second colour. */
 :root {
@@ -20,11 +29,14 @@
   --nyil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   --szel: 64px;
   --fej: 84px;
+  /* Where a link on the page stops: under the header, with some air. */
+  --folott: 108px;
   color-scheme: light;
 }
 
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 108px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--kek) var(--halvany-kek); }
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-top: var(--folott); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--kek) var(--halvany-kek); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--papir); color: var(--tinta); font: 300 17px/1.55 var(--betu); overflow-wrap: break-word; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -34,7 +46,9 @@ ul, ol { list-style: none; padding: 0; }
 b { font-weight: 500; }
 :focus-visible { outline: 3px solid var(--kek); outline-offset: 3px; }
 [tabindex='-1']:focus { outline: none; }
-.fej, .nyito, .kapcsolat, .lab { background: var(--kek); color: var(--papir); }
+.egyben { white-space: nowrap; }
+.hallhato { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fej, .nyito, .kapcsolat, .lab { background: var(--kek); color: var(--papir); --rajz: var(--papir); --alap: var(--kek); }
 :is(.fej, .nyito, .kapcsolat, .lab) :focus-visible { outline-color: var(--papir); }
 
 .ugras { position: absolute; left: 12px; top: -80px; z-index: 30; padding: 10px 16px; background: var(--papir); color: var(--kek-mely); }
@@ -44,42 +58,58 @@ b { font-weight: 500; }
 .fej { position: sticky; top: 0; z-index: 20; height: var(--fej); display: flex; align-items: center; gap: 34px; padding: 0 var(--szel); background: var(--kek-fent); font-size: 15.5px; font-weight: 400; }
 .nev { font-weight: 600; font-size: 19px; line-height: 1.3; text-decoration: none; }
 .nev small { display: block; font-weight: 300; font-size: 13.5px; color: var(--kek-tinta); }
+/* The header is always in sight: reaching its keys with Tab must not scroll the page. */
+.fej :is(a, button) { scroll-margin-top: calc(-1 * var(--folott)); }
 .menu { margin-left: auto; display: flex; gap: 34px; }
 .menu a { text-decoration: none; padding: 12px 0; }
+.menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .menu a:hover { text-decoration: underline; text-underline-offset: 8px; }
 
-
-/* Keys: one white box for the main step, everything else is a word on the same dots as the data lines */
-.gomb, .menu-gomb, .mozgas {
+/* Three kinds, and nothing else on the page looks like them: the white box is the main step, a word on dots leads somewhere, an outlined key does something right here. */
+.gomb {
   display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit;
   font: 500 16px/1.2 var(--betu); white-space: nowrap; text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 9px; cursor: pointer;
 }
-:is(.gomb, .menu-gomb, .mozgas):hover { text-decoration-style: solid; }
+.gomb:hover { text-decoration-style: solid; }
 .gomb.fo { padding: 0 22px; background: var(--papir); color: var(--kek-mely); text-decoration: none; }
 .gomb.fo:hover { background: var(--jeloles); }
 .gomb[data-cv]::after { content: ''; flex: none; width: 16px; height: 16px; margin-left: 10px; background: currentColor; mask: var(--nyil); }
-@media (prefers-reduced-motion: no-preference) {
-  .gomb.fo { transition: background-color 0.15s; }
+/* --rajz is the ink of the sheet the key stands on, --alap its ground: a key that is on swaps the two. */
+.nyomo {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 13px; border: 1.5px solid var(--rajz, currentColor); border-radius: 4px; background: none; color: var(--rajz, inherit);
+  font: 500 15px/1.2 var(--betu); white-space: nowrap; cursor: pointer; touch-action: manipulation;
 }
+.nyomo:hover { background: color-mix(in srgb, var(--rajz, currentColor) 14%, transparent); }
+:is(.nyomo, .gomb):active { transform: scale(0.97); }
+.nyomo[aria-pressed='true'] { background: var(--rajz); color: var(--alap); }
+/* Not now: it is already on its way, or there is nothing to show yet. */
+.nyomo:is(:disabled, [aria-disabled='true']) { border-style: dashed; cursor: default; transform: none; }
+.nyomo:is(:disabled, [aria-disabled='true']):not([aria-pressed='true']) { background: none; opacity: 0.6; }
+.gomb, .nyomo { transition: background-color 0.15s, color 0.15s, transform 0.1s; }
+/* The visitor's own switch stops the stylesheet's movements too (src/mozgas.ts). */
+.nyugton { scroll-behavior: auto; }
+.nyugton * { transition: none !important; }
 .gombok { width: fit-content; max-width: 100%; display: flex; flex-wrap: wrap; gap: 14px 30px; }
 
 @media (min-width: 861px) { .menu-gomb { display: none; } }
 
 /* Opening: the dust runs into the letter, dotted lines carry each request to its check, and from where it stopped to the question (src/elrendezes.ts) */
-.nyito { position: relative; overflow: hidden; padding: 34px var(--szel) 56px; background: linear-gradient(var(--kek-fent), var(--kek-kozep) 45%, var(--kek-lent)); }
+.nyito { position: relative; overflow: hidden; padding: 26px var(--szel) 56px; background: linear-gradient(var(--kek-fent), var(--kek-kozep) 45%, var(--kek-lent)); }
 .nyito > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .folyam { visibility: hidden; }
 .mozog .folyam { visibility: visible; }
 .nyito-szoveg { position: relative; width: fit-content; max-width: 100%; }
 h1 { width: fit-content; font-size: clamp(41px, 4.86vw, 78px); line-height: 1.06; font-weight: 250; letter-spacing: -0.045em; }
-.alcim { max-width: 560px; margin: 20px 0 24px; font-size: 18.5px; color: #e6edff; }
+.nyito-sor { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 44px; margin-top: 16px; }
+.alcim { max-width: 480px; font-size: 18.5px; color: #e6edff; }
 
 /* Four facts under the keys */
-.tenyek { display: grid; grid-template-columns: 206px repeat(3, auto); gap: 14px 26px; margin-top: 30px; font-size: 15px; line-height: 1.4; }
+.tenyek { display: grid; grid-template-columns: auto auto; gap: 5px 36px; width: fit-content; margin-top: 22px; font-size: 15.5px; line-height: 1.4; }
+.tenyek div { display: grid; grid-template-columns: 70px 1fr; }
 .tenyek dt { color: var(--kek-tinta); }
-.tenyek dd { max-width: 206px; font-weight: 400; }
+.tenyek dd { font-weight: 400; }
 
-.munka { position: relative; display: grid; grid-template-columns: 370px minmax(340px, 1fr) 290px; gap: 0 clamp(70px, 24.4vw - 231px, 170px); padding-top: 66px; }
+.munka { position: relative; }
 .lepes { width: fit-content; margin-bottom: 16px; font-size: 21px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.5; }
 .munka > div { display: flex; flex-direction: column; }
 .level, .dontes { flex: 1; }
@@ -87,47 +117,62 @@ h1 { width: fit-content; font-size: clamp(41px, 4.86vw, 78px); line-height: 1.06
 .level p + p { margin-top: 2px; }
 .level .alairas { margin-top: 12px; }
 .level-fej { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--vonal); font-size: 13.5px; line-height: 1.5; color: var(--halvany); }
-/* The requests are underlined with the same dots that carry them on. */
-/* Colour and thickness on their own: Safari before 26.2 drops the whole line when they are in the shorthand. */
-mark { background: none; color: inherit; text-decoration: underline dotted; text-decoration-color: var(--kek); text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-skip-ink: none; }
-.tetel { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 11px 16px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); }
+/* What the AI found in the letter, and what the decisions changed in the reply: marked as with a pen, because dots under a word mean a link. */
+mark { padding: 1.5px 4px; margin-left: -4px; border-radius: 3px; background: var(--jeloles); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tetel { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 11px 16px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); --rajz: var(--kek); --alap: var(--papir); transition: background-color 0.25s, color 0.25s; }
 .tetel + .tetel { margin-top: 12px; }
 .tetel b { font-size: 16px; }
 .tetel span { grid-column: 1; font-size: 14px; color: var(--halvany); }
 .tetel i { grid-area: 1 / 2 / 3; font-style: normal; font-weight: 500; font-size: 14.5px; color: var(--kek); }
 .tetel i::before { content: ''; display: inline-block; width: 12px; height: 6px; margin-right: 7px; border: solid; border-width: 0 0 2px 2px; transform: rotate(-48deg) translate(3px, -3px); }
 /* What matches steps back; where the system stopped, the sheet stays white and says why. */
-.tetel.rendben { background: #0a2ba8; color: var(--papir); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+.tetel.rendben { --rajz: var(--papir); --alap: #0a2ba8; background: var(--alap); color: var(--papir); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
 .tetel.rendben :is(span, i) { color: var(--kek-tinta); }
-.tetel.all { padding: 14px 16px; }
-.tetel.all span { grid-column: 1 / -1; margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--tinta); }
-.tetel.all i { grid-area: 1 / 2; }
-.tetel.all i::before { box-sizing: border-box; width: 9px; height: 12px; margin-right: 8px; border-width: 0 3px; transform: none; vertical-align: -1px; }
-.dontes { display: grid; grid-template: auto auto 1fr auto / 1fr; padding: 24px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 4px; background: var(--kek-mely); box-shadow: var(--arnyek); }
-.dontes b { font-size: 25px; font-weight: 300; letter-spacing: -0.03em; }
-.dontes p { margin: 2px 0 14px; font-size: 15px; color: var(--kek-tinta); }
-.kerdes { padding: 12px 0; border-top: 1px solid rgb(255 255 255 / 0.25); font-weight: 400; font-size: 16px; line-height: 1.35; }
+.tetel:is(.all, .dontott) { align-content: start; padding: 14px 16px; }
+.tetel:is(.all, .dontott) span { grid-column: 1 / -1; margin-top: 4px; font-size: 14.5px; line-height: 1.45; }
+.tetel.all span { color: var(--tinta); }
+.tetel:is(.all, .dontott) i { grid-area: 1 / 2; }
+.tetel.all i::before { width: 9px; height: 12px; margin-right: 8px; border-width: 0 3px; transform: none; vertical-align: -1px; }
+/* The visitor's part: a white sheet with blue keys, the brightest thing on the right. */
+.dontes { --rajz: var(--kek); --alap: var(--papir); position: relative; display: grid; grid-template: auto 1fr auto / 1fr auto; align-items: baseline; padding: 24px; border-radius: 4px; background: var(--papir); color: var(--tinta); box-shadow: var(--arnyek); }
+.dontes :focus-visible { outline-color: var(--kek); }
+.dontes > :is(ul, .valasz, .fo) { grid-column: 1 / -1; }
+.dontes b { white-space: nowrap; font-size: 25px; font-weight: 300; letter-spacing: -0.03em; color: var(--kek); }
+.dontes p { margin: 0 0 10px; font-size: 15px; color: var(--halvany); }
+.kerdes { padding: 12px 0; border-top: 1px solid var(--vonal); font-weight: 400; font-size: 16px; letter-spacing: -0.005em; line-height: 1.35; }
 .kerdes em { font-style: normal; }
-.kerdes > span { display: block; margin-top: 2px; font-weight: 300; font-size: 14px; color: var(--kek-tinta); }
-.dontes .fo { min-height: 48px; margin-top: 16px; }
+.kerdes > span { display: block; margin-top: 2px; font-weight: 300; font-size: 14px; color: var(--halvany); }
+.dontes .fo { min-height: 48px; margin-top: 10px; background: var(--kek); color: var(--papir); }
+.dontes .fo:hover { background: var(--kek-mely); }
 .forras { grid-column: 1 / -1; margin-top: 22px; font-size: 14px; color: var(--kek-tinta); }
-
-.egyben { white-space: nowrap; }
+.forras a { white-space: nowrap; }
 
 /* Sections */
 .esetek, .palya, .modszer { max-width: calc(1312px + 2 * var(--szel)); margin: 0 auto; padding: 104px var(--szel) 0; }
 .szakasz-cim { margin-bottom: 56px; font-size: clamp(42px, 4.3vw, 62px); font-weight: 250; letter-spacing: -0.045em; line-height: 1; color: var(--kek); }
 .szakasz-cim span { margin-left: 14px; font: 300 17px/1.4 var(--betu); letter-spacing: 0; color: var(--halvany); white-space: nowrap; }
 
-/* Cases */
-.eset { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 0 72px; }
-.eset + .eset { margin-top: 88px; }
+/* A case: title and introduction side by side, then what the case itself asks for (src/abra/abra.css) and a sentence in large type. */
+.eset { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32px; }
+.eset + .eset { margin-top: 128px; }
+.eset > * { grid-column: 1 / -1; }
+.eset > .eset-cim { grid-column: 1 / 7; }
+.eset > .eset-bevezeto { grid-column: 7 / -1; margin-top: 4px; font-size: 18px; }
 .eset h3 { font-size: clamp(30px, 2.65vw, 38px); font-weight: 300; letter-spacing: -0.035em; line-height: 1.12; color: var(--kek); text-wrap: balance; }
 .eset-fej { margin-top: 14px; font-size: 14.5px; color: var(--halvany); }
-.eset-bevezeto { margin-top: 16px; font-size: 18px; }
-.sorok { align-self: start; border-top: 2px solid var(--kek); }
-.sorok div { display: grid; grid-template-columns: 150px minmax(0, 1fr); padding: 16px 0; border-bottom: 1px solid var(--vonal); }
-.sorok dt { font-weight: 500; color: var(--kek); }
+.eszkozok { margin-top: 22px; font-size: 15px; color: var(--halvany); }
+.ketto { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 48px; }
+.sorok { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: 0 48px; }
+.sorok dt { margin-bottom: 6px; font-weight: 500; color: var(--kek); }
+.nagy { margin: 44px 0 40px; max-width: 1180px; font-size: clamp(27px, 3.5vw, 50px); font-weight: 250; letter-spacing: -0.04em; line-height: 1.14; color: var(--kek); }
+.szerepek { display: grid; grid-template-columns: repeat(5, 1fr) auto; margin-bottom: 40px; }
+.szerepek li { position: relative; padding: 30px 24px 0 0; background: radial-gradient(circle, var(--kek) 2px, transparent 2.5px) 0 7px / 10px 5px repeat-x; }
+.szerepek li::before { content: ''; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border: 3px solid var(--kek); border-radius: 50%; background: var(--papir); }
+.szerepek li:last-child { background: none; }
+.szerepek li:last-child::before { width: 31px; height: 31px; top: -6px; background: var(--kek); }
+.szerepek b { display: block; font-size: 18px; font-weight: 400; }
+.szerepek span { font-size: 15px; color: var(--halvany); }
+.szerepek li:last-child :is(b, span) { font-weight: 500; color: var(--kek); }
 
 /* Timeline: the opening's dotted line, upright */
 .idovonal { position: relative; }
@@ -143,13 +188,16 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
 .lepesek b { display: block; margin-bottom: 8px; font-size: 24px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.2; color: var(--kek); }
 
 /* Contact and footer: back to the blue, on the dotted ground */
-.kapcsolat { margin-top: 112px; padding: 88px var(--szel) 72px; background: radial-gradient(circle, rgb(255 255 255 / 0.3) 1.2px, transparent 1.7px) 0 0 / 28px 28px, linear-gradient(var(--kek-kozep), var(--kek)); }
+.kapcsolat { margin-top: 112px; padding: 88px var(--szel) 72px; background: radial-gradient(circle, rgb(255 255 255 / 0.17) 1.1px, transparent 1.6px) 0 0 / 28px 28px, linear-gradient(var(--kek-kozep), var(--kek)); }
 .kapcsolat .szakasz-cim { margin-bottom: 24px; color: inherit; }
-.kapcsolat p { max-width: 640px; margin-bottom: 26px; font-size: 21px; }
+.kapcsolat p { max-width: 640px; margin-bottom: 26px; font-size: 21px; text-wrap: balance; }
 .kapcsolat p.kicsi { margin: 22px 0 0; font-size: 16px; }
 .lab { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px var(--szel) 28px; font-size: 14px; color: var(--kek-tinta); }
-.mozgas { margin-left: auto; min-height: 44px; color: var(--papir); font-size: 14px; font-weight: 400; text-underline-offset: 6px; }
-.mozgas:disabled { text-decoration: none; cursor: default; }
+/* It says its state in words, so it stays an outline: filled, it would be the loudest thing down here. */
+.mozgas { gap: 0; margin-left: auto; font-size: 14px; }
+.mozgas[aria-pressed='true'] { background: none; color: inherit; }
+.masol { min-width: 118px; margin-left: 10px; font-size: 14px; }
+.masol[hidden] { display: none; }
 
 /* Privacy page: one column of plain text */
 .irat { max-width: 760px; margin: 0 auto; padding: 72px 24px 104px; }
@@ -157,8 +205,9 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
 .irat h2 { margin: 44px 0 12px; font-size: 24px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; color: var(--kek); }
 .irat p { margin-bottom: 14px; }
 .irat .kapcsolo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 8px 20px; background: var(--halvany-kek); }
-.irat .kapcsolo .gomb { margin-left: auto; color: var(--kek-mely); }
-.irat .kapcsolo .gomb[hidden] { display: none; }
+.irat { --rajz: var(--kek); }
+.irat .kapcsolo .nyomo { margin-left: auto; }
+.irat .kapcsolo .nyomo[hidden] { display: none; }
 .irat .kelt { margin-top: 44px; font-size: 15px; color: var(--halvany); }
 
 @media (min-width: 1700px) {
@@ -166,66 +215,87 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   .esetek, .palya, .modszer { max-width: none; }
 }
 
+/* Three columns: the letter, the checks, the decision. The headline is one line here: the room it leaves goes to who he is. */
+@media (min-width: 1280px) {
+  h1 { font-size: clamp(63px, 4.95vw, 82px); letter-spacing: -0.05em; white-space: nowrap; }
+  h1 br { display: none; }
+  .munka { display: grid; grid-template-columns: 360px minmax(0, 1fr) 350px; column-gap: clamp(54px, 21vw - 215px, 150px); padding-top: 58px; }
+  .dontes { padding: 18px 22px 20px; }
+  /* The keys stand in the decision here, so the stopped checks give it the white: a strong frame and the pause mark them. */
+  .tetel.all { background: var(--kek-mely); color: var(--papir); box-shadow: inset 0 0 0 2px var(--papir), var(--arnyek); }
+  .tetel.all :is(span, i) { color: inherit; }
+  .level { padding: 22px 22px 20px; font-size: 15.5px; }
+}
 @media (min-width: 1280px) and (max-width: 1400px) {
-  .munka { column-gap: clamp(64px, 39vw - 435px, 111px); }
+  .munka { grid-template-columns: 330px minmax(0, 1fr) 326px; }
   .tetel { padding: 11px 12px; }
   .tetel b { font-size: 15px; }
 }
-
-/* One column: the data lines run down the left side of the checks (src/elrendezes.ts reads this from the places) */
 @media (max-width: 1279px) {
   :root { --szel: 48px; }
-  .fej { gap: 24px; }
-  .menu { gap: 24px; }
-  .tenyek { grid-template-columns: repeat(2, auto); }
-  .munka { display: block; max-width: 620px; padding-top: 130px; }
-  .tetelek { margin-top: 44px; padding-left: 64px; }
-  .jovahagyas { margin-top: 64px; }
-  .eset { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .fej, .menu { gap: 24px; }
+  .sorok { grid-template-columns: 1fr; gap: 22px; }
   .idovonal li { grid-template-columns: 112px 1fr; }
   .idovonal li span { grid-column: 2; }
   .lepesek { grid-template-columns: 1fr 1fr; gap: 40px; }
 }
+/* Between phone and desktop: the letter on the left, the checks and the decision under each other on the right */
+@media (min-width: 861px) and (max-width: 1279px) {
+  .munka { display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 84px; padding-top: 96px; }
+  .munka > div:first-child { grid-row: 1 / 3; }
+  .munka .level { flex: none; }
+  .jovahagyas { margin-top: 32px; }
+  .kesz .jovahagyas { grid-column: 1 / -1; }
+  .kesz .munka > div:first-child { grid-row: 1; }
+}
+@media (max-width: 1100px) {
+  .szerepek { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+}
+/* One column: the data lines run down the left side of the checks (src/elrendezes.ts reads this from the places) */
 @media (max-width: 860px) {
+  .munka { padding-top: 130px; }
+  .tetelek { margin-top: 44px; padding-left: 64px; }
+  .jovahagyas { margin-top: 64px; }
+  .eset > :is(.eset-cim, .eset-bevezeto) { grid-column: 1 / -1; }
+  .eset > .eset-bevezeto { margin-top: 18px; }
   .fej-gomb { display: none; }
-  .menu-gomb { justify-content: flex-end; margin-left: auto; min-width: 64px; text-underline-offset: 7px; }
-  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; max-height: calc(100dvh - var(--fej)); overflow-y: auto; background: var(--kek-mely); }
-  .menu.nyitva { display: flex; }
-  .menu a { padding: 15px var(--szel); font-size: 17px; border-top: 1px solid rgb(255 255 255 / 0.18); }
+  .menu-gomb { margin-left: auto; min-width: 76px; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; max-height: calc(100dvh - var(--fej)); overflow-y: auto; background: var(--kek-mely); box-shadow: 0 0 0 100vmax rgb(2 11 58 / 0.45); clip-path: inset(0 0 -100vmax); opacity: 0; transform: translateY(-8px); transition: opacity 0.18s, transform 0.18s ease-out, display 0.18s allow-discrete; }
+  .menu.nyitva { display: flex; opacity: 1; transform: none; }
+  @starting-style { .menu.nyitva { opacity: 0; transform: translateY(-8px); } }
+  .menu a { padding: 15px var(--szel); font-size: 17px; border-top: 1px solid rgb(255 255 255 / 0.18); outline-offset: -4px; }
 }
 @media (max-width: 700px) {
-  :root { --szel: 20px; --fej: 68px; }
-  html { scroll-padding-top: 88px; }
+  :root { --szel: 20px; --fej: 68px; --folott: 88px; }
   .nev small { font-size: 12px; }
-  .nyito { padding-top: 22px; padding-bottom: 36px; }
+  .nyito { padding-bottom: 36px; }
   h1 { font-size: clamp(34px, 10.5vw, 56px); }
-  .alcim { margin: 18px 0 22px; font-size: 17px; }
+  .alcim { font-size: 17px; }
   .gombok { column-gap: 22px; }
   .nyito-szoveg .gomb.fo { padding: 0 18px; }
+  .tenyek { grid-template-columns: 1fr; gap: 4px; margin-top: 20px; font-size: 15px; }
   .lepes { margin-bottom: 12px; font-size: 19px; }
-  .level { padding: 16px 18px; }
-  .tenyek { grid-template-columns: 1fr; gap: 7px; margin-top: 26px; }
-  .tenyek div { display: grid; grid-template-columns: 76px 1fr; }
-  .tenyek dd { max-width: none; }
+  .level { padding: 16px 18px; font-size: 14.5px; line-height: 1.65; }
+  .dontes { padding: 18px; }
   .tetel { padding: 10px; column-gap: 6px; }
-  /* The state goes above the name, so a long name need not break. */
-  .tetel.all { grid-template-columns: 1fr; padding: 12px; }
-  .tetel.all i { grid-area: 1 / 1; margin-bottom: 2px; }
-  .tetel.all b { grid-row: 2; }
-}
-@media (max-width: 350px) {
-  .tetel.rendben { grid-template-columns: 1fr; }
-  .tetel.rendben i { grid-area: 1 / 1; margin-bottom: 2px; }
-}
-@media (max-width: 700px) {
   .tetel + .tetel { margin-top: 9px; }
   .tetel b { font-size: 14.5px; }
   .tetel i { font-size: 14px; }
+  /* The state goes above the name, so a long name need not break. */
+  .tetel:is(.all, .dontott) { grid-template-columns: 1fr; padding: 12px; }
+  .tetel:is(.all, .dontott) i { grid-area: 1 / 1; margin-bottom: 2px; }
+  .tetel:is(.all, .dontott) b { grid-row: 2; }
   .esetek, .palya, .modszer { padding-top: 72px; }
   .szakasz-cim { margin-bottom: 32px; }
   .szakasz-cim span { display: block; margin: 10px 0 0; white-space: normal; }
-  .eset + .eset { margin-top: 64px; }
-  .sorok div { grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
+  .eset { column-gap: 0; }
+  .eset + .eset { margin-top: 68px; }
+  .nagy { margin: 28px 0 26px; }
+  .szerepek { grid-template-columns: 1fr; row-gap: 0; margin-bottom: 30px; }
+  .szerepek li { display: flex; gap: 10px; align-items: baseline; padding: 0 0 13px 34px; background: radial-gradient(circle, var(--kek) 2px, transparent 2.5px) 7px 0 / 5px 10px repeat-y; }
+  .szerepek li:last-child { padding-bottom: 0; }
+  .szerepek li::before { top: 4px; }
+  .szerepek li:last-child::before { left: -5px; top: -1px; width: 29px; height: 29px; }
   .idovonal::before { left: 5px; }
   .idovonal li { grid-template-columns: 1fr; padding: 13px 0 13px 32px; }
   .idovonal li::before { left: 0; top: 18px; }
@@ -233,7 +303,17 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
   .lepesek { grid-template-columns: 1fr; gap: 20px; }
   .kapcsolat { margin-top: 80px; padding-top: 64px; padding-bottom: 56px; }
   .kapcsolat p { font-size: 19px; }
+  .kapcsolat .gomb.fo { width: 100%; }
   .mozgas { margin-left: 0; }
+}
+@media (max-width: 374px) {
+  .dontes { column-gap: 10px; }
+  .dontes b { font-size: 22px; white-space: normal; }
+  .dontes p { font-size: 14px; }
+}
+@media (max-width: 350px) {
+  .tetel.rendben { grid-template-columns: 1fr; }
+  .tetel.rendben i { grid-area: 1 / 1; margin-bottom: 2px; }
 }
 
 /* Without script these two keys would do nothing. */
@@ -241,31 +321,35 @@ mark { background: none; color: inherit; text-decoration: underline dotted; text
 
 /* Windows high contrast drops the backgrounds: the sheets and the main keys get an outline, the arrow is as bright as its text. */
 @media (forced-colors: active) {
-  .gomb.fo, .level, .tetel { border: 1px solid; }
+  .gomb.fo, .level, .tetel, .dontes { border: 1px solid; }
   .gomb[data-cv]::after { forced-color-adjust: none; background: LinkText; }
+  .lepteto button::before, .lepteto button::after { forced-color-adjust: none; background: ButtonText !important; }
+  /* What is chosen says so in the system's own colours. */
+  .nyito :is(.nyomo[aria-pressed='true'], .kezelo select:has(option:checked:not([value='']))) { forced-color-adjust: none; border-color: Highlight; background-color: Highlight; color: HighlightText; }
   /* The browser gives a <mark> its own black text, which a dark theme swallows. */
-  mark { forced-color-adjust: none; color: CanvasText; text-decoration-color: CanvasText; }
+  mark { forced-color-adjust: none; background: none; color: CanvasText; text-decoration: underline; }
   /* The pictures are drawn in two colours that belong together: they keep both, ground and line. */
   .abra { forced-color-adjust: none; }
 }
 
 /* On paper there is no blue ground, so the white texts turn dark; what can only be pressed stays off the sheet. */
 @media print {
+  * { transition: none !important; }
   :root { --szel: 0px; --arnyek: 0 0 0 1px var(--vonal); }
   body { font-size: 11pt; }
-  .ugras, .menu, .menu-gomb, .fej-gomb, .mozgas, .nyito > canvas, .nyito-szoveg .gombok { display: none; }
+  .ugras, .menu, .nyomo, .fej-gomb, .nyito > canvas, .nyito-szoveg .gombok { display: none; }
   /* The working pictures need a screen; the cases say the same in words. */
   .abra, .kezelo, .dontes button { display: none; }
   .fej { position: static; height: auto; padding-bottom: 12px; }
-  .fej, .nyito, .kapcsolat, .lab, .dontes, .tetel.rendben { background: none; color: var(--tinta); }
-  .nev small, .alcim, .tenyek dt, .lab, .dontes p, .kerdes span, .forras, .tetel.rendben :is(span, i) { color: var(--halvany); }
+  .fej, .nyito, .kapcsolat, .lab, .tetel { background: none !important; color: var(--tinta) !important; }
+  .nev small, .alcim, .tenyek dt, .lab, .forras, .tetel :is(span, i) { color: var(--halvany) !important; }
   .munka { padding-top: 32px; }
   .tetelek { padding-left: 0; }
-  .dontes, .kerdes { border-color: var(--vonal); }
   .gomb.fo { padding: 0; }
   .esetek, .palya, .modszer, .kapcsolat { padding-top: 40px; }
   .kapcsolat { margin-top: 0; padding-bottom: 16px; }
   .eset + .eset { margin-top: 40px; }
+  .eset > .eset-bevezeto { margin-bottom: 14px; }
   .szakasz-cim { margin-bottom: 24px; }
   h2, h3, .lepes, .eset-cim { break-after: avoid; }
   .eset-cim, .level, .tetel, .dontes, .sorok div, .idovonal li, .lepesek li { break-inside: avoid; }
