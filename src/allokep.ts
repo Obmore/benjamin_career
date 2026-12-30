@@ -13,7 +13,7 @@ let kesz = ''
 let hatter: HTMLCanvasElement | undefined
 
 export function allokep(vaszon: HTMLCanvasElement, e: Elrendezes, dpr: number, teljes: boolean): void {
-  const kulcs = JSON.stringify([e.w, Math.round(e.h), dpr, Math.round(e.levelTeteje), teljes && [e.ut, e.tiltott]])
+  const kulcs = JSON.stringify([e.w, Math.round(e.h), dpr, Math.round(e.levelTeteje), e.jegyzet?.map(Math.round), teljes && [e.ut, e.tiltott]])
   const uj = kulcs !== kesz
   if (!uj && !teljes) return
   if (uj) hatter = teljes ? document.createElement('canvas') : undefined
@@ -61,7 +61,13 @@ function alapkep(c: CanvasRenderingContext2D, e: Elrendezes, dpr: number, teljes
     if (ero <= 0.02) break
     const dx = szeles / z
     const kozepX = e.w * 0.55
-    for (let i = Math.ceil(-kozepX / dx); kozepX + i * dx <= e.w; i++) pont(kozepX + i * dx, felul + mely / z, (e.keskeny ? 1.1 : 1.35) / z ** 0.4, ero)
+    const y = felul + mely / z
+    const [bal, teto, jobb, alj] = e.jegyzet ?? [0, 0, 0, 0]
+    const jegyzetnel = y > teto && y < alj
+    for (let i = Math.ceil(-kozepX / dx); kozepX + i * dx <= e.w; i++) {
+      const x = kozepX + i * dx
+      if (!jegyzetnel || x < bal - 6 || x > jobb + 6) pont(x, y, (e.keskeny ? 1.1 : 1.35) / z ** 0.4, ero)
+    }
   }
   if (!teljes) return
 

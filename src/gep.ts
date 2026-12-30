@@ -2,7 +2,7 @@
 // the checks run here, with the code of the example page (virtual:ellenorzo). Nothing is sent anywhere.
 import eset, { type Valtozasok } from 'virtual:eset'
 import { count, draft, edit, money, netPrice } from 'virtual:ellenorzo'
-import { html, kell, lepteto, szamBe } from './elem.ts'
+import { html, kell, kijeloli, lepteto, szamBe } from './elem.ts'
 import { atmenet, mozdul } from './mozgas.ts'
 
 const { lines, products, discount, run } = eset
@@ -25,11 +25,16 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
   const { pack } = products[lines[CSOMAG].sku!]
   const jo = Math.ceil(lines[CSOMAG].quantity! / pack) * pack
 
+  /** The products that fit the open question, without the name they share. */
+  const nevek = Object.fromEntries(lines[KERDEZ].options.map((s) => [s, products[s].name.replace('Mágneskapcsoló, ', '')]))
+
   let valtozasok: Valtozasok = {}
   let megkerdezi = false
   let ketReszben = false
   let kesz = false
   let sorok = lines
+  /** What the pack key offers: the next full pack after the number that does not fit. */
+  let teli = jo
 
   kell(nyito, '.elo').hidden = false
   const kerdesek = kell(doboz, 'ul')
@@ -44,7 +49,6 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
   const valasz = document.createElement('div')
   valasz.className = 'valasz'
   valasz.hidden = true
-  valasz.tabIndex = 0
   valasz.setAttribute('role', 'region')
   valasz.setAttribute('aria-label', 'A válasz tervezete')
   kerdesek.after(valasz)
@@ -57,17 +61,18 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
     const k2 = document.createElement('div')
     k2.className = 'kezelo'
     if (i === KERDEZ) {
-      k2.append(html(`<button type="button" class="nyomo" data-kerdez aria-pressed="false">Mehet</button><select id="termek" aria-label="Vagy válassz terméket: ${sor.what}"><option value="">én választok</option>${sor.options.map((s) => `<option value="${s}">${products[s].name.replace('Mágneskapcsoló, ', '')}</option>`).join('')}</select>`))
+      k2.append(html(`<button type="button" class="nyomo" data-kerdez aria-pressed="false">Mehet</button><select id="termek" autocomplete="off" aria-label="Vagy válassz terméket: ${sor.what}"><option value="">én választok</option>${sor.options.map((s) => `<option value="${s}">${nevek[s]}</option>`).join('')}</select>`))
     } else if (i === KESZLET) {
       const { stock } = products[sor.sku!]
       k2.append(html(`<button type="button" class="nyomo" data-reszben aria-pressed="false">${stock} most, ${sor.quantity! - stock} később</button><button type="button" class="nyomo" data-csak aria-pressed="false">csak ${stock}</button>`))
     } else {
-      k2.append(html(`${lepteto(`db-${i}`, `Mennyiség, ${sor.what}`, count(sor.quantity!, 'hu'), 'numeric')}<button type="button" class="nyomo" data-jo="${jo}" aria-pressed="false">legyen ${jo}</button>`))
+      k2.append(html(`${lepteto(`db-${i}`, `Mennyiség, ${sor.what}`, count(sor.quantity!, 'hu'), 'numeric')}<button type="button" class="nyomo" data-jo aria-pressed="false">legyen ${jo}</button>`))
     }
     k2.prepend(html(`<span class="mit">${kell(li, 'em').textContent}</span>`))
     kezelok.set(i, k2)
     li.append(k2)
   }
+  nyito.querySelectorAll<HTMLInputElement>('[id^=db-]').forEach(kijeloli)
   const elhelyez = (): void => {
     for (const [i, k] of kezelok) (OSZLOP.matches ? sora(i) : kerdesek.children[nyitott.indexOf(i)]).append(k)
     nyito.classList.toggle('oszlop', OSZLOP.matches)
@@ -109,7 +114,10 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
       const s = sorok[KESZLET]
       Object.assign(s, { status: 'ok', findings: [], net: netPrice(products[s.sku!].price, s.quantity!, discount) })
     }
-    for (const [minta, be] of [['[data-kerdez]', megkerdezi], ['[data-reszben]', ketReszben], ['[data-csak]', KESZLET in valtozasok], ['[data-jo]', valtozasok[CSOMAG]?.quantity === jo]] as const) {
+    const kert = sorok[CSOMAG].quantity
+    if (kert && kert % pack) teli = Math.ceil(kert / pack) * pack
+    kell(nyito, '[data-jo]').textContent = `legyen ${teli}`
+    for (const [minta, be] of [['[data-kerdez]', megkerdezi], ['[data-reszben]', ketReszben], ['[data-csak]', KESZLET in valtozasok], ['[data-jo]', valtozasok[CSOMAG]?.quantity === teli]] as const) {
       kell(nyito, minta).setAttribute('aria-pressed', String(be))
     }
     for (const i of nyitott) {
@@ -121,7 +129,7 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
       kell(t, 'b').textContent = lines[i].what.replace(' A,', ' A,')
       kell(t, 'i').textContent = s.status === 'ok' ? 'Te döntötted el' : rendben ? 'Kérdés a vevőnek' : elfogyott(i) ? 'Nincs készleten' : i === KERDEZ && s.status === 'ask' ? 'Vissza kell kérdezni' : 'Megállt'
       kell(t, 'span').textContent = s.net !== null
-        ? `${s.quantity === lines[i].quantity ? '' : `${count(lines[i].quantity!, 'hu')} helyett `}${count(s.quantity!, 'hu')} ${s.unit}${i === KESZLET && ketReszben ? ' két részben' : ''}, nettó ${money(s.net, 'hu')}`
+        ? `${i === KERDEZ ? `${nevek[s.sku!]}: ` : ''}${s.quantity === lines[i].quantity ? '' : `${count(lines[i].quantity!, 'hu')} helyett `}${count(s.quantity!, 'hu')} ${s.unit}${i === KESZLET && ketReszben ? ' két részben' : ''}, nettó ${money(s.net, 'hu')}`
         : elfogyott(i) ? `Ebből 0 db van, ${products[s.sku!].lead_days} munkanap alatt jön.`
         : s.quantity ? s.findings.map((f) => f.text).join(' ') : 'Ide darabszám kell, például 75.'
       if (allt === rendben) void mozdul(kell(t, 'i'), [{ opacity: 0, transform: 'translateX(-6px)' }, { opacity: 1, transform: 'none' }], 240, { easing: 'ease-out' })
@@ -142,7 +150,7 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
     valasz.hidden = !kesz
   }
 
-  function dontott(i: number): void {
+  function dontott(i: number, gombbal = false): void {
     // A change after the approval opens the decision again: the reply on the page is never out of date.
     if (kesz) { kesz = false; meretez(false) }
     const elotte = var_()
@@ -151,6 +159,8 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
     if (!kesz) sor.style.minHeight = `${sor.getBoundingClientRect().height}px`
     rajzol()
     hir.textContent = `${sorok[i].what}: ${kell(sora(i), 'i').textContent}. ${kell(sora(i), 'span').textContent}`
+    // The last one is settled: the main step may be under the edge of the screen. Not while a number is being typed.
+    if (gombbal && elotte && !var_()) gomb.scrollIntoView({ block: 'nearest' })
     const r = sor.getBoundingClientRect()
     const o = nyito.getBoundingClientRect()
     valtozott(var_() < elotte ? { x: r.right - o.left, y: r.top + r.height / 2 - o.top } : undefined)
@@ -162,14 +172,16 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
       if (mezo.value) valtozasok[KERDEZ] = { sku: mezo.value }
       else delete valtozasok[KERDEZ]
       megkerdezi = false
-      return dontott(KERDEZ)
+      return dontott(KERDEZ, true)
     }
     if (!mezo.id.startsWith('db-')) return
     const i = Number(mezo.id.slice(3))
-    const n = szamBe(mezo.value)
+    // A quantity is a whole number: anything else is asked for again.
+    const be = szamBe(mezo.value)
+    const n = be && be % 1 ? null : be
     if (n === lines[i].quantity) delete valtozasok[i]
     else valtozasok[i] = { quantity: n }
-    dontott(i)
+    dontott(i, !(e as InputEvent).inputType)
   })
 
   nyito.addEventListener('click', (e) => {
@@ -180,20 +192,20 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
       delete valtozasok[KERDEZ]
       kell<HTMLSelectElement>(nyito, '#termek').value = ''
       megkerdezi = true
-      return dontott(KERDEZ)
+      return dontott(KERDEZ, true)
     }
     if (g.matches('[data-reszben], [data-csak]')) {
       ketReszben = g.matches('[data-reszben]')
       if (ketReszben) delete valtozasok[KESZLET]
       else valtozasok[KESZLET] = { quantity: products[lines[KESZLET].sku!].stock }
-      return dontott(KESZLET)
+      return dontott(KESZLET, true)
     }
     const mezo = g.closest('.kezelo')?.querySelector('input')
     if (!mezo) return
     const most = szamBe(mezo.value) ?? 0
     // The keys step from pack to pack; any other number can still be typed.
     const lepett = Number(g.dataset.lep) > 0 ? Math.floor(most / pack) + 1 : Math.max(1, Math.ceil(most / pack) - 1)
-    mezo.value = count(g.dataset.jo ? Number(g.dataset.jo) : lepett * pack, 'hu')
+    mezo.value = count('jo' in g.dataset ? teli : lepett * pack, 'hu')
     mezo.dispatchEvent(new Event('input', { bubbles: true }))
   })
 
@@ -214,6 +226,8 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
       rajzol()
       osszegzes.textContent = `${run.seconds} másodperc gépi munka és a\u00a0te három döntésed.`
       hir.textContent = `Kész a válasz tervezete. ${osszegzes.textContent}`
+      // Only a reply that has to be scrolled is a stop for the Tab key.
+      valasz.tabIndex = valasz.scrollHeight > valasz.clientHeight ? 0 : -1
       const r = doboz.getBoundingClientRect()
       const o = nyito.getBoundingClientRect()
       valtozott({ x: r.left - o.left + r.width / 2, y: r.top - o.top + 40 })
@@ -234,6 +248,7 @@ export function gepIndit(nyito: HTMLElement, valtozott: (hullam?: { x: number; y
   function ujra(): void {
     valtozasok = {}
     megkerdezi = ketReszben = kesz = false
+    teli = jo
     meretez(false)
     kell<HTMLSelectElement>(nyito, '#termek').value = ''
     for (const m of nyito.querySelectorAll<HTMLInputElement>('[id^=db-]')) m.value = count(lines[Number(m.id.slice(3))].quantity!, 'hu')

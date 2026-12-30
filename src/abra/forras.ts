@@ -1,5 +1,5 @@
 // Case 1: a number may only leave if it is in the data, and it shows where it came from. Invented data, the principle only.
-import { html, kell, lepteto, szamBe, szamKi } from '../elem.ts'
+import { html, kell, kijeloli, lepteto, szamBe, szamKi } from '../elem.ts'
 import { mozdul } from '../mozgas.ts'
 
 const NAPOK = [
@@ -35,7 +35,7 @@ export function forras(szinpad: HTMLElement): void {
     oszlopok.forEach((o, k) => o.classList.toggle('talalt', k === i))
     itelet.className = `itelet ${i === JO ? 'rendben' : 'all'}`
     itelet.textContent = i < 0
-      ? n === null ? 'Megállt. Nincs szám a válaszban.' : 'Megállt. Ez a szám nincs az adatokban, a válasz nem megy ki.'
+      ? !/\d/.test(mezo.value) ? 'Megállt. Nincs szám a válaszban.' : 'Megállt. Ez a szám nincs az adatokban, a válasz nem megy ki.'
       : i === JO ? 'Kimehet. A forrása a szerdai adat.' : `Megállt. Ez a ${NAPOK[i][1]}i adat, a válasz pedig szerdát ír.`
     const uj = i !== kotve
     kotve = i
@@ -59,6 +59,7 @@ export function forras(szinpad: HTMLElement): void {
     void mozdul(kotes, [ablak(x1, a.bottom - o.top), ablak(x2 + 6, y2 + 6)], 400, { easing: 'ease-out' })
   }
   mezo.addEventListener('input', rajz)
+  kijeloli(mezo)
   szinpad.addEventListener('click', (e) => {
     const g = (e.target as Element).closest<HTMLElement>('[data-lep], [data-nap]')
     if (!g) return

@@ -267,3 +267,23 @@ test('the slider and the listener end the key', async ({ page }) => {
   await abra.getByLabel('Valaki lehallgatja a vonalat').check()
   await expect(abra.locator('.itelet')).toContainText('leleplezi magát')
 })
+
+test('pressing on a number and typing replaces it', async ({ page }) => {
+  await page.goto('/')
+  for (const mezo of [page.locator('#abra-forras input'), page.locator('[id^=db-]')]) {
+    await mezo.click()
+    await page.keyboard.type('40')
+    await expect(mezo).toHaveValue('40')
+  }
+  // The key offers the pack that fits what was typed, as the check says.
+  await expect(page.locator('.tetel').nth(3)).toContainText('A következő mennyiség: 50.')
+  await page.getByRole('button', { name: 'legyen 50' }).click()
+  await expect(page.locator('.tetel').nth(3)).toContainText('60 helyett 50 db')
+  await expect(page.locator('[data-jo]')).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('after the last decision the approval is in sight', async ({ page }) => {
+  await page.goto('/')
+  for (const s of ['[data-kerdez]', '[data-reszben]', '[data-jo]']) await page.locator(s).click()
+  await expect(page.locator('.dontes > button')).toBeInViewport({ ratio: 1 })
+})

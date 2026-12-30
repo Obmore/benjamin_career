@@ -58,7 +58,7 @@ export function allomas(szinpad: HTMLElement): void {
   function sorAllas(): void {
     // One card at a time: a place that waits for its turn takes no second one.
     helyek.forEach((h, i) => kell(h, '.nyomo').setAttribute('aria-disabled', String(sorban.includes(i + 1))))
-    allapot.textContent = sorban.length ? `sorban: ${sorban.join(', ')}` : 'Raspberry Pi'
+    allapot.textContent = sorban.length ? `vár: ${sorban.join(', ')}` : 'Raspberry Pi'
     helyek.forEach((h, i) => h.classList.toggle('olvas', sorban.includes(i + 1)))
   }
   function mutat({ bajtok: u }: Uzenet): void {
@@ -152,7 +152,7 @@ export function allomas(szinpad: HTMLElement): void {
     await varj(150 * u)
     await kuld(hely, true, { szoveg: `${Nev(n)} válaszol: kártyát olvasott.`, bajtok: uzenet(n, KARTYA, 0xa0 + n) }, 850 * u)
     await varj(250 * u)
-    await kuld(hely, false, { szoveg: `A vezérlő utasít: ${nev(n)} ${bent ? 'nyissa' : 'zárja'} a zárat.`, bajtok: uzenet(n, ZAR, bent ? 1 : 0) }, 850 * u)
+    await kuld(hely, false, { szoveg: `A vezérlő utasít: ${nev(n)} zárja ${bent ? 'nyíljon ki' : 'záródjon be'}.`, bajtok: uzenet(n, ZAR, bent ? 1 : 0) }, 850 * u)
     sorban.shift()
     sorAllas()
     hely.classList.toggle('bent', !bent)

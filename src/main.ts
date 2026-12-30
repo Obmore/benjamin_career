@@ -20,7 +20,7 @@ function mozgasGomb(): void {
   const kepes = !csokkentett.matches
   const be = kepes && !mozgasKi()
   // The name stays "Mozgás"; a screen reader hears the state from aria-pressed.
-  if (allas) allas.textContent = be ? ': be' : ': ki'
+  if (allas) allas.textContent = be ? ': be' : kepes ? ': ki' : ': ki, a készüléked kérésére'
   gomb.setAttribute('aria-pressed', String(be))
   gomb.disabled = !kepes
 }
